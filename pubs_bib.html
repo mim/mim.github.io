@@ -5,7 +5,20 @@ title: BibTeX for Publications -- Michael I Mandel
 <div class="page-header">
 <h1>Publications</h1>
 </div>
-<h1>Theses, Chapters</h1><a name="mandel19"></a><pre>
+<h1>Theses, Chapters</h1><a name="MesarosAndMandel2025"></a><pre>
+@book{<a href="mandel_chapter.html#MesarosAndMandel2025">MesarosAndMandel2025</a>,
+  editor = {Annamaria Mesaros and Michael I Mandel},
+  title = {Proceedings of the 2025 {IEEE} Workshop on Applications of Signal Processing to Audio and Acoustics ({WASPAA} 2025)},
+  address = {Tahoe City, CA, USA},
+  publisher = {IEEE},
+  year = 2025,
+  month = {October},
+  isbn = {979-8-3315-3745-6},
+  note = {Technical Program Co-Chairs}
+}
+</pre>
+
+<a name="mandel19"></a><pre>
 @book{<a href="mandel_chapter.html#mandel19">mandel19</a>,
   editor = {Michael Mandel and Justin Salamon and Daniel P.W. Ellis},
   title = {Proceedings of the Detection and Classification of Acoustic Scenes and Events 2019 Workshop (DCASE2019)},
@@ -98,7 +111,23 @@ The localization performance of the systems introduced here is comparable to tha
 }
 </pre>
 
-<h1>Journal</h1><a name="TrinhAndMandel2020b"></a><pre>
+<h1>Journal</h1><a name="KaifoshEtAl2025"></a><pre>
+@article{<a href="mandel_journal.html#KaifoshEtAl2025">KaifoshEtAl2025</a>,
+  author = {Patrick Kaifosh and Thomas R Reardon and {CTRL-labs at Reality Labs}},
+  title = {A generic non-invasive neuromotor interface for human-computer interaction},
+  journal = {Nature},
+  year = {2025},
+  volume = {645},
+  number = {8081},
+  pages = {702--711},
+  doi = {10.1038/s41586-025-09255-w},
+  url = {https://www.nature.com/articles/s41586-025-09255-w},
+  note = {Michael I Mandel is a CTRL-labs consortium author},
+  abstract = {Since the advent of computing, humans have sought computer input technologies that are expressive, intuitive and universal. While diverse modalities have been developed, including keyboards, mice and touchscreens, they require interaction with a device that can be limiting, especially in on-the-go scenarios. Gesture-based systems use cameras or inertial sensors to avoid an intermediary device, but tend to perform well only for unobscured movements. By contrast, brain-computer or neuromotor interfaces that directly interface with the body's electrical signalling have been imagined to solve the interface problem, but high-bandwidth communication has been demonstrated only using invasive interfaces with bespoke decoders designed for single individuals. Here, we describe the development of a generic non-invasive neuromotor interface that enables computer input decoded from surface electromyography (sEMG). We developed a highly sensitive, easily donned sEMG wristband and a scalable infrastructure for collecting training data from thousands of consenting participants. Together, these data enabled us to develop generic sEMG decoding models that generalize across people. Test users demonstrate a closed-loop median performance of gesture decoding of 0.66 target acquisitions per second in a continuous navigation task, 0.88 gesture detections per second in a discrete-gesture task and handwriting at 20.9 words per minute. We demonstrate that the decoding performance of handwriting models can be further improved by 16\% by personalizing sEMG decoding models. To our knowledge, this is the first high-bandwidth neuromotor interface with performant out-of-the-box generalization across people.}
+}
+</pre>
+
+<a name="TrinhAndMandel2020b"></a><pre>
 @article{<a href="mandel_journal.html#TrinhAndMandel2020b">TrinhAndMandel2020b</a>,
   title = {Directly comparing the listening strategies of humans and machines},
   author = {Vieh Anh Trinh and Michael I Mandel},
@@ -115,7 +144,7 @@ The localization performance of the systems introduced here is comparable to tha
 @article{<a href="mandel_journal.html#mandelEtAl2019">mandelEtAl2019</a>,
   title = {The Bubble-Noise Technique for Speech Perception Research},
   author = {Michael I Mandel and Vikas Grover and Mengxuan Zhao and Jiyoung Choi and Valerie Shafer},
-  journal = {Perspectives of the ASHA Special Interest Groups},
+  journal = {Perspectives of the {ASHA} Special Interest Groups},
   year = {2019},
   doi = {10.1044/2019_PERS-19-00058},
   volume = {4},
@@ -317,7 +346,7 @@ disappointing ASR performance.}
 @article{<a href="mandel_journal.html#mandel06b">mandel06b</a>,
   author = {Michael I. Mandel and Graham E. Poliner and Daniel P. W. Ellis},
   title = {Support vector machine active learning for music retrieval},
-  journal = {Multimedia systems},
+  journal = {Multimedia Systems},
   pages = {1--11},
   year = {2006},
   month = aug,
@@ -329,14 +358,58 @@ disappointing ASR performance.}
 }
 </pre>
 
-<h1>Conference</h1><a name="CobanEtAl2023"></a><pre>
+<a name="JiangEtAl2013"></a><pre>
+@article{<a href="mandel_journal.html#JiangEtAl2013">JiangEtAl2013</a>,
+  author = {Lilong Jiang and Michael I Mandel and Arnab Nandi},
+  title = {{GestureQuery}: A Multitouch Database Query Interface},
+  journal = {Proceedings of the {VLDB} Endowment},
+  volume = {6},
+  number = {12},
+  pages = {1342--1345},
+  doi = {10.14778/2536274.2536311},
+  year = {2013}
+}
+</pre>
+
+<h1>Conference</h1><a name="KavakiAndMandel2025"></a><pre>
+@inproceedings{<a href="mandel_conference.html#KavakiAndMandel2025">KavakiAndMandel2025</a>,
+  author = {Hassan Salami Kavaki and Michael I Mandel},
+  title = {Audio Sparse-Transformer for Speech Classification},
+  booktitle = {Proceedings of the {IEEE} International Conference on Acoustics, Speech, and Signal Processing},
+  year = {2025},
+  pages = {1--5},
+  doi = {10.1109/ICASSP49660.2025.10890475},
+  abstract = {State-of-the-art models employ transformers for audio classification. However, the computational complexity of transformers significantly increases due to the computation of self-attention over long sequences. Therefore, we propose an approach that replaces the long sequence of time frames with a short sequence of tokens. These tokens are obtained by identifying significant regions in the spectrogram, sampling within them, and decoding them for inputs to the transformer. The results of our experiments show that our sparse-transformer model archives an accuracy of 96.88\% on the Google Speech Command V2 dataset, while maintaining very low computational costs. The computational cost (FLOPs) is reduced by 85.25\% compared to a state-of-the-art model, EAT-S.}
+}
+</pre>
+
+<a name="SivakumarEtAl2024"></a><pre>
+@inproceedings{<a href="mandel_conference.html#SivakumarEtAl2024">SivakumarEtAl2024</a>,
+  author = {Viswanath Sivakumar and Jeffrey Seely and Alan Du and Sean R Bittner and Adam Berenzweig and Anuoluwapo Bolarinwa and Alexandre Gramfort and Michael I Mandel},
+  title = {{emg2qwerty}: A Large Dataset with Baselines for Touch Typing using Surface Electromyography},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year = {2024},
+  volume = {37},
+  pages = {91373--91389},
+  note = {Datasets and Benchmarks Track},
+  eprint = {2410.20081},
+  eprinttype = {arxiv},
+  code = {<a href="https://github.com/facebookresearch/emg2qwerty">https://github.com/facebookresearch/emg2qwerty</a>},
+  abstract = {Surface electromyography (sEMG) non-invasively measures signals generated by muscle activity with sufficient sensitivity to detect individual spinal neurons and richness to identify dozens of gestures and their nuances. Wearable wrist-based sEMG sensors have the potential to offer low friction, subtle, information rich, always available human-computer inputs. To this end, we introduce emg2qwerty, a large-scale dataset of non-invasive electromyographic signals recorded at the wrists while touch typing on a QWERTY keyboard, together with ground-truth annotations and reproducible baselines. With 1,135 sessions spanning 108 users and 346 hours of recording, this is the largest such public dataset to date. These data demonstrate non-trivial, but well defined hierarchical relationships both in terms of the generative process, from neurons to muscles and muscle combinations, as well as in terms of domain shift across users and user sessions. Applying standard modeling techniques from the closely related field of Automatic Speech Recognition (ASR), we show strong baseline performance on predicting key-presses using sEMG signals alone. We believe the richness of this task and dataset will facilitate progress in several problems of interest to both the machine learning and neuroscientific communities.}
+}
+</pre>
+
+<a name="CobanEtAl2023"></a><pre>
 @inproceedings{<a href="mandel_conference.html#CobanEtAl2023">CobanEtAl2023</a>,
   author = {Enis Berk \c{C}oban and Megan Perra and Michael I Mandel},
   title = {Towards high resolution weather monitoring with sound data},
   year = {2024},
   booktitle = {Proceedings of the {IEEE} International Conference on Acoustics, Speech, and Signal Processing},
-  note = {To appear},
-  abstract = {}
+  pages = {1306--1310},
+  doi = {10.1109/ICASSP48485.2024.10445999},
+  eprint = {2309.16867},
+  eprinttype = {arxiv},
+  abstract = {Across various research domains, remotely-sensed weather products are valuable for answering many scientific questions; however, their temporal and spatial resolutions are often too coarse to answer many questions. For instance, in wildlife research, it's crucial to have fine-scaled, highly localized weather observations when studying animal movement and behavior. This paper harnesses acoustic data to identify variations in rain, wind and air temperature at different thresholds, with rain being the most successfully predicted. Training a model solely on acoustic data yields optimal results, but it demands labor-intensive sample labeling. Meanwhile, hourly satellite data from the MERRA-2 system, though sufficient for certain tasks, produced predictions that were notably less accurate in predict these acoustic labels. We find that acoustic classifiers can be trained from the MERRA-2 data that are more accurate than the raw MERRA-2 data itself. By using MERRA-2 to roughly identify rain in the acoustic data, we were able to produce a functional model without using human-validated labels. Since MERRA-2 has global coverage, our method offers a practical way to train rain models using acoustic datasets around the world.}
 }
 </pre>
 
@@ -351,9 +424,11 @@ disappointing ASR performance.}
 
 <a name="TrinhEtAl2022"></a><pre>
 @inproceedings{<a href="mandel_conference.html#TrinhEtAl2022">TrinhEtAl2022</a>,
-  author = {Viet Ahn Trinh and Hassan Salami Kavaki and Michael I Mandel},
+  author = {Viet Anh Trinh and Hassan Salami Kavaki and Michael I Mandel},
   title = {ImportantAug: a data augmentation agent for speech},
   booktitle = {Proceedings of the {IEEE} International Conference on Acoustics, Speech, and Signal Processing},
+  pages = {8592-8596},
+  doi = {10.1109/ICASSP43922.2022.9747003},
   year = 2022
 }
 </pre>
@@ -416,7 +491,7 @@ disappointing ASR performance.}
 @inproceedings{<a href="mandel_conference.html#GhalyAndMandel2020">GhalyAndMandel2020</a>,
   title = {Using Prosody to Improve Dependency Parsing},
   author = {Hussein Ghaly and Michael I Mandel},
-  booktitle = {Speech prosody},
+  booktitle = {Speech Prosody},
   year = {2020}
 }
 </pre>
@@ -798,7 +873,7 @@ rates in a mismatched training condition.}
 @inproceedings{<a href="mandel_conference.html#nandi14">nandi14</a>,
   author = {Arnab Nandi and Lilong Jiang and Michael I Mandel},
   title = {Gestural Query Specification},
-  booktitle = {Proceedings of the International Conference on Very Large Data Bases},
+  booktitle = {Proceedings of the International Conference on Very Large Databases},
   year = {2014},
   volume = 7,
   issue = 4,
@@ -935,7 +1010,7 @@ existing systems.}
 
 <a name="law09"></a><pre>
 @inproceedings{<a href="mandel_conference.html#law09">law09</a>,
-  title = {Evaluation of algorithms using games: the case of music annotation},
+  title = {Evaluation of algorithms using games: the case of music tagging},
   author = {Edith Law and Kris West and Michael I Mandel and Mert Bay and J. Stephen Downie},
   year = {2009},
   month = oct,
@@ -1077,7 +1152,43 @@ existing systems.}
 }
 </pre>
 
-<h1>Other</h1><a name="DavolEtAl2021"></a><pre>
+<a name="NiEtAl2017"></a><pre>
+@inproceedings{<a href="mandel_conference.html#NiEtAl2017">NiEtAl2017</a>,
+  author = {Zhao-Heng Ni and Ahmet Cem Yuksel and Xiuyan Ni and Michael I Mandel and Lei Xie},
+  title = {Confused or not Confused?},
+  booktitle = {Proceedings of the {ACM} International Conference on Bioinformatics, Computational Biology, and Health Informatics},
+  pages = {241--246},
+  doi = {10.1145/3107411.3107513},
+  year = {2017},
+  abstract = {Brain fog, also known as confusion, is one of the main reasons of the low performance in the learning process or any kind of daily task that involves and requires thinking. Detecting confusion in human's mind in real time is a challenging and important task which can be applied to online education, driver fatigue detection and so on. In this paper, we applied Bidirectional LSTM Recurrent Neural Networks to classify students' confusions. The results show that Bidirectional LSTM model achieves the state-of-the-art performance compared with other machine learning approaches, and shows strong robustness as evaluated by cross-validation. We can predict whether or not a student is confused in the accuracy of 73.3\%. Furthermore, we find the most important feature to detecting the brain confusion is gamma 1 wave of EEG signal. Our results suggest that machine learning is a potentially powerful tool to model and understand brain activities.}
+}
+</pre>
+
+<h1>Other</h1><a name="LiuEtAl2025"></a><pre>
+@inproceedings{<a href="mandel_workshop.html#LiuEtAl2025">LiuEtAl2025</a>,
+  author = {Jiawei Liu and Enis Berk \c{C}oban and Zarina Schevchenko and Hao Tang and Zhigang Zhu and Michael I Mandel and Johanna Devaney},
+  title = {An Evaluation of Interleaved Instruction Tuning on Semantic Reasoning Performance in an Audio {MLLM}},
+  booktitle = {Multimodal Algorithmic Reasoning Workshop at NeurIPS},
+  year = {2025},
+  eprint = {2511.02234},
+  eprinttype = {arxiv},
+  abstract = {Standard training for Multi-modal Large Language Models (MLLMs) involves concatenating non-textual information, like vision or audio, with a text prompt. This approach may not encourage deep integration of modalities, limiting the model's ability to leverage the core language model's reasoning capabilities. This work examined the impact of interleaved instruction tuning in an audio MLLM, where audio tokens are interleaved within the prompt. Using the Listen, Think, and Understand (LTU) model as a testbed, we conduct an experiment using the Synonym and Hypernym Audio Reasoning Dataset (SHARD), our newly created reasoning benchmark for audio-based semantic reasoning focusing on synonym and hypernym recognition. Our findings show that while even zero-shot interleaved prompting improves performance on our reasoning tasks, a small amount of fine-tuning using interleaved training prompts improves the results further, however, at the expense of the MLLM's audio labeling ability.}
+}
+</pre>
+
+<a name="CobanMandelDevaney2024"></a><pre>
+@inproceedings{<a href="mandel_workshop.html#CobanMandelDevaney2024">CobanMandelDevaney2024</a>,
+  author = {Enis Berk \c{C}oban and Michael I Mandel and Johanna Devaney},
+  title = {What do {MLLM}s hear? Examining reasoning with text and sound components in Multimodal Large Language Models},
+  booktitle = {Audio Imagination Workshop at NeurIPS},
+  year = {2024},
+  eprint = {2406.04615},
+  eprinttype = {arxiv},
+  abstract = {Large Language Models (LLMs) have demonstrated remarkable reasoning capabilities, notably in connecting ideas and adhering to logical rules to solve problems. These models have evolved to accommodate various data modalities, including sound and images, known as multimodal LLMs (MLLMs), which are capable of describing images or sound recordings. Previous work has demonstrated that when the LLM component in MLLMs is frozen, the audio or visual encoder serves to caption the sound or image input facilitating text-based reasoning with the LLM component. We are interested in using the LLM's reasoning capabilities in order to facilitate classification. In this paper, we demonstrate through a captioning/classification experiment that an audio MLLM cannot fully leverage its LLM's text-based reasoning when generating audio captions. We also consider how this may be due to MLLMs separately representing auditory and textual information such that it severs the reasoning pathway from the LLM to the audio encoder.}
+}
+</pre>
+
+<a name="DavolEtAl2021"></a><pre>
 @inproceedings{<a href="mandel_workshop.html#DavolEtAl2021">DavolEtAl2021</a>,
   title = {Automated Soundscape Analysis Reveals Strong Influence of Time Since Wildfire on Boreal Breeding Birds},
   author = {Davol, Eleanor and Boelman, Natalie and Brinkman, Todd and Brown, Carissa and Liston, Glen and Mandel, Michael and Coban, Enis and Perra, Megan and Reid, Kirsten and Leorna, Scott and others},
@@ -1339,6 +1450,18 @@ in-depth analysis of which we are aware.},
   doi = {10.1109/CVPR.2004.200},
   http = {<a href="http://ssg.mit.edu/nbp/">http://ssg.mit.edu/nbp/</a>},
   abstract = {This paper develops probabilistic methods for visual tracking of a three-dimensional geometric hand model from monocular image sequences. We consider a redundant representation in which each model component is described by its position and orientation in the world coordinate frame. A prior model is then defined which enforces the kinematic constraints implied by the model's joints. We show that this prior has a local structure, and is in fact a pairwise Markov random field. Furthermore, our redundant representation allows color and edge-based likelihood measures, such as the Chamfer distance, to be similarly decomposed in cases where there is no self-occlusion. Given this graphical model of hand kinematics, we may track the hand's motion using the recently proposed nonparametric belief propagation (NBP) algorithm. Like particle filters, NBP approximates the posterior distribution over hand configurations as a collection of samples. However, NBP uses the graphical structure to greatly reduce the dimensionality of these distributions, providing improved robustness. Several methods are used to improve NBP's computational efficiency, including a novel KD-tree based method for fast Chamfer distance evaluation. We provide simulations showing that NBP may be used to refine inaccurate model initializations, as well as track hand motion through extended image sequences.}
+}
+</pre>
+
+<a name="NiAndMandel2020c"></a><pre>
+@inproceedings{<a href="mandel_workshop.html#NiAndMandel2020c">NiAndMandel2020c</a>,
+  author = {Zhao-Heng Ni and Michael I Mandel},
+  title = {{CUNY} Speech Diarization System for the {CHiME-6} Challenge},
+  booktitle = {International Workshop on Speech Processing in Everyday Environments ({CHiME})},
+  pages = {55--57},
+  doi = {10.21437/CHiME.2020-12},
+  year = {2020},
+  abstract = {In this paper, we present a speech diarization system for the second track of the CHiME-6 challenge. Different from using the Agglomerative Hierarchical Clustering (AHC) algorithm in the baseline system, we apply the spectral clustering algorithm on the similarity matrices generated by probabilistic linear discriminant analysis (PLDA). To overcome the speech overlap problem, we apply a post-processing stage which detects the overlap in the segment and assign the segment to two speakers. The results show that our system reduces the word error rate to 76.04\% for the development set and 72.74\% for the evaluation set.}
 }
 </pre>
 
