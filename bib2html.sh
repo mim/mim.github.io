@@ -36,6 +36,11 @@ title: BibTeX for Publications -- Michael I Mandel
 </div>
 EOF
 
+# BibTeX braces like {{emg2qwerty}: ...} are not Liquid; keep Jekyll out.
+for file in $ALLHTML $ALLABSHTML $ALLBIBHTML ; do
+    echo '{% raw %}' >> $file
+done
+
 for n in `seq ${#AUXS[@]}` ; do
     AUX=${AUXS[$n-1]}
     NAME=${NAMES[$n-1]}
@@ -79,4 +84,8 @@ for n in `seq ${#AUXS[@]}` ; do
     rm $HTML
     rm $BIBHTML
     rm $ABSHTML
+done
+
+for file in $ALLHTML $ALLABSHTML $ALLBIBHTML ; do
+    echo '{% endraw %}' >> $file
 done
