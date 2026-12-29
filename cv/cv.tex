@@ -1,0 +1,909 @@
+% -*- TeX-PDF-mode: t -*-
+
+% Education
+% Work experience
+% Publications
+% Teaching
+% Awards
+% Invited talks
+% Other contributions
+% Skills
+
+\documentclass{article}
+
+\usepackage[ManyBibs,LabelsAligned]{currvita}
+%\usepackage{natbib}
+\usepackage{bibunits}  % multiple bibliographies
+\usepackage{charter}   % font
+%\usepackage{bembo}    % font
+\usepackage{microtype}
+
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[colorlinks=true,
+  linkcolor=RoyalBlue,
+  citecolor=RoyalBlue,
+  anchorcolor=RoyalBlue,
+  urlcolor=RoyalBlue]{hyperref}
+
+% Change margins as seen in
+% http://web.mit.edu/answers/latex/formatting/latex_margins.html
+\addtolength{\oddsidemargin}{-.5in}
+\addtolength{\evensidemargin}{-.5in}
+\addtolength{\textwidth}{1.0in}
+
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+
+\AtBeginDocument{%
+  \settowidth{\cvlabelwidth}{%
+    \cvlabelfont 2009 Sep (exp)%
+  }%
+}
+%\newcommand{\joblistspace}{\vspace{-.5em}}
+\newcommand{\joblistspace}{\vspace{-.8em}}
+\newcommand{\listspace}{\vspace{-.8em}}
+
+\newcommand{\cpp}{C\hspace{-1pt}+\hspace{-1.5pt}+ }
+\newcommand{\udm}{Universit\'{e} de Montr\'{e}al}
+
+\begin{document}
+\cvplace{Brooklyn}
+\begin{cv}{Michael I Mandel \hfill
+    \normalsize{\textbf{mim@mr-pc.org $\cdot$
+    347-881-6165 $\cdot$
+    http://mr-pc.org}}}
+\vspace{3ex}
+
+%   \begin{cvlist}{}
+%   \item
+%   \begin{minipage}{0.3\textwidth}
+%     \textbf{Contact information} \\
+%     mim @ ee columbia edu \\
+%     http://mr-pc.org \\
+%     347-881-6165
+%   \end{minipage}
+%   %%%
+%   \hfill
+%   %%%
+%   \begin{minipage}{0.42\textwidth}    
+%   \end{minipage}
+%   \end{cvlist}
+
+  \begin{cvlist}{Current position}
+  \item Research Scientist, Reality Labs at Meta
+  \item Adjunct Faculty, Computer Science PhD Program, CUNY Graduate Center.
+  \end{cvlist}
+
+  \begin{cvlist}{Research interests} \itemsep -5pt
+  % \item Big data sound analytics
+  \item Signal processing and deep learning for surface electromyography
+  \item Deep learning for speech, audio, and music
+  \item Noise robust automatic speech recognition and speech enhancement
+  \item Very high quality speech enhancement via speech synthesis
+  \item Psychoacoustics of speech perception in noise
+  % \item Speech intelligibility prediction
+  % \item Music, speech, and audio processing and understanding
+  % \item Machine learning, especially Bayesian methods and deep architectures
+  % \item Computational auditory scene analysis and source separation
+  % \item Music recommendation and similarity, music information retrieval
+  % \item Computational music analysis
+  \end{cvlist}
+
+  \begin{cvlist}{Education}
+  \item[2010 Feb] PhD with distinction in Electrical Engineering,
+    Columbia University 
+    \listspace
+    \begin{itemize} \itemsep -2pt
+    \item Dissertation: ``Binaural Model-Based Source
+      Separation and Localization''
+    \item Committee: Daniel Ellis (advisor), Barbara
+      Shinn-Cunningham, Shih-Fu Chang, Richard Stern, Xiaodong Wang
+    \end{itemize}
+  \item[2008 May] MPhil in Electrical Engineering, Columbia University
+  \item[2006 Feb] MS in Electrical Engineering, Columbia University,
+    % \listspace
+    % \begin{itemize} \itemsep -2pt
+  % \item
+    GPA: 4.1/4.0
+    % \item Relevant course work:
+    %   Bayesian Data Analysis,
+    %   Detection / Estimation Theory,
+    %   Advanced Machine Learning,
+    %   Computational Imaging,
+    %   Speech Recognition
+    % \end{itemize}
+  \item[2004 Jun] BS in Computer Science and Engineering, MIT,
+    % \listspace
+    % \begin{itemize} \itemsep -2pt
+  %\item
+    GPA: 4.9/5.0
+%     \item Relevant course work:
+%       Intro to Communication, Control, and Signal Processing,
+%       Applied Probability,
+%       Machine Vision,
+%       The Human Intelligence Enterprise,
+%       Audio Processing by Humans and Machines      
+% %       6.011: Intro to Communication, Control, and Signal Processing,
+% %       6.431: Applied Probability,
+% %       6.801: Machine Vision,
+% %       6.803: The Human Intelligence Enterprise,
+% %       21M.566: Audio Processing by Humans and Machines      
+    % \end{itemize}
+  \end{cvlist}
+
+  \begin{cvlist}{Academic positions}
+  \item[2018 -- 2023] \textbf{Brooklyn College, CUNY}, Computer \&
+    Info.\ Science, Associate Professor
+  \item[2015 -- 2018] \textbf{Brooklyn College, CUNY}, Computer \&
+    Info.\ Science, Assistant Professor
+  \item[2016 -- 2023] \textbf{Graduate Center, CUNY}, Linguistics
+    PhD Program, Assistant Professor
+  \item[2015 -- 2023] \textbf{Graduate Center, CUNY}, Computer
+    Science PhD Program, Assistant Professor
+  \item[2015 Jul--Aug] \textbf{Jelinek Speech and Language
+      Technologies Workshop}, Far-field Speech team, Senior member
+  \item[2012 -- 2015] \textbf{The Ohio State University}, Computer
+    Science \& Eng., Research Scientist
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Developing a research program in machine listening in the
+    %   department of Computer Science and Engineering.
+    % \end{itemize}
+  \item[2014 May--Jun] \textbf{T\'el\'ecom ParisTech}, Signal \&
+    Image Processing, Visiting professor, AAO Group
+  \item[2009 -- 2010] \textbf{\udm}, D\'epartement d'informatique et
+    de recherche op\'erationnelle, Postdoctoral researcher, LISA Lab 
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Developed machine learning algorithms to identify
+    %   relationships between social tags for music.
+    % \item Published two articles in high-impact journals.
+    % \item Mentored one PhD student.
+    % \end{itemize}
+  \item[2004 -- 2009] \textbf{Columbia University}, Electrical Engineering,
+    Research Assistant, LabROSA
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Applied machine learning to human-like sound source separation.
+    % \item Studied music classification, music similarity, and playlist
+    %   generation.
+    % \item Co-lectured PhD-level course three times, TA-ed
+    %   masters-level course
+  \item[2008 May--Jun] \textbf{Boston University}, Cog.\ \& Neur.\
+    Sys., Visiting scholar, Shinn-Cunningham Lab
+    % \end{itemize}
+  \item[2003 -- 2004] \textbf{MIT}, CS/AI Lab,
+    Undergraduate RA for Prof Bill Freeman
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Built a Nonparametric Belief Propagation-based hand/finger
+    %   tracker.
+    % \item Coauthored papers published at NIPS 2004 and a CVPR
+    %   2004 workshop
+    % \item Wrote Matlab, Mex, and \cpp{} code for an NBP library,
+    %   including parallelization.
+    % \end{itemize}
+
+  \item[2002 -- 2004]\textbf{MIT}, MediaLab,
+    Undergraduate RA for Prof Barry Vercoe
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Developed analysis-by-synthesis transcription system using
+    %   midi piano.
+    % \item Explored algorithms for finding song structure via STFT frame
+    %   similarity.
+    % \item Developed an image quilting-like sound texture
+    %   synthesizer.
+    % \end{itemize}
+  \end{cvlist}
+    
+  \begin{cvlist}{Work experience}
+  \item[2020 -- present] \textbf{Reality Labs at Meta}, New York, NY,
+    Research Scientist
+  \item[2018 -- 2019] \textbf{CTRL-Labs}, New York, NY, Visiting Scientist
+  \item[2017 Jun--Aug] \textbf{HearUNow, Inc}, Woodside, CA, Consultant
+  \item[2010 -- 2012] \textbf{Audience, Inc}, Mountain View,
+    CA, Algorithm developer
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Research and development in noise suppression for mobile phones.
+    % \end{itemize}
+  \item[2009 -- 2010] \textbf{Musically Intelligent Machines LLC},
+    New York, NY, Founder, CEO
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Developing technology to automatically describe music.
+    % \item Ran all aspects of business: marketing, sales, development,
+    %   etc.
+    % \end{itemize}
+  % \newpage
+  \item[2007 Jun--Aug] \textbf{Google, Inc.}, New York, NY, Software
+    Engineering Intern, Google News
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Designed and implemented continuously running news
+    %   story-identification system in \cpp{} using MapReduce and BigTable.
+    % \item Designed and ran experiment to collect ground truth article
+    %   similarity.
+    % \end{itemize}
+  \item[2006 Mar--Sep] \textbf{Owl Multimedia}, New York, NY,
+    Co-founder, Dir.\ Technology
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Designed and implemented client- and server-side
+    %   feature extraction enabling audio-based music search.
+    % \item Managed two developers on design and implementation of main
+    %   site.
+    % \item Administered and maintained database and web servers.
+    % \end{itemize}
+
+  \item[2004 Jun--Aug]\textbf{Bose Corporation}, Framingham, MA,
+    Research intern, uMusic\texttrademark{} project
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Conducted listening survey studying perceptual and emotional
+    %   reactions to music.
+    % \item Prototyped machine listening for uMusic\texttrademark{} system
+    %   using survey data.
+    % \end{itemize}
+  \end{cvlist}
+
+  %\newpage
+  \begin{cvlist}{Funding}
+  \item \textbf{National Science Foundation} Award OPP-1839185, September
+    2018 -- August 2023. ``Collaborative Research: Navigating the New Arctic
+    (NNA): Soundscape ecology to assess environmental and anthropogenic
+    controls on wildlife behavior.'' PI: Michael Mandel. \$535,581.
+  \item \textbf{National Science Foundation} Award IIS-1750383, June 2018 -- May 2023. ``CAREER: Integrating perceptual models of auditory importance into deep learning-based noise-robust speech recognition.'' PI: Michael Mandel. \$497,162.
+  \item \textbf{National Science Foundation} REU Supplement to Award IIS-1618061. July 2017 -- December 2017. \$8,000.
+  \item \textbf{Alfred P Sloan Foundation} CUNY Junior Faculty Research
+    Award for Science and Engineering (JFRASE). April 2017 -- March
+    2018. \$50,000.
+  \item \textbf{National Science Foundation} Award IIS-1618061, June
+    2016 -- May 2019. ``RI: Small: Concatenative Resynthesis for Very
+    High Quality Speech Enhancement.'' PI: Michael Mandel.
+    \$449,958.
+  \item \textbf{PSC-CUNY Research Award}, Trad-B Project \#69638-00 47, July
+    2016, ``A game for identifying important speech cues.'' PI:
+    Michael Mandel. \$5,931.
+  \item \textbf{Google Research Award}, February 2016, ``Incorporating
+    a speech model into multichannel spatial clustering.'' PI: Michael
+    Mandel. \$50,430.
+  \item[ ] \textbf{National Endowment for the Humanities} Award
+    HD-228966-15, May 2015 -- October 2016. ``Automatic Music
+    Performance Analysis and Comparison Toolkit (AMPACT): An empirical
+    exploration of expressive musical performance.'' PI: Johanna
+    Devaney. Co-PI: Michael Mandel. \$59,843
+  \item \textbf{National Science Foundation} Award IIS-1409431, June
+    2014 -- May 2017. ``RI: Medium: Deep Neural Networks for Robust Speech
+    Recognition through Integrated Acoustic Modeling and Separation.'' PI:
+    Eric Fosler-Lussier, Co-PIs: Michael Mandel and DeLiang Wang. \$798,082.
+  \item \textbf{Telecom ParisTech}, February 2014, ``Learning to
+    recognize sounds for the separation of musical mixtures.'' PI:
+    Michael Mandel. \$5,641.
+  \item \textbf{Google Research Award}, August 2013, ``Learning to
+    recognize sounds for separation.'' PI: Michael Mandel. \$49,308.
+  \end{cvlist}
+
+  %\newpage
+  \begin{cvlist}{Awards}
+  \item \textbf{Top 10\% of reviewers} NIPS 2018, awarded free registration
+  \item \textbf{Third prize} for project ``Auditory Bubbles Game'', New York City Media Lab Summit, Demo Expo, 2017, \$500
+  \item \textbf{Outstanding undergraduate research
+      mentor}, Ohio State University, 2013
+  \item \textbf{Postdoctoral research fellowship}, Le Fonds
+    qu\'eb\'ecois de la recherche sur la nature et les technologies,
+    Merit Scholarship Program for Foreign Students 2009--2010,
+    \$35,000
+  \item \textbf{Dissertation with distinction}, top 10\% of Columbia
+    dissertations
+  \item \textbf{Presidential Fellowship}, Columbia University
+    School of Engineering and Applied Sciences, 2004--2009, \$116,700
+    plus tuition:
+    \listspace
+    \begin{itemize} \itemsep -2pt
+      % fall 2004: 10k, spring 2005: 12.5k, summer 2005: 7.5k
+    \item Sep 2004 -- Aug 2005: \$30,000 + 2 semesters' tuition
+      % fall 2005: 10k, spring 2006: 12.5k, summer 2006: off
+    \item Sep 2005 -- May 2006: \$22,500 + 2 semesters' tuition
+      % fall 2006: off, spring 2007: 14.6k, summer 2007: off
+    \item Jan 2007 -- May 2007: \$14,600 + 1 semester's tuition
+      % fall 2007: 11.7k, spring 2008: 14.6k, summer 2008: 8.8k
+    \item Sep 2007 -- Aug 2008: \$35,000 + 2 semesters' tuition
+      % fall 2008: ???, spring 2009: 14.6k
+    \item Jan 2009 -- May 2009: \$14,600 + 1 semester's tuition
+    \end{itemize}
+  \item \textbf{Second place}, Columbia Venture Competition 2009,
+    Columbia University School of Enchineering and Applied Sciences,
+    \$7,000
+  \item \textbf{First place}, Music Information Retrieval Evaluation
+    eXchange 2008 Audio Artist and Classical Composer Identification
+    task.  Tied for first place in Audio Tag Classification task.
+  \item \textbf{First place}, Music Information Retrieval Evaluation
+    eXchange 2005 Audio Artist Identification.
+  \item \textbf{Honorable mention}, NSF Graduate Research Fellowship
+    Program, 2004.
+  \item \textbf{Top 5\%} of 180 students in 6.003: Signals and
+    Systems, May 2002.
+  \item \textbf{Emerson Music Scholarship} to study saxophone with
+    Jeff Harrington at the Berklee School of Music, 2001--2002 and
+    2002--2003, \$1,200 total.
+  \end{cvlist}
+
+  %\newpage
+  \begin{cvlist}{Publications}
+    \newcommand{\bibunitstyle}{ieeetr}
+
+    \begin{bibunit}[\bibunitstyle]
+    \item[{\parbox[t][0pt][t]{0.5in}{Books,\\ Chapters,\\ Theses}}]
+      \nocite{mandel19}
+      \nocite{mandel16e}
+      \nocite{MandelAndBarker2017}
+      \nocite{XiaoEtAl2017}
+      \nocite{devaney16b}
+      \nocite{mandel09c}
+      \nocite{bertin-mahieux09}
+      \putbib[strings_long,mandel]
+    \end{bibunit}
+
+    \begin{bibunit}[\bibunitstyle]
+    \item[Journal]
+      \nocite{KaifoshEtAl2025}
+      \nocite{TrinhAndMandel2020b}
+      \nocite{mandelEtAl2019}
+      \nocite{mandel16c}
+      \nocite{JiangEtAl2013}
+      \nocite{larochelle12}
+      \nocite{devaney12a}
+      \nocite{mandel11b}
+      \nocite{weiss11}
+      \nocite{mandel10a}
+      \nocite{mandel09a}
+      \nocite{mandel08b}
+      \nocite{huang08}
+      \nocite{mandel06b}
+      \putbib[strings_long,mandel]
+    \end{bibunit}
+
+    \begin{bibunit}[\bibunitstyle]
+    \item[Conference]
+      \nocite{KavakiAndMandel2025}
+      \nocite{SivakumarEtAl2024}
+      \nocite{CobanEtAl2023}
+      \nocite{SyedAndMandel2023}
+      \nocite{TrinhEtAl2022}
+      \nocite{CobanEtAl2022}
+      \nocite{CobanEtAl2021}
+      \nocite{NiEtAl2020}
+      \nocite{KavakiAndMandel2020}
+      \nocite{TrinhAndMandel2020}
+      \nocite{GhalyAndMandel2020}
+      \nocite{CobanEtAl2020}
+      \nocite{MaitiAndMandel2019c}
+      \nocite{NiAndMandel2019}
+      \nocite{MaitiAndMandel2019b}
+      \nocite{MaitiAndMandel2019}
+      \nocite{TrinhEtAl2018}
+      \nocite{SyedEtAl2018}
+      \nocite{MaitiEtAl2018}
+      \nocite{MaitiAndMandel2017}
+      \nocite{NiEtAl2017}
+      \nocite{syed17}
+      \nocite{devaney17}
+      \nocite{mandel16b}
+      \nocite{mandel16}
+      \nocite{erdogan16}
+      \nocite{xiao16}
+      \nocite{bagchi15}
+      \nocite{mandel15d}
+      \nocite{tirumala15}
+      \nocite{mandel15c}
+      \nocite{mandel14c}
+      \nocite{mandel14b}
+      \nocite{mandel14a}
+      \nocite{nandi14}
+      \nocite{mandel13}
+      \nocite{roman13}
+      \nocite{devaney12b}
+      \nocite{devaney11}
+      \nocite{mandel10b}
+      \nocite{bergstra10}
+      \nocite{law09}
+      \nocite{mandel09b}
+      \nocite{devaney09}
+      \nocite{weiss08}
+      \nocite{mandel08a}
+      \nocite{ellis08}
+      \nocite{mandel07c}
+      \nocite{mandel07b}
+      \nocite{mandel07a}
+      \nocite{mandel05}
+      \nocite{sudderth05}
+      \putbib[strings_long,mandel]
+    \end{bibunit}
+
+    \begin{bibunit}[\bibunitstyle]
+    \item[Other]
+      \nocite{LiuEtAl2025}
+      \nocite{CobanMandelDevaney2024}
+      \nocite{DavolEtAl2021}
+      \nocite{NiEtAl2020b}
+      \nocite{GrezesEtAl2020}
+      \nocite{GrezesEtAl2020b}
+      \nocite{CaiEtAl2020}
+      \nocite{NiAndMandel2020c}
+      \nocite{WatanabeEtAl2020}
+      \nocite{NiAndMandel2019b}
+      \nocite{mandelEtAl2019b}
+      \nocite{GroverEtAl2018}
+      \nocite{GhalyEtA2017}
+      \nocite{choi17}
+      \nocite{mandel15b}
+      \nocite{mandel15a}
+      \nocite{mandel14d}
+      \nocite{nandi13}
+      \nocite{mandel11a}
+      \nocite{mandel06a}
+      \nocite{sudderth04}
+      \putbib[strings_long,mandel]
+    \end{bibunit}
+
+%%     \begin{bibunit}[\bibunitstyle]
+%%     \item[Patent]
+%%       \nocite{poliner08}
+%%       \nocite{athineos07}
+%%       \putbib[strings_long,mandel]
+%%     \end{bibunit}
+  \end{cvlist}
+
+  %\newpage
+  \begin{cvlist}{Teaching}
+  \item[\emph{CUNY Graduate Center, Computer Science Program}]
+  \item[2019 Spring] 83060: Speech and Audio Understanding,
+    Instructor, 10 PhD students
+  \item[2016 Fall] 83060: Speech and Audio Understanding,
+    Instructor, 9 PhD students
+  \item[\emph{CUNY Graduate Center, Linguistics Program}]
+  \item[2020 Spring] 83800: Methods in Computational Linguistics II,
+    Instructor, 17 masters students
+  \item[2017 Fall] 78100: Methods in Computational Linguistics I,
+    Instructor, 12 masters students
+  \item[\emph{Brooklyn College, Department of Computer and
+      Information Science}]
+  \item[2020 Spring] 3620: Computer Graphics,
+    Instructor, 40 undergraduate students
+  \item[2019 Spring] 3620: Computer Graphics,
+    Instructor, 40 undergraduate students
+  \item[2018 Fall] 7610X: Multimedia databases,
+    Instructor, 13 masters students
+  \item[2018 Spring] 1600: Intro.\ to Multimedia Computing,
+    Instructor, 40 undergraduate students
+  \item[2017 Fall] 7610X: Multimedia databases,
+    Instructor, 20 masters students
+  \item[2017 Spring] 1600: Intro.\ to Multimedia Computing,
+    Instructor, 35 undergraduate students
+  \item[2016 Spring] 7610X: Multimedia databases,
+    Instructor, 12 masters students
+  \item[2016 Spring] 1600: Intro.\ to Multimedia Computing,
+    Instructor, 35 undergraduate students
+  \item[2015 Fall] 1600: Intro.\ to Multimedia Computing,
+    Instructor, 32 undergraduate students
+  \item[\emph{The Ohio State University, Department of Computer
+      Science and Engineering}]
+  \item[2014 Fall] 5226: Neural networks, Instructor, 25 masters students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Masters-level course, 25 students, 1 grader
+    % \item Develop and present all lectures, create homeworks and exams
+    % \item Students' overall rating: 4.8/5.0
+    % \end{itemize}
+  \item 6539: Speech \& language reading group, Co-instructor, 16
+    students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Masters-level course, 16 students
+    % \item Manage presentations, paper selection, discussion
+    % \item Students' overall rating: 4.9/5.0
+    % \end{itemize}
+  \item[2014 Spring] 6539: Speech \& language reading group,
+    Co-instructor, 10 students
+  \item[2013 Fall] 6539: Speech \& language reading group,
+    Co-instructor, 11 students
+  \item[2013 July] Machine learning, Sennheiser Technology \&
+    Innovation Center, Instructor 
+    \joblistspace
+    \begin{itemize} \itemsep -2pt
+    \item 5-day course for 8 Sennheiser employees
+    \item Designed course, created materials, presented 
+      lectures and labs
+    \end{itemize}
+  \item[\emph{Columbia University, Department of Electrical Engineering}]
+  \item[2009 Spring] 6820: Speech \& audio processing \&
+    recognition, Co-lecturer, 7 students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item PhD-level course, 7 students
+    % \item Delivered 5 of 12 lectures, advised students on projects,
+    %   graded homeworks
+    % \end{itemize}
+  \item[2008 Fall] 4810: Digital Signal Processing, Teaching
+    Assistant, 60 masters students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Masters-level course, 60 students
+    % \item Advised students on homeworks, provided tutorials, graded
+    %   exams
+    % \end{itemize}
+  \item[2008 Summer] 6820: Speech \& audio processing \&
+    recognition, Manager, 5 PhD students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item Columbia Video Network: presented online using pre-recorded
+    %   lectures
+    % \item PhD-level course, 5 students
+    % \item Ran all aspects of course including grading and project
+    %   advice
+    % \end{itemize}
+  \item[2008 Spring] 6820: Speech \& audio processing \&
+    recognition, Co-lecturer, 9 PhD students
+    % \joblistspace
+    % \begin{itemize} \itemsep -2pt
+    % \item PhD-level course, 9 students
+    % \item Delivered 5 of 12 lectures, advised students on projects,
+    %   graded homeworks 
+    % \item Overhauled course materials including slides and reading
+    %   list
+    % \end{itemize}
+  \end{cvlist}
+
+  % \newpage
+  \begin{cvlist}{Theses supervised}
+  \item[\emph{PhD}]
+  \item[2025 Jun] Enis Berk \c{C}oban, ``Low-Resource Ecoacoustic Audio
+    Classification.'' CUNY Graduate Center, Computer Science
+  \item[2022 Sep] Ali Raza Syed, ``Data-centric machine learning for speech
+    and audio.'' CUNY Graduate Center, Computer Science
+  \item[2022 Jun] Felix Grezes, ``Finite Gaussian Neurons: Defending against
+    adversarial attacks by making neural networks say `I don't know'.'' CUNY
+    Graduate Center, Computer Science
+  \item[2021 Nov] Viet Anh Trinh, ``Identifying, evaluating, and applying
+    importance maps for speech.'' CUNY Graduate Center, Computer Science
+  \item[2020 Dec] Soumi Maiti, ``Speech enhancement using speech synthesis
+    techniques.'' CUNY Graduate Center, Computer Science
+  \item[2020 Jan] Hussein Ghaly, ``Computational approaches to the
+    syntax-prosody interface: using prosody to improve parsing.'' CUNY
+    Graduate Center, Linguistics
+  \item[2018 Feb] Min Ma, ``Adaptation and augmentation: Towards better
+    rescoring strategies for automatic speech recognition and spoken term
+    detection.'' CUNY Graduate Center, Computer Science
+  \item[\emph{Masters}]
+  \item[2021 May] Ronald Adomako, ``GOES-R Supervised Machine Learning.''
+    The City College of the City University of New York, MA in Data Science
+    and Engineering
+  \item[2019 Apr] Mengxuan Zhao, ``The Perception of Mandarin Tones in
+    ``Bubble'' Noise by Native and L2 Listeners.'' CUNY Graduate Center, MA
+    in Computational Linguistics
+  \item[2018 Jun] Daniel Chait, ``Extract and synthesize: Percussive
+    instruments.'' Brooklyn College, MA in Computer Science
+  \item[2018 Apr] Jiyoung Choi, ``Speech perception in `bubble' noise:
+    Korean fricatives and affricates by native and non-native Korean
+    listeners.'' CUNY Graduate Center, MA in Computational Linguistics
+  \item[\emph{Bachelors}]
+  \item[2019 May] Shelby Ahmed, ``Human Listening Cues and Machine
+    Listening.'' Brooklyn College, Computer and Information Science Honors
+    Thesis.
+  \item[2018 May] Oleksandr Loyko, ``deep beamforming network for
+    multi-channel speech recognition.'' Brooklyn College, Computer and
+    Information Science Honors Thesis
+  \item[2013 May] Jordan Hawkins, ``Automating Music Production with Music
+    Information Retrieval.'' Ohio State University, Electrical and Computer
+    Engineering, Honors Research Thesis
+  \end{cvlist}
+
+  \begin{cvlist}{Students supervised}
+  \item[\emph{PhD}]
+  \item[2022--2023] Enis Berk \c{C}oban, Zhaoheng Ni, Hassan Salami
+  \item[2021--2022] Enis Berk \c{C}oban, Felix Grezes, Zhaoheng Ni, Hassan
+    Salami, Ali Raza Syed
+  \item[2020--2021] Enis Berk \c{C}oban, Felix Grezes, Zhaoheng Ni, Soumi
+    Maiti, Hassan Salami, Ali Raza Syed, Trinh Viet Anh
+  \item[2019--2020] Enis Berk \c{C}oban, Hussein Ghaly, Felix Grezes,
+    Zhaoheng Ni, Soumi Maiti, Hassan Salami, Ali Raza Syed, Trinh Viet Anh
+  \item[2018--2019] Hussein Ghaly, Felix Grezes, Zhaoheng Ni, Soumi Maiti,
+    Hassan Salami, Ali Raza Syed, Trinh Viet Anh
+  \item[2017--2018] Hussein Ghaly, Felix Grezes, Min Ma, Zhaoheng Ni, Soumi
+    Maiti, Ali Raza Syed, Trinh Viet Anh
+  \item[2016--2017] Felix Grezes, Min Ma, Zhaoheng Ni, Soumi Maiti, Ali Raza
+    Syed, Trinh Viet Anh
+  \item[2014--2015] Young Suk Cho
+  \item[2013--2014] Young Suk Cho
+  \item[\emph{MA}]
+  \item[2020--2021] Ronald Adomako
+  \item[2018--2019] Mengxuan Zhao
+  \item[2017--2018] Daniel Chait, Jiyoung Choi, Mengxuan Zhao
+  \item[2016--2017] Daniel Chait, Jiyoung Choi
+  \item[2015--2016] Sreyas Srimath Tirumala
+  \item[\emph{BS}]
+  \item[2019--2020] Michael Aleksa, Vadzim Arlou, Amara Auguste, Abdelkader
+    Draou, Minlu Jiang, Alex R Jones, Isaiah Khan, Chao Liang, Xin Liu,
+    Christian Sarcona, Yang Tao, Elsie Urena, Xiaojun Wu
+  \item[2018--2019] Shelby Ahmed, Ethan Boiangu, Lauren Burgess, Joey Ching,
+    Hakeem Gayle, Abdullah Gulfam, Xin Liu, Nikita Reshetov, Christian
+    Sarcona, Harry Shomer
+  \item[2017--2018] Shelby Ahmed, Eugene Chen, Joey Ching, Xiaowen Huang,
+    Dzmitry Kasinets, Oleksandr Loyko, Max Ohsawa, Christian Sarcona, Max
+    Shteyman, Muhammad Tahir Vali
+  \item[2016--2017] Alex Aquino, Eugene Chen, Heriberto Cortes, Renee Esses,
+    Klanti Islam
+  \item[2014--2015] Thomas Lyons, Benjamin Oberhaus, Rachel Nelson
+  \item[2013--2014] Santosh Kantharaj, Kyle MacNicholas, Austin Mackey, Erik
+    Ringman
+  \item[2012--2013] Jordan Hawkins
+  \end{cvlist}
+
+  %\newpage
+  \begin{cvlist}{Invited talks}
+  \item[] ``Speech and Audio Processing in non-invasive brain-computer
+    interfaces at Meta''
+  \item[2024 Jan 26] Johns Hopkins University, Center for Language and
+    Speech Processing Seminar Series
+  \item[] ``Non-invasive neural interfaces and challenges''
+  \item[2022 Feb 25] Mila Tea Talks
+  \item[] ``High fidelity modeling of speech with neural synthesizers''
+  \item[2019 Sep 27] Betaworks Render: Hearing Voices
+  \item[] ``Navigating the new arctic with ecoacoustics''
+  \item[2019 Sep 15] Bloomberg Data 4 Good Exchange
+  \item[] ``Very high quality speech enhancement via speech synthesis''
+  \item[2019 Sep 19] CUNY Graduate Center Computer Science Back to School Event
+  \item[2019 Aug 16] Betaworks Deep Dive
+  \item[2019 Jul 11] CUNY Summer Undergraduate Research Program
+  \item[2019 Jun 27] Google Sound Understanding Group Seminar
+  \item[2019 Jun 23] NYC MediaLab Synthetic Media working group
+  \item[2019 Jun 11] NYC MediaLab Machines+Media working group
+  \item[] ``Building noise robust machine listeners with data and inspiration
+    from humans''
+  \item[2019 Mar 07] Brooklyn College Biology Seminar
+  \item[2019 Jan 22] Henan Institute of Science and Technology
+  \item[2018 Nov 08] CUNY City Tech
+  \item[2018 Apr 23] Brooklyn College visiting lecture, Computer Assisted
+    Composition
+  \item[2018 Apr 13] Ohio State University
+  \item[2018 Apr 03] Northeastern University
+  \item[2018 Mar 05] New York University
+  \item[] ``Noise robust speech processing using strong and weak models''
+  \item[2017 Sep 07] JP Morgan Chase
+  \item[] ``Auditory bubbles: Estimating time frequency importance functions
+    of speech and music''
+  \item[2016 Dec 16] Spotify
+  \item[2016 Nov 11] New York University
+  \item[] ``Multichannel spatial clustering at the 2015 Jelinek Workshop''
+  \item[2015 Oct 22] Speech and Audio in the Northeast (SANE) Workshop
+  \item[] ``Analysis-by-synthesis for source separation and speech recognition''
+  \item[2015 Sep 09] Columbia University
+  \item[] ``Noise robustness in Automatic Speech Recognition''
+  \item[2015 Jun 29] Jelinek Speech and Language Technologies Summer School
+  \item[] ``Machine learning and optimization in speech analysis-by-synthesis
+    systems''
+  \item[2015 Apr 01] Telecom ParisTech
+  \item[] ``Auditory bubbles: Estimating time frequency importance functions''
+  \item[2015 Mar 20] CCRMA Hearing Seminar
+  \item[2014 Jul 11] McMaster University
+  \item[2014 Jun 25] \'Ecole Normal Sup\'erieure
+  \item[] ``Analysis-by-synthesis for speech recognition and source separation''
+  \item[2015 Mar 18] Google
+  \item[] ``Rich models of digital media: Driving analysis from human
+    perception''
+  \item[2015 Mar 16] York University
+  \item[] ``Detailed models for understanding speech in noise''
+  \item[2015 Jan 28] University of Illinois, Urbana-Champaign
+  \item[2014 Jun 13] Sheffield University
+  \item[2014 Feb 12] Toyota Technological Institute, Chicago
+  \item[2014 Feb 07] Mitsubishi Electric Research Labs
+  \item[] ``Strong models for understanding sounds in mixtures''
+  \item[2014 May 02] Queen Mary University London
+  \item[] ``Context-dependent models for understanding speech in noise''
+  \item[2014 Jan 15] Dartmouth Computer Science Colloquium
+  \item[] ``Extracting descriptive tags from audio using restricted Boltzmann
+    machines''
+  \item[2013 Nov 15] CIRMMT Workshop on symbolic music processing, semantic
+    audio, and music information retrieval
+  \item[] ``Model-based source separation in reverberant mixtures''
+  \item[2013 Apr 30] Telecom ParisTech
+  \item[] ``Model based source separation''
+  \item[2012 Oct 06] First Samsung Intenational Symposium on Hearing Aids
+  \item[] ``Training automatic music taggers''
+  \item[2012 Jun 29] CCRMA Music Information Retrieval Workshop 2012
+  \item[2010 Apr 19] Google
+  \item[] ``Evaluating reverberant source separation''
+  \item[2012 May 11] CCRMA Hearing Seminar
+  \item[] ``Automatically describing music''
+  \item[2009 Nov 25] New York University
+  \item[] ``Binaural Model-based Source Separation and Localization''
+  \item[2009 Oct 16] Drexel University
+  \item[] ``MajorMiner: Automatically describing music''
+  \item[2008 Dec 15] Last.fm
+  \item[2008 Nov 05] Dorkbot NYC
+  \item[2008 Nov 04] McGill University, Music Technology Student Colloquium
+  \item[] ``Model-based EM source separation and localization in reverberant
+    mixtures.''
+  \item[2008 Dec 15] Cambridge University
+  \item[2008 Dec 10] Sheffield University
+  \item[2008 Jun 13] Boston University Hearing Research Seminar
+  \item[2008 Feb 18] \udm
+  \item[] ``EM localization and separation using interaural level and phase
+    cues.''
+  \item[2007 Nov 16] New York University
+  \item[2007 Oct 09] \udm
+  \end{cvlist}
+
+  \begin{cvlist}{Service}
+  \item[Dept.]
+    \begin{itemize} \itemsep -2pt
+    \item[2018--2021] BC CIS Appointments Committee
+    \item[2017--Pres.] BC CIS Undergraduate Outcomes Assessment Committee
+      (Chair)
+    \item[2012--2015] Organizer for the OSU CSE AI Seminar
+    \item[2008] Co-founder of the Columbia Electrical Engineering Signal and
+      Information Processing Seminar Series (EESIP SS), 2008 organizer
+    \end{itemize}
+  \item[College]
+    \begin{itemize} \itemsep -2pt
+    \item[2018--2021] Faculty Council representative, School of Natural \&
+      Behavioral Sciences
+    \item[2018--Pres.] Undergraduate Admissions Committee, Chair
+    \item[2017--2018] Undergraduate Admissions Committee
+    \end{itemize}
+  \item[Univ.]
+    \begin{itemize} \itemsep -2pt
+    \item[2019--Pres.] Deputy Executive Officer, Computer Science PhD program,
+      CUNY Graduate Center
+    \item[2016--Pres.] CUNY Interdisciplinary Research Grant review committee
+    \end{itemize}
+  \item[Field]
+    \begin{itemize} \itemsep -2pt
+    \item[2026--Pres.] Guest Editor, Computer Speech \& Language special issue
+      on Speech Processing with Wearable and Multimodal Technologies
+    \item[2025] Guest Editor, Computer Speech \& Language special issue on
+      Multi-Speaker, Multi-Microphone, and Multi-Modal Distant Speech
+      Recognition
+    \item[2023] Co-organizer, CHiME-2023 Workshop on Speech Processing in
+      Everyday Environments
+    \item[2020--Pres.] CHiME Steering Committee
+    \item[2020--2024] Women in Music Information Retrieval (WiMIR) Mentorship
+      Committee co-chair
+    \item[2021] Chair, IEEE Technical Committee on Audio and Acoustic Signal
+      Processing Review Committee
+    \item[2020] Vice chair, IEEE Technical Committee on Audio and Acoustic
+      Signal Processing Review Committee
+    \item[2017--2020] Associate Editor, Journal of the Acoustical Society of
+      America, Speech Communication area
+    \item[2020] Co-Organizer, CHiME-6 Challenge and CHiME-2020 Workshop on
+      Speech Processing in Everyday Environments
+    \item[2019] Program Chair, Workshop on Detection and Classification of
+      Acoustic Scenes and Events (DCASE)
+    \item[2019] Organizer, North Eastern Music Information Special Interest
+      Group (NEMISIG) Workshop
+    \item[2019] ICASSP Area Chair, Audio and Speech Source Separation
+    \item[2017] Co-organizer, Speech and Audio in the NorthEast (SANE) Workshop
+    \item[2017] Invited participant, IRCAM Workshop on reverse correlation for
+      high-level audio cognition, Paris
+    \item[2016--2022] Member, IEEE Technical Committee on Audio and Acoustic
+      Signal Processing
+    \item[2016] Publications chair, International Society of Music Information
+      Retrieval Conference
+    \item[2014] Lead Organizer and moderator for the panel ``The Future of
+      Audio Multimedia'' with Gerald Friedland at ACM Multimedia, panelists Dan
+      Ellis, Gerald Friedland, Youngmoo Kim, Josh McDermott, and Paris
+      Smaragdis.
+    \item[2011] Publicity chair for the IEEE Workshop on Applications of
+      Signal Processing to Audio and Acoustics
+    \item[2008] Co-organizer of the Montreal Music and Machine Learning
+      workshop at the \udm
+    \item[2008] Tutorial and panel chair, ISMIR
+    \item[2008] Co-organizer of the Audio Tag Classification task, Music
+      Information Retrieval Evaluation eXchange (MIREX)
+    \item[2007] Co-founder of the North Eastern Music Information Special
+      Interest Group (NEMISIG), 2007 co-organizer
+    \end{itemize}
+  \end{cvlist}
+
+  \begin{cvlist}{Other contributions}
+  \item[{\parbox[t][0pt][t]{0.5in}{Program\\ Committees}}]
+    \begin{itemize} \itemsep -2pt
+    \item[2020] Associate for the Advancement of Artificial Intelligence
+      (AAAI) Senior Program Committee member
+    \item[2019] International Society for Music Information Retrieval
+      Conference (ISMIR)
+    \item[2018] International Society for Music Information Retrieval
+      Conference (ISMIR)
+    \item[2018] Machine Learning in Speech and Language Processing Workshop
+      (MLSLP)
+    \item[2018] International Conference on Machine Learning (ICML)
+    \item[2018] Association for the Advancement of Artificial Intelligence
+      (AAAI)
+    \item[2017] International Society for Music Information Retrieval
+      Conference (ISMIR)
+    \item[2017] International Conference on Machine Learning (ICML)
+    \item[2016] Annual Conference of the International Speech Communication
+      Association (Interspeech)
+    \item[2016] Speech Processing in Everyday Environments Workshop at
+      Interspeech
+    \item[2016] International Society for Music Information Retrieval
+      Conference (ISMIR)
+    \item[2016] International Conference on Machine Learning (ICML)
+    \item[2015] IEEE Workshop on Applications of Signal Processing to Audio
+      \& Acoustics (WASPAA)
+    \end{itemize}
+
+  \item[{\parbox[t][0pt][t]{0.5in}{Journal\\ Reviews}}]
+    \begin{itemize} \itemsep -2pt
+    \item IEEE Transactions in Audio Speech and Language Processing, 2007--19
+    \item IEEE Transactions on Multimedia, 2010--18
+    \item IEEE Transactions on Signal Processing, 2013--18
+    \item ACM Transactions on Knowledge and Data Engineering, 2013
+    \item Computer Speech \& Language, 2016--18
+    \item Journal of the Acoustical Society of America Express Letters,
+      2013--2019
+    \item Journal of the Acoustical Society of America, 2012--2019
+    \item Speech Communication, 2012--19
+    \item EURASIP Journal on Audio, Speech, and Music Processing, 2012--13,
+      2017
+    \item IEEE Signal Processing Letters, 2010--17
+    \end{itemize}
+
+  \item[{\parbox[t][0pt][t]{0.5in}{Conference\\ Reviews}}]
+    \begin{itemize} \itemsep -2pt
+    \item Intl.\ Conference on Learning Representations (ICLR), 2013--19
+    \item IEEE Intl.\ Conference on Audio Speech and Signal Processing
+      (ICASSP), 2006--19
+    \item Neural Information Processing Systems (NeurIPS), 2017--19
+    \item Intl.\ Conference on Machine Learning (ICML), 2013--19
+    \item International Conference on Artificial Intelligence and Statistics
+      (AISTATS), 2017--19
+    \item Annual Conference of the Intl.\ Speech Communication Association
+      (INTERSPEECH), 2014--2015, 2019
+    \item Annual Conference of the North American Chapter of the Association
+      for Computational Linguistics (NAACL-HLT) 2019
+    \item Joint Workshop on Hands-free Speech Communication and Microphone
+      Arrays (HSCMA), 2017
+    \item Intl.\ Society of Music Information Retrieval Conference, 2006--15
+    \item Intl.\ Conference on Very Large Data Bases (VLDB) 2013
+    \item IEEE Intl.\ Conference on Emerging Signal Processing Applications,
+      2011
+    \end{itemize}
+
+  \item[Associations]
+    \begin{itemize} \itemsep -2pt
+    \item IEEE Student member 2007--2009, Member 2010--present
+    \item ACM Member 2013--present
+    \item Acoustical Society of America, associate member 2015--present
+    \item Society for Music Theory, joint member, 2015--present
+    \end{itemize}
+
+  % \item[Websites] \url{http://majorminer.org}
+  %   \listspace
+  %   \begin{itemize} \itemsep -2pt
+  %   \item First human computation game about describing music.
+  %   \item Also allows search of human labels.
+  %   \end{itemize}
+  % \item \url{http://blog.mr-pc.org}
+  %   \listspace
+  %   \begin{itemize} \itemsep -2pt
+  %   \item Research and personal blog.
+  %   \item Active since 2005.
+  %   \end{itemize}
+
+  % \item[Hobbies] Triathlon, cycling, saxophone
+
+  \end{cvlist}
+
+  % \begin{cvlist}{Skills}
+  % \item Software design and implementation in Python (including
+  %   NumPy), Matlab, Ruby, Java, C/\cpp, Perl, and Scheme.
+  % \item Unix/Linux system administration (11 years).
+  % \item Rails, MySQL, Apache, \LaTeX, Emacs, MS Windows %,CSound
+  % \end{cvlist}
+
+\end{cv}
+\end{document} 
