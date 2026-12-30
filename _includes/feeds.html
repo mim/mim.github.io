@@ -6,7 +6,7 @@ Render cap only; _data/activity.json keeps full history.
 {% endcomment %}
 <div class="activity-feed">
   <h4>Recent activity</h4>
-  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 100 %}
+  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 150 %}
   {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | slice: 0, 30 %}
   {% assign items = dated | concat: dateless %}
   {% assign sources = items | map: "source" | uniq %}
