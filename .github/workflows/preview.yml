@@ -11,8 +11,9 @@ jobs:
   deploy-preview:
     runs-on: ubuntu-latest
     steps:
+      # Checkout must run even on 'closed': pr-preview-action shells out to
+      # git to remove the preview, and fails (exit 128) with no repo present.
       - uses: actions/checkout@v4
-        if: github.event.action != 'closed'
       - uses: ruby/setup-ruby@v1
         if: github.event.action != 'closed'
         with: { ruby-version: "3.3" }
