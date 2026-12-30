@@ -332,9 +332,68 @@ def instagram():
                         type="carousel", caption=caption, images=images))
     return out
 
+def duolingo():
+    """Daily Duolingo card from the public (unofficial) profile endpoint.
+
+    No auth. Each day's card stores a snapshot (total + per-course XP,
+    streak); the next run diffs against the latest earlier snapshot and
+    only emits a card when XP increased. First run seeds a baseline card
+    (streak/total, no invented delta). Failures raise -> main() keeps
+    existing items.
+    """
+    data = http_json("https://www.duolingo.com/2017-06-30/users"
+                     "?username=MichaelMan91434")
+    users = data.get("users") or []
+    if not users:
+        raise ValueError("duolingo: no user in response")
+    u = users[0]
+    courses = {c.get("title"): c.get("xp", 0) for c in u.get("courses", [])
+               if c.get("title")}
+    snap = {"total_xp": u.get("totalXp", 0), "courses": courses,
+            "streak": u.get("streak"), "current_course": u.get("currentCourseId")}
+    prev = None
+    for (src, _id), old in EXISTING.items():
+        if src == "duolingo" and old.get("snapshot") and (old.get("date") or "") < TODAY:
+            if prev is None or old["date"] > prev["date"]:
+                prev = old
+    pic = u.get("picture") or ""
+    cover = ("https:" + pic + "/large") if pic.startswith("//") else None
+    url = "https://www.duolingo.com/profile/MichaelMan91434"
+    streak = u.get("streak")
+    if prev is None:
+        detail = f"{streak:,}-day streak · {snap['total_xp']:,} XP" if streak else f"{snap['total_xp']:,} XP"
+        return [item("duolingo", TODAY, "Duolingo", url, TODAY,
+                     detail=detail, cover=cover, snapshot=snap)]
+    ps = prev["snapshot"]
+    total_delta = snap["total_xp"] - ps.get("total_xp", 0)
+    if total_delta <= 0:
+        return []
+    deltas = {t: xp - ps.get("courses", {}).get(t, 0)
+              for t, xp in courses.items()}
+    deltas = {t: d for t, d in deltas.items() if d > 0}
+    course_delta = sum(deltas.values())
+    if deltas and course_delta >= total_delta:
+        title = max(deltas, key=deltas.get)
+    elif snap["current_course"] and "CHESS" in str(snap["current_course"]):
+        title = "Chess"
+    elif deltas:
+        title = max(deltas, key=deltas.get)
+    else:
+        title = "Duolingo"
+    parts = [f"+{total_delta:,} XP"]
+    if streak:
+        parts.append(f"{streak:,}-day streak")
+    if deltas:
+        parts.append(", ".join(f"{t} +{d:,}" for t, d in
+                               sorted(deltas.items(), key=lambda kv: -kv[1])))
+    return [item("duolingo", TODAY, title, url, TODAY,
+                 detail=" · ".join(parts), cover=cover, snapshot=snap)]
+
+
 SOURCES = [("goodreads", goodreads),
            ("instapaper", instapaper), ("lastfm", lastfm),
-           ("strava", strava), ("instagram", instagram)]
+           ("strava", strava), ("instagram", instagram),
+           ("duolingo", duolingo)]
 
 def key_of(i):
     return (i.get("source"), str(i.get("id") or i.get("review_id") or i.get("url") or i.get("title")))

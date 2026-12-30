@@ -2,6 +2,27 @@
  "generated": "2026-12-30",
  "items": [
   {
+   "source": "duolingo",
+   "id": "2026-12-30",
+   "title": "Duolingo",
+   "url": "https://www.duolingo.com/profile/MichaelMan91434",
+   "date": "2026-12-30",
+   "detail": "1,181-day streak · 267,189 XP",
+   "cover": "https://d3gq3s1iyyx31w.cloudfront.net/static/render/bg/BackgroundColor-10/Body-1/ClothingColor-1/CostumeArtboard-77/Expression-1/EyeColor-3/FacialHair-0/FacialHairColor-1/Glasses-0/GlassesColor-1/HasCostume-1/Headwear-0/HeadwearColor-1/MainHair-47/MainHairColor-2/Nose%20Piercing-0/Piercings-0/SkinTone-5/Wrinkles-0/large",
+   "snapshot": {
+    "total_xp": 267189,
+    "courses": {
+     "English": 495,
+     "French": 162895,
+     "Spanish": 598,
+     "Korean": 1543
+    },
+    "streak": 1181,
+    "current_course": "CHESS_CH"
+   },
+   "first_seen": "2026-12-30"
+  },
+  {
    "source": "snipd",
    "type": "podcast",
    "date": "2026-12-30",
