@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CISC 3620 &ndash; Computer Graphics</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-7/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-7/t/cisc3620/2019sp/">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <section id="generalInfo">
+<div class="page-header">
+<h1>CISC 3620: Computer Graphics, Spring 2019</h1>
+</div>
+<p>This is the course material for CISC 3620: Computer Graphics at Brooklyn College, as taught by Michael Mandel in Spring 2019.</p>
+
+<h2>See <a href="#announcements">course announcements</a> below</h2>
+</section>
+
+<section id="schedule">
+<h1>Topics
+  <small>(<a href="http://m.mr-pc.org/t/cisc3620/2019sp/syllabus.pdf">syllabus</a>)</small></h1>
+
+<p>Note that this schedule might change, so check back frequently!<p>
+
+<table class="table table-striped table-responsive" id="weeks">
+
+<tr>
+    <th>Date</th>
+    <th>Room</th>
+    <th>Content</th>
+    <th>Assignments Due</th>
+    <th>Links</th>
+</tr>
+
+<tr>
+    <td>2019/01/30</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture01.pdf">Introduction and Overview</a></td>
+    <td><a href="#AS">Read Angel:Ch1</a></td>
+    <td><a href="https://jsfiddle.net/asterix77/gauzpyw7/8/">Triangle</a></td>
+</tr>
+
+<tr>
+    <td>2019/02/06</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture02.pdf">GLSL and Shaders</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework01.pdf">HW1</a>,</li> <li><a href="#AS">Read Angel:Ch2</a></li></ul></td>
+    <td><a href="https://jsfiddle.net/asterix77/gauzpyw7/8/">Square</a></td>
+</tr>
+
+<tr>
+    <td>2019/02/13</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture03.pdf">Input and Interaction</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework02.pdf">HW2</a>,</li> <li><a href="#AS">Read Angel:Ch2</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>2019/02/20</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture04.pdf">Geometry and Transformations</a></td>
+    <td><a href="#AS">Read Angel:Ch3</a></td>
+    <td><a href="https://jsfiddle.net/asterix77/u8w7vheL/15/">HW3 Starter</a></td>
+</tr>
+
+<tr>
+    <td>2019/02/27</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture05.pdf">Modeling and Viewing</a></td>
+    <td><a href="#AS">Read Angel:Ch4</a></td>
+    <td><ul class="list-inline"><li><a href="https://jsfiddle.net/asterix77/gyvkxz07/">Cube starter</a>,</li> <li><a href="https://jsfiddle.net/asterix77/v4ecdt9b/50/">Cube viewer</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/03/06</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture06.pdf">Projection Matrices and Shadows</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework03.pdf">HW3</a>,</li> <li><a href="#AS">Read Angel:Ch5</a></li></ul></td>
+    <td><ul class="list-inline"><li><a href="https://jsfiddle.net/asterix77/yb6m5jtw/">Sinc lines</a>,</li> <li><a href="https://jsfiddle.net/asterix77/hau71Lmt/">Sinc filled</a>,</li> <li><a href="https://jsfiddle.net/asterix77/6hek8t9m/">Shadows</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/03/13</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture07.pdf">Lighting and Shading</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework04.pdf">HW4</a>,</li> <li><a href="#AS">Read Angel:Ch5</a></li></ul></td>
+    <td><ul class="list-inline"><li><a href="http://www.realtimerendering.com/udacity/?load=demo/unit3-teapot-demo.js">Teapot materials</a>,</li> <li><a href="https://codepen.io/asterix77/pen/rRpKmK">Flat sphere</a>,</li> <li><a href="https://codepen.io/asterix77/pen/qvpybd">Gouraud sphere</a>,</li> <li><a href="https://codepen.io/asterix77/pen/oVpyBO">Phong-Blinn sphere</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/03/20</td>
+    <td>432IA</td>
+    <td><b>Midterm exam</b></td>
+    <td><a href="#AS">Read Angel:Ch6</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>2019/03/27</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture08.pdf">Buffers and Texture Mapping</a></td>
+    <td><a href="#AS">Read Angel:Ch7</a></td>
+    <td><ul class="list-inline"><li><a href="https://codepen.io/asterix77/pen/qvzroE">Interpolation example</a>,</li> <li><a href="https://codepen.io/asterix77/pen/moZPgQ">Textured cube</a>,</li> <li><a href="https://codepen.io/asterix77/pen/LaKQQL">Textured triangle</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/04/03</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture09.pdf">Discrete Techniques</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework05.pdf">HW5</a>,</li> <li><a href="#AS">Read Angel:Ch7</a></li></ul></td>
+    <td><ul class="list-inline"><li><a href="https://codepen.io/asterix77/pen/bJENej?editors=1010">Environment mapping</a>,</li> <li><a href="https://codepen.io/asterix77/pen/YMwqxR">Bump mapping</a>,</li> <li><a href="http://apoorvaj.io/exploring-bump-mapping-with-webgl.html">Advanced bump mapping</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/04/10</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture10.pdf">Off-Screen Rendering</a></td>
+    <td><a href="#AS">Read Angel:Ch7</a></td>
+    <td><ul class="list-inline"><li><a href="https://codepen.io/asterix77/pen/eovMxp">Render to texture</a>,</li> <li><a href="https://codepen.io/asterix77/pen/ZZKzao?editors=0010">In class render-to-texture</a>,</li> <li><a href="https://codepen.io/asterix77/pen/rbyvPY">Advanced render to texture</a>,</li> <li><a href="https://codepen.io/asterix77/pen/qwrKPG">Particle diffusion</a>,</li> <li><a href="https://codepen.io/asterix77/pen/wZJYvM">Pick by color</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/04/17</td>
+    <td>432IA</td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture11.pdf">Hierarchy</a>,</li> <li><a href="http://davidscottlyons.com/threejs-intro/#slide-0">Three.js tutorial</a></li></ul></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework06.pdf">HW6</a>,</li> <li><a href="#AS">Read Angel:Ch9</a></li></ul></td>
+    <td><ul class="list-inline"><li><a href="https://codepen.io/asterix77/pen/NmygBW">Robot arm</a>,</li> <li><a href="https://codepen.io/asterix77/pen/OGQQMg">Humanoid</a>,</li> <li><a href="https://codepen.io/asterix77/pen/bJLxxg">Three.js simple example</a>,</li> <li><a href="https://codepen.io/asterix77/pen/XQZPwy">Three.js scene graph</a>,</li> <li><a href="https://codepen.io/asterix77/pen/dLdraK?editors=1010">Three.js robot start</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/04/24</td>
+    <td>432IA</td>
+    <td>[No class]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>2019/05/01</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture12.pdf">Rendering pipeline revisited</a></td>
+    <td><ul class="list-inline"><li><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework07.pdf">HW7</a>,</li> <li><a href="#AS">Read Angel:Ch8</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>2019/05/08</td>
+    <td>432IA</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/lecture13.pdf">Global rendering</a></td>
+    <td><a href="#AS">Read Angel:Ch12</a></td>
+    <td><ul class="list-inline"><li><a href="https://wwwtyro.github.io/caffeine/">Path tracing caffeine</a>,</li> <li><a href="http://hoxxep.github.io/webgl-ray-tracing-demo/">Path tracing spheres</a></li></ul></td>
+</tr>
+
+<tr>
+    <td>2019/05/15</td>
+    <td>432IA</td>
+    <td>[No class]</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2019sp/homework08.pdf">HW8</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>2019/05/22</td>
+    <td>432IA</td>
+    <td><ul class="list-inline"><li><b>Final exam: 6-8pm,</li> <li>432 New Ingersoll</b></li></ul></td>
+    <td></td>
+    <td></td>
+</tr>
+
+</table>
+
+    
+</section>
+
+
+<section id="textbooks" name="textbooks">
+  <h1>Textbooks <small>(<a href="https://brooklyn.textbookx.com/institutional/?action=browse#books/1974907/">buy</a>)</small></h1>
+  <dl class="dl-horizontal">
+    <dt id="AS" name="AS">Angel &amp; Shreiner</dt>
+    <dd>E. Angel and D. Shreiner. <em>Interactive Computer Graphics With WebGL, 7th Edition</em>.  Pearson, 2016. ISBN: 978-0133574845. (Required)</dd>
+    <dt id="SM" name="SM">Shirley &amp; Marschner</dt>
+    <dd>P. Shirley and S. Marschner.  <em>Fundamentals of Computer Graphics, 3rd Edition</em>. CRC Press, 2009. (Optional)</dd>
+    <dt id="DP" name="DP">Dunn &amp; Parberry</dt>
+    <dd>F. Dunn and I. Parberry.  <em>3D Math Primer for Graphics and Game Development, 2nd Edition</em>. CRC Press, 2011. (Optional)</dd>
+  </dl>  
+</section>
+
+
+<section id="announcements" name="announcements">
+  <h1>Announcements</h1>
+  <dl class="dl-horizontal">
+    <dt>2019/03/20</dt>
+    <dd>Moved some homework due dates around</dd>
+    <dt>2019/03/06</dt>
+    <dd>Updated resources to be more useful</dd>
+    <dt>2019/01/09</dt>
+    <dd>Welcome to class, the course website has not quite been updated for this
+      semester yet. </dd>
+  </dl>
+  
+</section>
+
+
+<section id="resources" name="resources">
+  <h1>Resources</h1>
+  <ul>
+    <li><a href="https://web.archive.org/web/20180624211158/http://learningwebgl.com/blog/?page_id=1217"> Learning WebGL</a> (via the Wayback Machine), the <a href="https://github.com/gpjt/webgl-lessons"> code is still up on github</a></li>
+    <li><a href="https://webglfundamentals.org/webgl/lessons/"> WebGL Fundamentals</a> in particular starting with <a href="https://webglfundamentals.org/webgl/lessons/webgl-fundamentals.html"> the basics</a></li>
+    <li><a href="https://www.khronos.org/registry/OpenGL-Refpages/es2.0/"> WebGL API reference</a></li>
+    <li><a href="http://www.opengl-tutorial.org/beginners-tutorials/tutorial-3-matrices/"> Matrix tutorial</a></li>
+    <li>Textbook author's <a href="http://www.cs.unm.edu/~angel/WebGL/7E/"> page with examples</a></li>
+  </ul>
+  
+</section>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

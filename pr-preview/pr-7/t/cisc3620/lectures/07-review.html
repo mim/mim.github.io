@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Midterm review</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="midterm-review">Midterm review</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Midterm instructions</li>
+  <li>High-level overview of what we have covered so far</li>
+  <li>Example problems</li>
+  <li>Less high-level overview of what we have covered so far</li>
+</ul>
+
+<hr /><h2 id="midterm-instructions">Midterm instructions</h2>
+
+<ul>
+  <li>This is an open-book, open-note exam</li>
+  <li>You may not consult with any other person during the exam</li>
+  <li>The exam will take place on Blackboard</li>
+  <li>You have 125 minutes to finish</li>
+  <li>The exam will be graded out of 100 points, but there are 110 points available, thus there are 10 available bonus points.</li>
+  <li>It is highly recommended that you provide some answer for every question so you can receive partial credit. Unanswered questions will receive 0 points.</li>
+</ul>
+
+<p>–</p><h3 id="original-midterm-instructions">Original midterm instructions</h3>
+
+<ul>
+  <li>This is a closed-book, closed-note exam, except for one 8.5x11” sheets of notes.</li>
+  <li>You may not consult with any other person during the exam.</li>
+  <li>You may not use any communication device or computer during the exam.</li>
+  <li>You have 125 minutes to finish.</li>
+  <li>Write all work on the exam paper. Use reverse side if needed (but clearly indicate this if you do)</li>
+  <li>The exam will be graded out of 100 points, but there are 110 points available, thus there are 10 available bonus points.</li>
+  <li>It is highly recommended that you provide some answer for every question so you can receive partial credit. Unanswered questions will receive 0 points.</li>
+</ul>
+
+<hr /><h2 id="very-high-level-course-overview">Very high-level course overview</h2>
+
+<ul>
+  <li><a href="02a-canvas.html">JavaScript and canvas drawing</a></li>
+  <li><a href="02b-openGlBarn.html">WebGL Three.js and the Barn</a></li>
+  <li><a href="03a-controls.html">User controls</a></li>
+  <li><a href="03a-color.html">Color models</a></li>
+  <li><a href="04a-instanceTransform.html">Instance transforms</a></li>
+  <li><a href="04b-nestedTransforms.html">Nested transforms</a></li>
+  <li><a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">Geometry and transformations</a></li>
+  <li><a href="05b-parametric.html">Parametric lines and triangle interpolation</a></li>
+  <li><a href="06-camera.html">Cameras</a></li>
+</ul>
+
+<hr /><h2 id="example-problems">Example problems</h2>
+
+<p>–</p><h3 id="convexity">Convexity</h3>
+
+<p>Which of the following objects are convex? Baseball, coffee mug, donut, axel, shoe box, fork, iPhone, football</p>
+
+<p>–</p><h3 id="parametric-equation-of-a-line">Parametric equation of a line</h3>
+
+<p>Parametric equations allow us to generalize geometry such as line segments and
+triangles to 3D. Of course, they also work in 2D.</p>
+
+<ul>
+  <li>Find a parametric equation for the line \(y = 3x + 5\). This line goes through the points (1,8) and (2,11). Use these points for your parametric equation.</li>
+  <li>What is the vector associated with the line? How does this vector relate to the \(y = mx + b\) equation?</li>
+</ul>
+
+<p>–</p><h3 id="color-mixing">Color mixing</h3>
+
+<p>Consider two points: A is yellow, B is cyan.</p>
+
+<ul>
+  <li>Using a scale of 0-1 for each color, write the RGB color triplets for A and B.</li>
+  <li>Consider the point P in the interior of a line segment AB where P is a distance of 1 from A and a distance of 4 from B. Write the RGB color triplet for P.</li>
+  <li>How would you describe this color?</li>
+</ul>
+
+<p>–</p><h3 id="vector-math">Vector math.</h3>
+
+<p>Consider the following three points in homogeneous coordinates: \[
+p_1 = \vecIV{-4}{2}{4}{1} \quad p_2 = \vecIV{-1}{2}{0}{1} \quad p_3 = \vecIV{2}{2}{-4}{1} \]</p>
+
+<ul>
+  <li>What is the vector from \(p_2\) to \(p_1\)? Call this vector \(v_{21}\)</li>
+  <li>What is the vector from \(p_2\) to \(p_3\)? Call this vector \(v_{23}\)</li>
+  <li>What is the length of \(v_{21}\)? Of \(v_{23}\)?</li>
+  <li>What is the dot product between \(v_{21}\) and \(v_{23}\)? The angle?</li>
+  <li>What can we say about the points \(p_1\), \(p_2\), \(p_3\) based on this angle?</li>
+</ul>
+
+<p>–</p><h3 id="transformation-matrices">Transformation matrices.</h3>
+
+<ul>
+  <li>Write the 4x4 transformation matrix for a translation of 1 in the x direction, 2 in the y direction, and 3 in the z direction. Call this matrix \(T(1, 2, 3)\).</li>
+  <li>Write the 4x4 transformation matrix for a scaling of 3 in the x direction, 2 in the y direction, and 1 in the z-direction. Call this matrix \(S(3, 2, 1)\).</li>
+  <li>Compute the 4x4 transformation matrix \(S(3, 2, 1) T(1, 2, 3)\). Call this matrix \(Q\).</li>
+  <li>Consider the 4x4 transformation matrix of the form \(T(x, y, z) S(3, 2, 1)\). What values of x, y, and z are necessary for this product to be equal to \(Q\)? Hint: You might want to compute \(T(1, 2, 3) S(3, 2, 1)\) to help you find the solution.</li>
+</ul>
+
+<p>–</p><h3 id="nested-transforms">Nested transforms</h3>
+
+<p><img src="img/snake.png" alt="One segment and the whole snake" /></p>
+
+<p>Consider a model of a snake made out of four line segments.  Each segment has length 1 and segments are connected at their ends to each other.  Each segment can rotate relative to its parent in the x-y plane (around the z-axis).  The root node of the hierarchy is A.</p>
+
+<ul>
+  <li>Draw a tree representing this hierarchy where the nodes are the line segments  and the edges represent direct parental relationships between line segments.</li>
+</ul>
+
+<p>–</p><h3 id="nested-transforms-continued">Nested transforms (continued)</h3>
+
+<p><img src="img/snake.png" alt="One segment and the whole snake" /></p>
+
+<ul>
+  <li>If B is not rotated relative to A and A is in its original position, what is the transformation matrix that should be applied to B’s vertices to draw them in global coordinates?  Call this transformation T.</li>
+  <li>If B is rotated by 45 degrees relative to A, and A is in its original position, then what is the transformation matrix that should be applied to B’s vertices to draw them in global coordinates? Note that \(\sin(45^\circ) = \cos(45^\circ) = \frac{1}{\sqrt{2}} \approx 0.707\)</li>
+</ul>
+
+<p>–</p><h3 id="nested-transforms-continued-again">Nested transforms (continued again)</h3>
+
+<p><img src="img/snake.png" alt="One segment and the whole snake" /></p>
+
+<ul>
+  <li>If A and B are kept in the same configuration and C is rotated by 45 degrees relative to B, then what is the transformation matrix that should be applied to C’s vertices to draw them in global coordinates?</li>
+  <li>If instead all segments except A are rotated by the rotation matrix R relative to their parent, then what is the transformation matrix in terms of T and R that should be applied to D’s vertices to draw them in global coordinates?</li>
+</ul>
+
+<p>–</p><h3 id="projection">Projection</h3>
+
+<p>Suppose you have the camera placed at the origin, facing down the negative Z axis,
+and the image plane at Z = -2.</p>
+
+<ul>
+  <li>Is this a synthetic camera or a pinhole camera?</li>
+  <li>What are the projections of each of the following points: \[
+  A = \vecIII{-4}{2}{-8} \quad  B = \vecIII{4}{-2}{-8} \quad C = \vecIII{0}{6}{-6} \]</li>
+</ul>
+
+<p>–</p><h3 id="field-of-view">Field of view</h3>
+
+<p>Suppose you have the camera placed at the origin, facing down the negative Z axis,
+and the image plane at Z = -2.</p>
+
+<ul>
+  <li>Suppose the frustum is two units high, extending from top = +1 to bottom = -1. What is the field of view in the Y direction (FOVY)?</li>
+  <li>Suppose the frustum extends from left = -1.5 to right = 1.5. What is the aspect ratio of the top of the frustum?</li>
+</ul>
+
+<hr /><h2 id="less-high-level-course-overview">Less high-level course overview</h2>
+
+<ul>
+  <li><a href="02a-canvas.html">JavaScript and canvas drawing</a></li>
+  <li><a href="02b-openGlBarn.html">WebGL Three.js and the Barn</a></li>
+  <li><a href="03a-controls.html">User controls</a></li>
+  <li><a href="03a-color.html">Color models</a></li>
+  <li><a href="04a-instanceTransform.html">Instance transforms</a></li>
+  <li><a href="04b-nestedTransforms.html">Nested transforms</a></li>
+  <li><a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">Geometry and transformations</a></li>
+  <li><a href="05b-parametric.html">Parametric lines and triangle interpolation</a></li>
+  <li><a href="06-camera.html">Cameras</a></li>
+</ul>
+
+<p>–</p><h3 id="javascript-and-canvas-drawing"><a href="02a-canvas.html">JavaScript and canvas drawing</a></h3>
+
+<ul>
+  <li>Intro topics
+    <ul>
+      <li>The HTML5 <code class="language-plaintext highlighter-rouge">&lt;canvas&gt;</code> element</li>
+      <li>Drawing rectangles</li>
+      <li>Drawing paths</li>
+    </ul>
+  </li>
+  <li>Drawing arcs in paths</li>
+  <li>Setting properties of path segments</li>
+  <li>Transformations and saving and restoring state</li>
+  <li>Exercises
+    <ul>
+      <li>draw a tree</li>
+      <li>draw a house</li>
+      <li>draw a village</li>
+    </ul>
+  </li>
+  <li><a href="https://codepen.io/collection/DbYWer">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="webgl-threejs-and-the-barn"><a href="02b-openGlBarn.html">WebGL Three.js and the Barn</a></h3>
+
+<ul>
+  <li>What an API is, and the three APIs we’ll use in this class: OpenGL/WebGL, Three.js, and TW</li>
+  <li>How information is stored and processed in OpenGL</li>
+  <li>Some geometrical objects that we’ll want to be able to draw, and how they’re defined in OpenGL and Three.js</li>
+  <li>How to create a simple scene using Three.js and TW</li>
+  <li><a href="https://codepen.io/collection/XerRzQ">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="user-controls"><a href="03a-controls.html">User controls</a></h3>
+
+<ul>
+  <li><a href="../labs/02b-introToThreejs.html#/4/1">Two-barns</a> example and <code class="language-plaintext highlighter-rouge">position.set()</code></li>
+  <li>Exercise: <a href="../labs/02b-introToThreejs.html#/5">Adding a steeple</a> to make a church</li>
+  <li>Keyboard controls</li>
+  <li>GUI controls</li>
+  <li>Exercises: Adjusting steeple height with keyboard and GUI controls</li>
+  <li><a href="https://codepen.io/collection/nrYQeo">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="color-models"><a href="03a-color.html">Color models</a></h3>
+
+<ul>
+  <li>Discuss color models like RGB</li>
+  <li>Combine a geometry with a material that is a single color using <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code></li>
+  <li>Combine a geometry with a material where each face gets its own color</li>
+  <li>Do example of coloring the church</li>
+  <li><a href="https://codepen.io/collection/nmqEJQ">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="instance-transforms"><a href="04a-instanceTransform.html">Instance transforms</a></h3>
+
+<ul>
+  <li>The Instance Transform</li>
+  <li>Built-in Three.js Objects, Polygonal Approximation</li>
+  <li>Bounding Boxes, Reference Points: Scene</li>
+  <li>Placing Instances: Barn instance transforms</li>
+  <li>Demo: Positioning/Translation, Rotation, Scaling</li>
+  <li>Absolute versus Relative</li>
+  <li>Coordinate Systems</li>
+  <li>Exercises: Building a Town, With tree, With snowman,</li>
+  <li>Exercise: Building Our Own Luxo Lamp</li>
+  <li><a href="https://codepen.io/collection/XvWdYM">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="nested-transforms-1"><a href="04b-nestedTransforms.html">Nested transforms</a></h3>
+
+<ul>
+  <li>Composite objects</li>
+  <li>Snow-person example</li>
+  <li>Ringing a cone as a bell</li>
+  <li>Multiple segments, jointed leg</li>
+  <li>Sequences of transformations, picket fence</li>
+  <li>Scene graphs, teddybear example</li>
+  <li>Exercises: Luxo family, composite tree</li>
+  <li><a href="https://codepen.io/collection/DpdQOK">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="geometry-and-transformations"><a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">Geometry and transformations</a></h3>
+
+<ul>
+  <li>Cartesian coordinates</li>
+  <li>Algebraic and geometric vectors, points, vector operations</li>
+  <li>Linear and affine transformations: scaling, rotation, translation</li>
+  <li>Cross-product</li>
+</ul>
+
+<p>–</p><h3 id="parametric-lines-and-triangle-interpolation"><a href="05b-parametric.html">Parametric lines and triangle interpolation</a></h3>
+
+<ul>
+  <li>Parametric equation for a line</li>
+  <li>Parametric line metaphors</li>
+  <li>Exercises with parametric lines</li>
+  <li>Parametric equation for a triangle</li>
+  <li>Equation of a triangle from three points</li>
+  <li>Color interpolation</li>
+  <li>Exercises with color interpolation in Three.js</li>
+  <li><a href="https://codepen.io/collection/AkxQRR">All pens</a></li>
+</ul>
+
+<p>–</p><h3 id="cameras"><a href="06-camera.html">Cameras</a></h3>
+
+<ul>
+  <li>The pinhole camera and projections</li>
+  <li>The synthetic camera</li>
+  <li>Perspective matrices and perspective division</li>
+  <li>Perspective cameras in three.js</li>
+  <li>Exercises: projection math, setting up a camera</li>
+  <li><a href="https://codepen.io/collection/AerQLQ">All pens</a></li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Demos</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-7/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-7/t/cisc3620/demos/">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h2 id="examples">Examples</h2>
+
+<p>This is a list of the most important demos we have available to you, along with what they show.</p>
+
+<h3 id="template">Template</h3>
+
+<p>If you just want a minimal template file to get started on your programming, try this <a href="Early/template.html">template file</a>.</p>
+
+<h3 id="barn">Barn</h3>
+
+<ul>
+  <li><a href="barn-tw.html">the barn, using TW</a>. This is our earliest, simplest example. It builds a barn, with the colors of the faces corresponding to the orientation of the face (that is, the surface normal). It uses the TW module to simplify things like the camera setup.</li>
+  <li><a href="Early/barn-tw-documented.shtml">the barn, documented</a>. This is the same code, with code pretty-printed into the document, so you can view it more easily.</li>
+</ul>
+
+<h3 id="early">Early</h3>
+
+<ul>
+  <li><a href="Early/axes.html">axes</a>. This very simple example is just to show the three-dimensional coordinate system that we use.</li>
+  <li><a href="Early/barn-color1.html">single color barn</a>. This shows a barn in which the barn is just a single color, but one you can specify. Consequently, it’s about direct-color specification.</li>
+  <li><a href="Early/barn-color-multi.html">multi-colored barn</a>. This is a different barn geometry, where each face has a different color index into a list of colors, showing how different faces of an object can have different colors that you specify.</li>
+</ul>
+
+<h3 id="color">Color</h3>
+
+<ul>
+  <li><a href="Color/colorcube.html">color cube</a>. Shows the RGB color cube.</li>
+  <li><a href="Color/colorcones.html">color cones</a>. Shows the two HLS color cones. Also demonstrates interacting with your model using keyboard callbacks.</li>
+  <li><a href="Color/triangleInterpolation.shtml">triangle interpolation</a>. Shows colors interpolating (smooth shading) over a triangle.</li>
+  <li><a href="Color/triangleInterpolation2.shtml">triangle interpolation 2</a>. Shows two adjoining triangles, with the colors at the common edge consistent.</li>
+  <li><a href="Color/triangleInterpolation2b.shtml">triangle interpolation 2b</a>. Shows two adjoining triangles, but with the colors at the common edge in-consistent.</li>
+</ul>
+
+<h3 id="basic-modeling">Basic Modeling</h3>
+
+<ul>
+  <li><a href="BasicModeling/barn-instance-transform-dat.html">Barn Instance Transform</a>. This shows how to use the set() methods of an Object’s position, rotation, and scale to modify an instance. These properties are defined by <a href="https://threejs.org/docs/index.html#api/core/Object3D">THREE.Object3D() </a>. This demo uses a GUI to modify the 9 parameters.</li>
+  <li><a href="BasicModeling/PlaneBoxSphere.html">Plane, Box and Sphere</a>. This shows one of each of those geometries, without any instance transformation supplied.</li>
+  <li><a href="BasicModeling/polygonalSphere.html">polygonal sphere</a>. This shows a sphere, with a GUI to try different widthSegments and heightSegments.</li>
+  <li><a href="BasicModeling/Blocks.html">Blocks</a>. This shows an arrangement of blocks, showing the essentials of the instance transformation (translate, rotate, scale), to create a variety of instances of a particular geometrical object.</li>
+  <li><a href="BasicModeling/CylinderRotation.shtml">Cylinder Rotation</a>. This shows how you can rotate a cylinder either around its middle or around its end, by using a nested coordinate object. The demo has a GUI to modify the rotations.</li>
+  <li><a href="BasicModeling/Leg1.shtml">Leg</a>. This shows how you can create a complex nested object, comprising three cylinders. The demo has a GUI to modify the joint angles rotations.</li>
+  <li><a href="BasicModeling/Fence.shtml">Fence</a>. This shows how you can create an object by cloning, translating and adding to a container object.</li>
+  <li><a href="BasicModeling/Fence-curved.shtml">Curved Fence</a>. This shows how you can create an object by cloning, translating, rotating and adding to a container object.</li>
+  <li><a href="BasicModeling/SnowPerson.html">Snow Person</a>. This shows how to compose a graphics object from existing geometrical objects; in this case, three spheres and a cone. This is one of our simplest compositional objects. It also allows toggling of a global wireframe parameter, which shows how to set up a keyboard callback to do that.</li>
+  <li><a href="BasicModeling/TeddyBear-composite.shtml">Teddy Bear</a>. This shows how to compose a bear from spheres and tubes. A bit more complex than the snow person.</li>
+</ul>
+
+<h3 id="camera-api">Camera API</h3>
+
+<p>A few demos to help understand cameras:</p>
+
+<ul>
+  <li><a href="Camera/frustum.shtml">visualization of a frustum</a></li>
+  <li><a href="Camera/camera-api.shtml">camera api</a> a demo of viewing a teddy bear, where you can modify the camera parameters via a GUI.</li>
+  <li><a href="Camera/simpleCameraWithoutTW.html">Simple Camera without TW</a> shows how to set up a camera using the raw THREE.js API.</li>
+  <li><a href="Camera/simpleCameraWithTW.html">Simple Camera with TW</a> shows how to set up a camera using TW.mainInit, which is a little easier.</li>
+</ul>
+
+<h3 id="material-and-lighting">Material and Lighting</h3>
+
+<ul>
+  <li><a href="MaterialLighting/TeddyBear.shtml">Teddy Bear, with material and lighting</a>. There’s also a GUI to turn the lights on and off.</li>
+  <li><a href="MaterialLighting/JewelAndBall.shtml">Jewel and Ball</a>. Demonstrates the difference between flat and smooth shading.</li>
+  <li><a href="MaterialLighting/MaterialParameters.shtml">Material Parameters</a>. A tutor for material parameters.</li>
+  <li><a href="MaterialLighting/spotlight.html">Spotlight Tutor</a> shows all the parameters of a spotlight.</li>
+</ul>
+
+<h3 id="texture-mapping">Texture Mapping</h3>
+
+<ul>
+  <li><a href="TextureMapping/tutor-r80.html">tutor-r80</a> shows a demo texture and allows you to adjust the texture parameters and the wrap setting.</li>
+  <li><a href="TextureMapping/plane-flags.html">Plane Flags</a> shows computed textures (flags) on a plane.</li>
+  <li><a href="TextureMapping/plane-flags-v2.html">Plane Flags v2</a> shows computed textures (flags) on a plane, but this time adjusting the texture coordinates so that the gray part of the US flag texture is omitted.</li>
+  <li><a href="TextureMapping/PlaneBuffy.html">PlaneBuffy</a> shows an image (Buffy) on a plane.</li>
+  <li><a href="TextureMapping/PlaneBuffyTW.html">PlaneBuffyTW</a> shows an image (Buffy) on a plane using the TW.loadTexture function</li>
+  <li><a href="TextureMapping/PlaneBuffyRepeating.html">PlaneBuffyRepeating</a> shows multiple repetitions of an image (Buffy) on a plane.</li>
+  <li><a href="TextureMapping/PlaneBuffyAngel.html">PlaneBuffyAngel</a> shows several images on several planes, built at once using the TW.loadTextures function.</li>
+  <li><a href="TextureMapping/PlaneHarry.html">Plane Harry</a> <em>fails</em> to shows an image (Harry Potter) on a plane, due to the browser’s Same Origin Security Policy.</li>
+  <li><a href="TextureMapping/mikeycube/threejsCube_multiTex.html">Mikey Cube</a> shows a texture on each side of a cube.</li>
+</ul>
+
+<h3 id="animation">Animation</h3>
+
+<ul>
+  <li><a href="Animation/bouncingBall0.html">bouncing ball</a></li>
+  <li><a href="Animation/rollingBall-controls.html">rolling ball</a></li>
+  <li><a href="Animation/movingBouncingBall-controls.html">moving, bouncing ball</a></li>
+  <li><a href="Animation/stopBouncingBall-controls.html">stop bouncing ball</a></li>
+  <li><a href="Animation/control-cube.html">control cube</a></li>
+  <li><a href="Animation/mass-spring.html">mass spring</a></li>
+  <li><a href="Animation/UFO.html">UFO</a></li>
+  <li>Cars
+    <ul>
+      <li><a href="Animation/cars.html">cars v1</a></li>
+      <li><a href="Animation/cars2/cars2.html">cars v2, with an API for generic animated scene objects</a></li>
+      <li><a href="Animation/cars3/cars3.html">cars v3, like v2 but adding acceleration (speeding up and braking)</a></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="curves-and-surfaces">Curves and Surfaces</h3>
+
+<ul>
+  <li><a href="CurvesAndSurfaces/s-curve1.html">S curve 1</a> the simplest, 2D Bezier curve demo</li>
+  <li><a href="CurvesAndSurfaces/s-curve2.html">S curve 2</a> the previous demo, but with a GUI added, so you can play with all the controls</li>
+  <li><a href="CurvesAndSurfaces/s-curve3.html">S curve 3</a> a simple demo, but in 3D, not 2D</li>
+  <li><a href="CurvesAndSurfaces/dome-surface1.html">dome-surface1.html</a> a demo of a 2D surface, a dome.</li>
+  <li><a href="CurvesAndSurfaces/flag.html">flag.html</a> a flag texture-mapped onto a 2D surface looking vaguely like a flag flapping in the wind.</li>
+</ul>
+
+<h3 id="interaction">Interaction</h3>
+
+<ul>
+  <li><a href="Interaction/events.html">events.html</a> show what mouse events are happening. Also shows keyPress events.</li>
+  <li><a href="Interaction/click.html">click.html</a> interacts with a scene using a (shift+) mouse click.</li>
+</ul>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/threejs/demos/all-demos.html">https://cs.wellesley.edu/~cs307/threejs/demos/all-demos.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>
