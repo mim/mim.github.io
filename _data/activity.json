@@ -310,24 +310,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 1,
-   "title": "The Idea Factory: Bell Labs and the Great Age of American Innovation",
-   "author": "Jon Gertner",
-   "url": "https://www.goodreads.com/review/show/9124969814",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423296931l/13119596._SY75_.jpg",
-   "review_id": "9124969814",
-   "rating": null,
-   "id": "9124969814",
-   "detail": "Jon Gertner"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2026-04-12",
    "first_seen": "2026-12-30",
    "rank": 1,
    "title": "The World for Sale: Money, Power, and the Traders Who Barter the Earth's Resources",
@@ -342,24 +326,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 2,
-   "title": "The Photographer's Eye (Definitive Edition): Composition and Design for Better Photos",
-   "author": "Michael Freeman",
-   "url": "https://www.goodreads.com/review/show/8908917647",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1727440433l/218499800._SX50_.jpg",
-   "review_id": "8908917647",
-   "rating": null,
-   "id": "8908917647",
-   "detail": "Michael   Freeman"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2026-02-04",
    "first_seen": "2026-12-30",
    "rank": 2,
    "title": "Once a Runner",
@@ -373,25 +341,65 @@
   },
   {
    "source": "goodreads",
+   "id": "8292275569",
+   "title": "High Output Management",
+   "url": "https://www.goodreads.com/review/show/8292275569",
+   "detail": "Andrew S. Grove",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
+   "shelf": "read",
+   "rank": 30,
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347800461l/324750._SY75_.jpg",
+   "rating": 4,
    "first_seen": "2026-12-30",
-   "rank": 3,
-   "title": "Us: Getting Past You & Me to Build a More Loving Relationship",
-   "author": "Terrence Real",
-   "url": "https://www.goodreads.com/review/show/8844838911",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1647491388l/60633562._SY75_.jpg",
-   "review_id": "8844838911",
-   "rating": null,
-   "id": "8844838911",
-   "detail": "Terrence Real"
+   "date": "2026-01-23"
+  },
+  {
+   "source": "goodreads",
+   "id": "8292273742",
+   "title": "Barbarians at the Gate: The Fall of RJR Nabisco",
+   "url": "https://www.goodreads.com/review/show/8292273742",
+   "detail": "Bryan Burrough",
+   "type": "book",
+   "shelf": "read",
+   "rank": 48,
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1527792286l/40268935._SY75_.jpg",
+   "rating": 5,
+   "first_seen": "2026-12-30",
+   "date": "2026-01-23"
+  },
+  {
+   "source": "goodreads",
+   "id": "8292273340",
+   "title": "Mating in Captivity: Unlocking Erotic Intelligence",
+   "url": "https://www.goodreads.com/review/show/8292273340",
+   "detail": "Esther Perel",
+   "type": "book",
+   "shelf": "read",
+   "rank": 50,
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522691164l/39704874._SY75_.jpg",
+   "rating": 4,
+   "first_seen": "2026-12-30",
+   "date": "2026-01-23"
+  },
+  {
+   "source": "goodreads",
+   "id": "8292276135",
+   "title": "Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger",
+   "url": "https://www.goodreads.com/review/show/8292276135",
+   "detail": "Charles T. Munger",
+   "type": "book",
+   "shelf": "read",
+   "rank": 94,
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701791542l/157686100._SX50_.jpg",
+   "rating": 5,
+   "first_seen": "2026-12-30",
+   "date": "2026-01-23"
   },
   {
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2025-12-28",
    "first_seen": "2026-12-30",
    "rank": 3,
    "title": "Kink: Stories",
@@ -406,24 +414,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 4,
-   "title": "Brainstorm: The Power and Purpose of the Teenage Brain",
-   "author": "Daniel J. Siegel",
-   "url": "https://www.goodreads.com/review/show/8844837816",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386921570l/19418268._SY75_.jpg",
-   "review_id": "8844837816",
-   "rating": null,
-   "id": "8844837816",
-   "detail": "Daniel J. Siegel"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2012-11-03",
    "first_seen": "2026-12-30",
    "rank": 4,
    "title": "Batman: The Dark Knight Returns",
@@ -438,24 +430,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 5,
-   "title": "Martin Gardner's Science Magic: Tricks and Puzzles",
-   "author": "Martin Gardner",
-   "url": "https://www.goodreads.com/review/show/8834970565",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386207995l/19193379._SX50_.jpg",
-   "review_id": "8834970565",
-   "rating": null,
-   "id": "8834970565",
-   "detail": "Martin Gardner"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2012-10-24",
    "first_seen": "2026-12-30",
    "rank": 5,
    "title": "Eternals",
@@ -470,24 +446,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 6,
-   "title": "On the Calculation of Volume IV",
-   "author": "Solvej Balle",
-   "url": "https://www.goodreads.com/review/show/8777003806",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773468766l/232659867._SY75_.jpg",
-   "review_id": "8777003806",
-   "rating": null,
-   "id": "8777003806",
-   "detail": "Solvej Balle"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2012-10-15",
    "first_seen": "2026-12-30",
    "rank": 6,
    "title": "Fourier Acoustics: Sound Radiation and Nearfield Acoustical Holography",
@@ -502,24 +462,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 7,
-   "title": "Emergence: A Memoir of Boyhood, Computation, and the Mysteries of Mind",
-   "author": "David Sussillo",
-   "url": "https://www.goodreads.com/review/show/8491750553",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752533621l/238241182._SY75_.jpg",
-   "review_id": "8491750553",
-   "rating": null,
-   "id": "8491750553",
-   "detail": "David Sussillo"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2012-10-10",
    "first_seen": "2026-12-30",
    "rank": 7,
    "title": "Microphone Array Signal Processing",
@@ -534,24 +478,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 8,
-   "title": "Walden",
-   "author": "Henry David Thoreau",
-   "url": "https://www.goodreads.com/review/show/7991725691",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1502819447l/36047031._SY75_.jpg",
-   "review_id": "7991725691",
-   "rating": null,
-   "id": "7991725691",
-   "detail": "Henry David Thoreau"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2012-08-28",
    "first_seen": "2026-12-30",
    "rank": 8,
    "title": "Four Fish: The Future of the Last Wild Food",
@@ -566,24 +494,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 9,
-   "title": "Self-Care for Adult Children of Emotionally Immature Parents: Honor Your Emotions, Nurture Your Self & Live with Confidence",
-   "author": "Lindsay C. Gibson",
-   "url": "https://www.goodreads.com/review/show/7479874104",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673767248l/58249530._SX50_.jpg",
-   "review_id": "7479874104",
-   "rating": null,
-   "id": "7479874104",
-   "detail": "Lindsay C. Gibson"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 9,
    "title": "The Lucifer Principle: A Scientific Expedition into the Forces of History",
@@ -598,24 +510,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 10,
-   "title": "Machiavelli, Volume I",
-   "author": "Niccolò Machiavelli",
-   "url": "https://www.goodreads.com/review/show/7479872941",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386906506l/18801495._SY75_.jpg",
-   "review_id": "7479872941",
-   "rating": null,
-   "id": "7479872941",
-   "detail": "Niccolò Machiavelli"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 10,
    "title": "Where the Sidewalk Ends",
@@ -630,24 +526,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 11,
-   "title": "The Art of War",
-   "author": "Sun Tzu",
-   "url": "https://www.goodreads.com/review/show/7479871874",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1371115000l/18071525._SY75_.jpg",
-   "review_id": "7479871874",
-   "rating": null,
-   "id": "7479871874",
-   "detail": "Sun Tzu"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 11,
    "title": "Affluenza",
@@ -662,24 +542,8 @@
   {
    "source": "goodreads",
    "type": "book",
-   "shelf": "currently-reading",
-   "date": null,
-   "first_seen": "2026-12-30",
-   "rank": 12,
-   "title": "Mermaid Singing",
-   "author": "Charmian Clift",
-   "url": "https://www.goodreads.com/review/show/6806523844",
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1617249646l/57594864._SY75_.jpg",
-   "review_id": "6806523844",
-   "rating": null,
-   "id": "6806523844",
-   "detail": "Charmian Clift"
-  },
-  {
-   "source": "goodreads",
-   "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 12,
    "title": "Unequal Childhoods: Class, Race, and Family Life",
@@ -695,7 +559,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 13,
    "title": "An Anthropologist on Mars: Seven Paradoxical Tales",
@@ -711,7 +575,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 14,
    "title": "Notes and Tones: Musician-to-Musician Interviews",
@@ -727,7 +591,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 15,
    "title": "Founders at Work: Stories of Startups' Early Days",
@@ -743,7 +607,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 16,
    "title": "What to Listen For in Music",
@@ -759,7 +623,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 17,
    "title": "1984",
@@ -775,7 +639,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 18,
    "title": "All Marketers Are Liars: The Power of Telling Authentic Stories in a Low-Trust World",
@@ -791,7 +655,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 19,
    "title": "Invisible Man",
@@ -807,7 +671,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 20,
    "title": "V. / The Crying of Lot 49 / Gravity's Rainbow",
@@ -823,7 +687,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 21,
    "title": "Zen and the Art of Motorcycle Maintenance",
@@ -839,7 +703,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 22,
    "title": "Beneath the Underdog",
@@ -855,7 +719,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 23,
    "title": "From Hell",
@@ -871,7 +735,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 24,
    "title": "The Electric Kool-Aid Acid Test",
@@ -887,7 +751,7 @@
    "source": "goodreads",
    "type": "book",
    "shelf": "read",
-   "date": null,
+   "date": "2009-05-15",
    "first_seen": "2026-12-30",
    "rank": 25,
    "title": "The Great Gatsby",
@@ -909,7 +773,8 @@
    "shelf": "read",
    "rank": 26,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328874335l/254854._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -921,7 +786,8 @@
    "shelf": "read",
    "rank": 27,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388358737l/257057._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -933,7 +799,8 @@
    "shelf": "read",
    "rank": 28,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1410163596l/33954._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -945,20 +812,8 @@
    "shelf": "read",
    "rank": 29,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388240690l/27146._SY75_.jpg",
-   "first_seen": "2026-12-30"
-  },
-  {
-   "source": "goodreads",
-   "id": "8292275569",
-   "title": "High Output Management",
-   "url": "https://www.goodreads.com/review/show/8292275569",
-   "detail": "Andrew S. Grove",
-   "type": "book",
-   "shelf": "read",
-   "rank": 30,
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347800461l/324750._SY75_.jpg",
-   "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -970,7 +825,8 @@
    "shelf": "read",
    "rank": 31,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390076259l/362439._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -982,7 +838,8 @@
    "shelf": "read",
    "rank": 32,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1372051592l/362440._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -994,7 +851,8 @@
    "shelf": "read",
    "rank": 33,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347889528l/514592._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1006,7 +864,8 @@
    "shelf": "read",
    "rank": 34,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320414303l/623675._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1018,7 +877,8 @@
    "shelf": "read",
    "rank": 35,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1441567914l/647._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1030,7 +890,8 @@
    "shelf": "read",
    "rank": 36,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1405259753l/108583._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1042,7 +903,8 @@
    "shelf": "read",
    "rank": 37,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347342016l/667678._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1054,7 +916,8 @@
    "shelf": "read",
    "rank": 38,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386748131l/33448._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1066,7 +929,8 @@
    "shelf": "read",
    "rank": 39,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348194833l/822959._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1078,7 +942,8 @@
    "shelf": "read",
    "rank": 40,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1463157317l/168668._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1090,7 +955,8 @@
    "shelf": "read",
    "rank": 41,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1433591836l/833015._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1102,7 +968,8 @@
    "shelf": "read",
    "rank": 42,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1547125681l/24113._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1114,7 +981,8 @@
    "shelf": "read",
    "rank": 43,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1447047702l/63697._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1127,7 +995,8 @@
    "rank": 44,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1156897088l/350._SY75_.jpg",
    "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1139,7 +1008,8 @@
    "shelf": "read",
    "rank": 45,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1391388829l/17195._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1151,7 +1021,8 @@
    "shelf": "read",
    "rank": 46,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1403642467l/13839._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1164,20 +1035,8 @@
    "rank": 47,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1167348726l/22328._SY75_.jpg",
    "rating": 2,
-   "first_seen": "2026-12-30"
-  },
-  {
-   "source": "goodreads",
-   "id": "8292273742",
-   "title": "Barbarians at the Gate: The Fall of RJR Nabisco",
-   "url": "https://www.goodreads.com/review/show/8292273742",
-   "detail": "Bryan Burrough",
-   "type": "book",
-   "shelf": "read",
-   "rank": 48,
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1527792286l/40268935._SY75_.jpg",
-   "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1189,20 +1048,8 @@
    "shelf": "read",
    "rank": 49,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393646376l/6473075._SY75_.jpg",
-   "first_seen": "2026-12-30"
-  },
-  {
-   "source": "goodreads",
-   "id": "8292273340",
-   "title": "Mating in Captivity: Unlocking Erotic Intelligence",
-   "url": "https://www.goodreads.com/review/show/8292273340",
-   "detail": "Esther Perel",
-   "type": "book",
-   "shelf": "read",
-   "rank": 50,
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522691164l/39704874._SY75_.jpg",
-   "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1215,7 +1062,8 @@
    "rank": 51,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1542903489l/2666._SY75_.jpg",
    "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1227,7 +1075,8 @@
    "shelf": "read",
    "rank": 52,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348414116l/85398._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1239,7 +1088,8 @@
    "shelf": "read",
    "rank": 53,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1317066134l/1175991._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1251,7 +1101,8 @@
    "shelf": "read",
    "rank": 54,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348075651l/1188719._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1263,7 +1114,8 @@
    "shelf": "read",
    "rank": 55,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320528138l/85397._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1275,7 +1127,8 @@
    "shelf": "read",
    "rank": 56,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1554143667l/118049._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1287,7 +1140,8 @@
    "shelf": "read",
    "rank": 57,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924672l/54218._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1299,7 +1153,8 @@
    "shelf": "read",
    "rank": 58,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1703312483l/7745._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1311,7 +1166,8 @@
    "shelf": "read",
    "rank": 59,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1165603421l/6518.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1323,7 +1179,8 @@
    "shelf": "read",
    "rank": 60,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631383737l/313605._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1335,7 +1192,8 @@
    "shelf": "read",
    "rank": 61,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1281988101l/12781._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1347,7 +1205,8 @@
    "shelf": "read",
    "rank": 62,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1316728928l/207759._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1360,7 +1219,8 @@
    "rank": 63,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1358570055l/1554669._SX50_.jpg",
    "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1372,7 +1232,8 @@
    "shelf": "read",
    "rank": 64,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1611053346l/386411._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1384,7 +1245,8 @@
    "shelf": "read",
    "rank": 65,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1186336548l/1648253._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1397,7 +1259,8 @@
    "rank": 66,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1440319389l/4981._SY75_.jpg",
    "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1409,7 +1272,8 @@
    "shelf": "read",
    "rank": 67,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1285704606l/249158._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1422,7 +1286,8 @@
    "rank": 68,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1260470010l/4473._SY75_.jpg",
    "rating": 3,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1434,7 +1299,8 @@
    "shelf": "read",
    "rank": 69,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1565872483l/2159._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1446,7 +1312,8 @@
    "shelf": "read",
    "rank": 70,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320560971l/112803._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1459,7 +1326,8 @@
    "rank": 71,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631501298l/1898._SY75_.jpg",
    "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1471,7 +1339,8 @@
    "shelf": "read",
    "rank": 72,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442382181l/3457470._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1483,7 +1352,8 @@
    "shelf": "read",
    "rank": 73,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1417410878l/75162._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1495,7 +1365,8 @@
    "shelf": "read",
    "rank": 74,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385316419l/2081._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1507,7 +1378,8 @@
    "shelf": "read",
    "rank": 75,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1266462184l/2015870._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1519,7 +1391,8 @@
    "shelf": "read",
    "rank": 76,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1397777216l/1497948._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1531,7 +1404,8 @@
    "shelf": "read",
    "rank": 77,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327963315l/11225._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1543,7 +1417,8 @@
    "shelf": "read",
    "rank": 78,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659249464l/2962025._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1555,7 +1430,8 @@
    "shelf": "read",
    "rank": 79,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1494279423l/2767._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1568,7 +1444,8 @@
    "rank": 80,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1424037542l/7613._SY75_.jpg",
    "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1580,7 +1457,8 @@
    "shelf": "read",
    "rank": 81,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1581699702l/284066._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1592,7 +1470,8 @@
    "shelf": "read",
    "rank": 82,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320549978l/334598._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1605,7 +1484,8 @@
    "rank": 83,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327869409l/7624._SY75_.jpg",
    "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1617,7 +1497,8 @@
    "shelf": "read",
    "rank": 84,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327934446l/4980._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1629,7 +1510,8 @@
    "shelf": "read",
    "rank": 85,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1716745257l/399._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1642,7 +1524,8 @@
    "rank": 86,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1398034300l/5107._SY75_.jpg",
    "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1654,7 +1537,8 @@
    "shelf": "read",
    "rank": 87,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1635957403l/7178._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1666,7 +1550,8 @@
    "shelf": "read",
    "rank": 88,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1592244708l/3045099._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1679,7 +1564,8 @@
    "rank": 89,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1531891848l/11._SY75_.jpg",
    "rating": 4,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1692,7 +1578,8 @@
    "rank": 90,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1575509280l/5129._SY75_.jpg",
    "rating": 3,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1704,7 +1591,8 @@
    "shelf": "read",
    "rank": 91,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1330645267l/12438._SX50_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1717,7 +1605,8 @@
    "rank": 92,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327881361l/320._SX50_.jpg",
    "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1729,20 +1618,8 @@
    "shelf": "read",
    "rank": 93,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1344266315l/3228917._SX50_.jpg",
-   "first_seen": "2026-12-30"
-  },
-  {
-   "source": "goodreads",
-   "id": "8292276135",
-   "title": "Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger",
-   "url": "https://www.goodreads.com/review/show/8292276135",
-   "detail": "Charles T. Munger",
-   "type": "book",
-   "shelf": "read",
-   "rank": 94,
-   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701791542l/157686100._SX50_.jpg",
-   "rating": 5,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1754,7 +1631,8 @@
    "shelf": "read",
    "rank": 95,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1266751822l/3607230._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1766,7 +1644,8 @@
    "shelf": "read",
    "rank": 96,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1255894964l/4238807._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1778,7 +1657,8 @@
    "shelf": "read",
    "rank": 97,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442239711l/472331._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1791,7 +1671,8 @@
    "rank": 98,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1665008650l/18490._SY75_.jpg",
    "rating": 2,
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1803,7 +1684,8 @@
    "shelf": "read",
    "rank": 99,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1629378189l/52036._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
   },
   {
    "source": "goodreads",
@@ -1815,7 +1697,200 @@
    "shelf": "read",
    "rank": 100,
    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1611026745l/56748509._SY75_.jpg",
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "date": "2009-05-15"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 1,
+   "title": "The Idea Factory: Bell Labs and the Great Age of American Innovation",
+   "author": "Jon Gertner",
+   "url": "https://www.goodreads.com/review/show/9124969814",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423296931l/13119596._SY75_.jpg",
+   "review_id": "9124969814",
+   "rating": null,
+   "id": "9124969814",
+   "detail": "Jon Gertner"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 2,
+   "title": "The Photographer's Eye (Definitive Edition): Composition and Design for Better Photos",
+   "author": "Michael Freeman",
+   "url": "https://www.goodreads.com/review/show/8908917647",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1727440433l/218499800._SX50_.jpg",
+   "review_id": "8908917647",
+   "rating": null,
+   "id": "8908917647",
+   "detail": "Michael   Freeman"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 3,
+   "title": "Us: Getting Past You & Me to Build a More Loving Relationship",
+   "author": "Terrence Real",
+   "url": "https://www.goodreads.com/review/show/8844838911",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1647491388l/60633562._SY75_.jpg",
+   "review_id": "8844838911",
+   "rating": null,
+   "id": "8844838911",
+   "detail": "Terrence Real"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 4,
+   "title": "Brainstorm: The Power and Purpose of the Teenage Brain",
+   "author": "Daniel J. Siegel",
+   "url": "https://www.goodreads.com/review/show/8844837816",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386921570l/19418268._SY75_.jpg",
+   "review_id": "8844837816",
+   "rating": null,
+   "id": "8844837816",
+   "detail": "Daniel J. Siegel"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 5,
+   "title": "Martin Gardner's Science Magic: Tricks and Puzzles",
+   "author": "Martin Gardner",
+   "url": "https://www.goodreads.com/review/show/8834970565",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386207995l/19193379._SX50_.jpg",
+   "review_id": "8834970565",
+   "rating": null,
+   "id": "8834970565",
+   "detail": "Martin Gardner"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 6,
+   "title": "On the Calculation of Volume IV",
+   "author": "Solvej Balle",
+   "url": "https://www.goodreads.com/review/show/8777003806",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773468766l/232659867._SY75_.jpg",
+   "review_id": "8777003806",
+   "rating": null,
+   "id": "8777003806",
+   "detail": "Solvej Balle"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 7,
+   "title": "Emergence: A Memoir of Boyhood, Computation, and the Mysteries of Mind",
+   "author": "David Sussillo",
+   "url": "https://www.goodreads.com/review/show/8491750553",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752533621l/238241182._SY75_.jpg",
+   "review_id": "8491750553",
+   "rating": null,
+   "id": "8491750553",
+   "detail": "David Sussillo"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 8,
+   "title": "Walden",
+   "author": "Henry David Thoreau",
+   "url": "https://www.goodreads.com/review/show/7991725691",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1502819447l/36047031._SY75_.jpg",
+   "review_id": "7991725691",
+   "rating": null,
+   "id": "7991725691",
+   "detail": "Henry David Thoreau"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 9,
+   "title": "Self-Care for Adult Children of Emotionally Immature Parents: Honor Your Emotions, Nurture Your Self & Live with Confidence",
+   "author": "Lindsay C. Gibson",
+   "url": "https://www.goodreads.com/review/show/7479874104",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673767248l/58249530._SX50_.jpg",
+   "review_id": "7479874104",
+   "rating": null,
+   "id": "7479874104",
+   "detail": "Lindsay C. Gibson"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 10,
+   "title": "Machiavelli, Volume I",
+   "author": "Niccolò Machiavelli",
+   "url": "https://www.goodreads.com/review/show/7479872941",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386906506l/18801495._SY75_.jpg",
+   "review_id": "7479872941",
+   "rating": null,
+   "id": "7479872941",
+   "detail": "Niccolò Machiavelli"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 11,
+   "title": "The Art of War",
+   "author": "Sun Tzu",
+   "url": "https://www.goodreads.com/review/show/7479871874",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1371115000l/18071525._SY75_.jpg",
+   "review_id": "7479871874",
+   "rating": null,
+   "id": "7479871874",
+   "detail": "Sun Tzu"
+  },
+  {
+   "source": "goodreads",
+   "type": "book",
+   "shelf": "currently-reading",
+   "date": null,
+   "first_seen": "2026-12-30",
+   "rank": 12,
+   "title": "Mermaid Singing",
+   "author": "Charmian Clift",
+   "url": "https://www.goodreads.com/review/show/6806523844",
+   "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1617249646l/57594864._SY75_.jpg",
+   "review_id": "6806523844",
+   "rating": null,
+   "id": "6806523844",
+   "detail": "Charmian Clift"
   }
  ]
 }
