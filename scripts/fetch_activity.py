@@ -8,7 +8,7 @@ Rotated tokens (Strava refresh, Instagram long-lived) are written to
 .rotated_secrets.json for the workflow to persist back to Actions
 secrets when a PAT is available.
 """
-import json, os, re, sys, urllib.request, urllib.parse, urllib.error
+import json, math, os, re, sys, urllib.request, urllib.parse, urllib.error
 from datetime import date, datetime, timezone
 from html import unescape
 
@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "_data", "activity.json")
 TODAY = date.today().isoformat()
 rotated = {}
+EXISTING = {}  # (source,id) -> item, for caching (e.g. Strava photos)
 
 def http(url, headers=None, data=None):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (activity-fetcher)", **(headers or {})}, data=data)
@@ -94,6 +95,47 @@ def lastfm():
                         detail=t.get("album", {}).get("#text") or None, type="song"))
     return out
 
+def decode_polyline(encoded):
+    """Google encoded polyline -> [(lat,lng),...]"""
+    pts, i, lat, lng = [], 0, 0, 0
+    while i < len(encoded):
+        for which in (0, 1):
+            shift = result = 0
+            while True:
+                b = ord(encoded[i]) - 63; i += 1
+                result |= (b & 0x1f) << shift; shift += 5
+                if b < 0x20: break
+            delta = ~(result >> 1) if result & 1 else result >> 1
+            if which == 0: lat += delta
+            else: lng += delta
+        pts.append((lat / 1e5, lng / 1e5))
+    return pts
+
+def route_points(encoded, w=100, h=75, pad=6):
+    """Polyline -> SVG polyline points string in a w x h viewBox, or None."""
+    if not encoded:
+        return None
+    try:
+        pts = decode_polyline(encoded)
+    except Exception:
+        return None
+    if len(pts) < 2:
+        return None
+    # Thin very long routes; summary polylines are already coarse.
+    if len(pts) > 200:
+        step = len(pts) / 200
+        pts = [pts[int(i * step)] for i in range(200)] + [pts[-1]]
+    mean_lat = sum(p[0] for p in pts) / len(pts)
+    kx = math.cos(math.radians(mean_lat))
+    xy = [(lng * kx, -lat) for lat, lng in pts]
+    xs, ys = [p[0] for p in xy], [p[1] for p in xy]
+    span_x, span_y = max(xs) - min(xs), max(ys) - min(ys)
+    scale = min((w - 2 * pad) / span_x if span_x else 1e9,
+                (h - 2 * pad) / span_y if span_y else 1e9)
+    ox = (w - span_x * scale) / 2 - min(xs) * scale
+    oy = (h - span_y * scale) / 2 - min(ys) * scale
+    return " ".join(f"{x*scale+ox:.1f},{y*scale+oy:.1f}" for x, y in xy)
+
 def strava():
     cid, sec, ref = (os.environ.get(k) for k in
                      ("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"))
@@ -104,16 +146,36 @@ def strava():
          "grant_type": "refresh_token"}).encode())
     if tok.get("refresh_token") and tok["refresh_token"] != ref:
         rotated["STRAVA_REFRESH_TOKEN"] = tok["refresh_token"]
-    acts = http_json("https://www.strava.com/api/v3/athlete/activities?per_page=30",
-                     {"Authorization": f"Bearer {tok['access_token']}"})
-    out = []
+    auth = {"Authorization": f"Bearer {tok['access_token']}"}
+    # activity:read scope: public activities only.
+    acts = http_json("https://www.strava.com/api/v3/athlete/activities?per_page=30", auth)
+    out, photo_budget = [], 30  # rate limits: 100/15min, 1000/day
     for a in acts:
         km = a.get("distance", 0) / 1000
+        route = route_points((a.get("map") or {}).get("summary_polyline"))
+        # Primary photo, cached in activity.json: only fetch when the
+        # activity has photos and we don't already have one stored.
+        photo = EXISTING.get(("strava", str(a["id"])), {}).get("cover")
+        if not photo and a.get("total_photo_count") and photo_budget > 0:
+            photo_budget -= 1
+            try:
+                photos = http_json(
+                    f"https://www.strava.com/api/v3/activities/{a['id']}/photos?size=600",
+                    auth)
+                if photos:
+                    urls = photos[0].get("urls") or {}
+                    photo = urls.get("600") or next(iter(urls.values()), None)
+            except urllib.error.HTTPError as e:
+                print(f"strava photo {a['id']}: HTTP {e.code}", file=sys.stderr)
+                if e.code == 429:  # rate limited: stop asking this run
+                    photo_budget = 0
+            except Exception as e:
+                print(f"strava photo {a['id']}: {e}", file=sys.stderr)
         out.append(item("strava", a["id"], a.get("name", "Activity"),
                         f"https://www.strava.com/activities/{a['id']}",
                         (a.get("start_date_local") or "")[:10] or None,
                         detail=f"{a.get('type','')} · {km:.1f} km" if km else a.get("type"),
-                        type="activity"))
+                        type="activity", route=route, cover=photo))
     return out
 
 def instagram():

@@ -40,6 +40,9 @@ Render cap only; _data/activity.json keeps full history.
         </span>
         {% elsif item.cover %}
         <img src="{{ item.cover }}" alt="" loading="lazy">
+        {% if item.route %}<svg class="route-overlay" viewBox="0 0 100 75" aria-hidden="true"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>{% endif %}
+        {% elsif item.route %}
+        <svg class="route-map" viewBox="0 0 100 75" role="img" aria-label="Route map"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
         {% else %}
         <span class="activity-thumb-empty">{{ label }}</span>
         {% endif %}
@@ -66,7 +69,7 @@ Render cap only; _data/activity.json keeps full history.
 .activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
 .activity-card{background:#fff;border:1px solid #e3e3e3;box-shadow:2px 2px #ccc;display:flex;flex-direction:column;overflow:hidden}
 .activity-card[hidden]{display:none}
-.activity-thumb{display:block;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
+.activity-thumb{position:relative;display:block;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
 .activity-thumb>img{width:100%;height:100%;object-fit:cover;display:block}
 .activity-thumb.is-book>img{object-fit:contain;padding:8px;box-sizing:border-box}
 .activity-thumb-empty{display:flex;height:100%;align-items:center;justify-content:center;color:#aaa;font-family:'Droid Serif',Georgia,serif;font-size:1.1em}
@@ -75,6 +78,8 @@ Render cap only; _data/activity.json keeps full history.
 .activity-feed .ig-grid-1{grid-template-columns:1fr}
 .activity-feed .ig-grid-2{grid-template-columns:1fr 1fr}
 .activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.route-map{width:100%;height:100%;display:block;background:#faf3ee}
+.route-overlay{position:absolute;right:4px;bottom:4px;width:42%;background:rgba(255,255,255,.85);border-radius:4px}
 .activity-body{padding:.55em .7em .7em}
 .activity-meta{display:flex;align-items:center;gap:.5em;margin-bottom:.3em}
 .activity-meta time{color:#999;font-size:.78em}
