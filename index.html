@@ -21,7 +21,6 @@
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-  <script type="text/javascript" src="/js/feeds.js"></script>
 
   
 </head>
@@ -110,94 +109,2359 @@
       </div>
 
       <br />
-      <div class="row">
-  <div class="col-md-4">
-
-    <div id="pocketRead" class="googleFeed feed">
-      <h4><img src="img/pocket.png" alt="Pocket">
-        <a href="http://getpocket.com/users/asterix77/feed/read"> Articles I've read</a></h4>
-      <a href="http://getpocket.com/users/asterix77/feed/read"> Pocket: read</a>
-    </div>
-
-    <div id="pocketUnread" class="googleFeed feed">
-      <h4><img src="img/pocket.png" alt="Pocket">
-        <a href="http://getpocket.com/users/asterix77/feed/unread"> Articles I will read</a></h4>
-      <a href="http://getpocket.com/users/asterix77/feed/unread"> Pocket: unread</a>
-    </div>
-
-    <div id="mendeley" class="zoteroFeed feed">
-      <h4><img src="img/zotero.png" alt="Zotero">
-        <a href="http://api.zotero.org/users/1252116/items/top?start=0&limit=10"> Papers I've cited</a></h4>
-      <a href="http://api.zotero.org/users/1252116/items/top?start=0&limit=10">
-        Zotero</a>
-    </div>
-
-    <iframe src="https://publons.com/author/649619/widget/embed/?width=360&height=460" width="100%" height="460" style="border: solid 1px #ddd;"></iframe>
+      
+<div class="activity-feed">
+  <h4>Recent activity</h4>
+  
+  
+  
+  
+  <div class="activity-chips" role="group" aria-label="Filter activity by source">
+    <button type="button" class="activity-chip is-active" data-filter="all" aria-pressed="true">All</button>
+    
+    
+      
+      
+    <button type="button" class="activity-chip" data-filter="snipd" aria-pressed="false">Podcasts</button>
+      
+    
+      
+      
+    <button type="button" class="activity-chip" data-filter="goodreads" aria-pressed="false">Books</button>
+      
+    
+      
+      
+    <button type="button" class="activity-chip" data-filter="instagram" aria-pressed="false">Photos</button>
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
     
   </div>
-
-
-  <div class="col-md-4">
-
-    <div id="tumblr" class="googleFeed feed">
-      <h4><img src="img/tumblr.png" alt="Tumblr">
-        <a href="http://asterix77.tumblr.com/"> Tumblr posts</a></h4>
-      <a href="http://asterix77.tumblr.com/rss"> Tumblr</a>
-    </div>
-
-    <div id="pinboard" class="googleFeed feed">
-      <h4><img src="img/pinboard.png" alt="Pinboard">
-        <a href="https://pinboard.in/u:asterix77"> Bookmarked webpages</a></h4>
-      <a href="https://feeds.pinboard.in/rss/secret:ff5028677079ee2a5b0b/u:asterix77/"> Delicious</a>
-    </div>
-
-    <div id="podcasts" class="lastfmFeed feed">
-      <h4><img src="img/lastfm.png" alt="Last.fm">
-        <a href="http://www.last.fm/user/asterix77pod"> Podcasts I've heard</a></h4>
-      <a href="http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=asterix77pod&api_key=84482b4e0a9ea0f0c31074b3dd3926da&format=json"> Last.fm Podcasts</a>
-    </div>
-
-    <div id="lastfm" class="lastfmFeed feed">
-      <h4><img src="img/lastfm.png" alt="Last.fm">
-        <a href="http://www.last.fm/user/mimasterix"> Songs I've heard</a></h4>
-      <a href="http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=mimasterix&api_key=84482b4e0a9ea0f0c31074b3dd3926da&format=json"> Last.fm</a>
-    </div>
-
-    <div id="libraryThing" class="googleFeed feed">
-      <h4><img src="img/librarything.png" alt="Library Thing">
-        <a href="http://www.librarything.com/catalog/asterix77"> Books I've read</a></h4>
-      <a href="http://www.librarything.com/rss/recent/asterix77"> Library thing</a>
-    </div>
+  <div class="activity-grid">
+    
       
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/bfde0648-7975-49b9-8938-2ba72e80e488">
+        
+        <img src="https://image.simplecastcdn.com/images/8436e3c1-2479-4466-ac48-fa58259960bb/a6d5b177-ab5d-430d-b3f2-b393a09d8101/3000x3000/sxm-cover-99percentinvisible-r2025-3000x3000-final.jpg?aid=rss_feed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-30">Dec 30, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/bfde0648-7975-49b9-8938-2ba72e80e488">Are They Dead Yet?</a></div>
+        <div class="activity-detail">99% Invisible</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/d8e2253e-62e4-4649-afaa-0066508daa86">
+        
+        <img src="https://image.simplecastcdn.com/images/bac1b529-5924-47d7-a26e-2bb1c59c1103/50804245-1abf-4570-8804-7f7d2865055c/3000x3000/ms-20now-20rebrand-with-20-3000x3000.jpg?aid=rss_feed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-30">Dec 30, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/d8e2253e-62e4-4649-afaa-0066508daa86">Has AI Made Math…Obsolete? with Prof. Steven Strogatz</a></div>
+        <div class="activity-detail">Why Is This Happening? The Chris Hayes Podcast</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/5217985b-5cc8-4dbb-971e-7e623f90eab0">
+        
+        <img src="https://f.prxu.org/18144/922ac143-19e3-478c-a740-2d3167ab6f6c/images/6e67beab-5d3c-4fae-82df-cc4f571f3793/Eric_Bauza_SQUARE.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-29">Dec 29, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/5217985b-5cc8-4dbb-971e-7e623f90eab0">Looney Tunes Legend: The Many Voices of Eric Bauza</a></div>
+        <div class="activity-detail">Twenty Thousand Hertz</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/09831685-9e26-421a-9834-f37ec299b05c">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/e4c412e6-e1f0-11e8-9bde-83f9d376f059/image/fa367fa8b1b6ca01fc4b8c34d83ba4d8.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-29">Dec 29, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/09831685-9e26-421a-9834-f37ec299b05c">The first phone’s killer app was talking</a></div>
+        <div class="activity-detail">The Vergecast</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/c2a2ee1b-58f0-4946-a1ee-d3ed5aa0a2e6">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/5fd2e0de-f1e7-11f1-8b1f-9ba3752c9eed/image/0681a5d242c284ec2474ad140f277b60.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-29">Dec 29, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/c2a2ee1b-58f0-4946-a1ee-d3ed5aa0a2e6">How I Lost Steve Jobs’ Trust | Ron Johnson</a></div>
+        <div class="activity-detail">The Knowledge Project</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/9124969814">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1423296931l/13119596._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/9124969814">The Idea Factory: Bell Labs and the Great Age of American Innovation</a></div>
+        <div class="activity-detail">Jon Gertner · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/cd01a54f-515e-47b7-bdc3-fa4ac681cbc9">
+        
+        <img src="https://content.production.cdn.art19.com/images/6f/91/dd/e9/6f91dde9-9bab-4001-93b0-aac6ce238202/7c88aeeda2da7af397fb2ddc972f189c96fca11026e013f23d0895d155ae21950e2de6a426d0fa9c21790fd9afab2fd463b22d198d1d6d2c38dc33fc5a747762.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-27">Dec 27, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/cd01a54f-515e-47b7-bdc3-fa4ac681cbc9">The Executive Function Fix: Focused, Organized Kids Before 2027 #662</a></div>
+        <div class="activity-detail">Calm Parenting Podcast</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/9cd142b0-94ab-40e7-9924-9e199514272b">
+        
+        <img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+0+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F16%2F57%2F73194ef143abba88e8fa037bd027%2Fd912b89a-b32f-4805-b52b-599b667215ff.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-27">Dec 27, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/9cd142b0-94ab-40e7-9924-9e199514272b">Superintelligence predictions + test-driving personal AI agents  | Machine Gods</a></div>
+        <div class="activity-detail">Short Wave</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/c40b2def-fbc3-40fd-a20d-5c8efc56b5a2">
+        
+        <img src="https://substackcdn.com/feed/podcast/3525780/post/227410825/fd68caf5621f192c06cc4d814e3cb64b.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-26">Dec 26, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/c40b2def-fbc3-40fd-a20d-5c8efc56b5a2">Sequoia’s Alfred Lin on the state of AI investing</a></div>
+        <div class="activity-detail">Sources with Alex Heath</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/d2a4c902-b5b9-47d8-a509-9004aee842f5">
+        
+        <img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3874x3874+0+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fa8%2F52%2F09f0315d494ebec657da8b06d97a%2Ffff3441c-5e16-4d4d-9b1b-d968e69de9d1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-26">Dec 26, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/d2a4c902-b5b9-47d8-a509-9004aee842f5">Remembering Michael Caine</a></div>
+        <div class="activity-detail">Fresh Air</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/c5cfd2eb-7364-42a4-ae2a-cc9e3643557b">
+        
+        <img src="https://f.prxu.org/18144/0edbfc7f-e16a-46ab-89e5-9ac781020b64/images/eeb65abe-aea9-45cd-a75c-442566bea989/20kHz_Vince_Guaraldi_Square.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-26">Dec 26, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/c5cfd2eb-7364-42a4-ae2a-cc9e3643557b">A Charlie Brown Christmas: How Vince Guaraldi Made the Music of Peanuts</a></div>
+        <div class="activity-detail">Twenty Thousand Hertz</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8908917647">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1727440433l/218499800._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8908917647">The Photographer&#39;s Eye (Definitive Edition): Composition and Design for Better Photos</a></div>
+        <div class="activity-detail">Michael   Freeman · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/3a5398ed-392a-4a89-94c5-2e476ad55fd9">
+        
+        <img src="https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-24">Dec 24, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/3a5398ed-392a-4a89-94c5-2e476ad55fd9">Ezra Klein on Bottlenecks and the AI Boom</a></div>
+        <div class="activity-detail">Odd Lots</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8844838911">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1647491388l/60633562._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8844838911">Us: Getting Past You &amp; Me to Build a More Loving Relationship</a></div>
+        <div class="activity-detail">Terrence Real · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/19173a49-b9b4-48f8-a664-9b4edd7cdc2e">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/d29eb22c-eed2-11f1-9667-ffd468a1d16b/image/c939ff80ce31857dd7c3855498b342f4.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-23">Dec 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/19173a49-b9b4-48f8-a664-9b4edd7cdc2e">Essentials: How to Build Physical Fitness &amp; Endurance | Dr. Andy Galpin</a></div>
+        <div class="activity-detail">Huberman Lab</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/259a8936-5fd1-478b-a5de-783ea320357d">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/41d5cf3e-eed5-11f1-987a-0b9344915f4e/image/68618914df581749da12c463d96b4f74.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-23">Dec 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/259a8936-5fd1-478b-a5de-783ea320357d">Michael Dell - Making Your Own Tailwinds and Reinventing Dell Through Every Tech Cycle - [Invest Like the Best, EP.503]</a></div>
+        <div class="activity-detail">Invest Like the Best with Patrick O&#39;Shaughnessy</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/33b1682d-766d-4281-b4c8-bf202f28b57e">
+        
+        <img src="https://image.simplecastcdn.com/images/30ba1ef6-d65e-44cb-a8f8-3ab135e9a21e/c402bfa8-f1a6-4688-ab0d-6e7cf8c04163/3000x3000/bboys-applepodcasts-channelicon-red-3000x3000.jpg?aid=rss_feed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/33b1682d-766d-4281-b4c8-bf202f28b57e">#497 Seltzer and Egg Creams: A Nostalgic New York Story</a></div>
+        <div class="activity-detail">The Bowery Boys: New York City History</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/daf0a5f4-3eaf-489f-a1d8-74da58dedd04">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/bf0f50ba-b9e6-11ed-99c4-b7e904fd04b6/image/e863e043e08afdabc31913c962ff090e.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/daf0a5f4-3eaf-489f-a1d8-74da58dedd04">Why do we wear Underwear?</a></div>
+        <div class="activity-detail">Who Smarted? - Educational Podcast for Kids</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/63c39b10-8b06-4093-948d-510adf866e3f">
+        
+        <img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+0+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fc7%2F5e%2F0420fa834771b3d75cd37a935f2d%2F17ac170b-f836-4ac8-9814-35a9674122f1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/63c39b10-8b06-4093-948d-510adf866e3f">The math and magic of a Rubik’s cube</a></div>
+        <div class="activity-detail">Short Wave</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/9f3ed187-8b38-4c7a-9547-84c34da6811a">
+        
+        <img src="https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/image.jpg?t=1681322812&size=Large" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-22">Dec 22, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/9f3ed187-8b38-4c7a-9547-84c34da6811a">Bing Gordon on the Gamification of Everything (Correct)</a></div>
+        <div class="activity-detail">Odd Lots</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8844837816">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386921570l/19418268._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8844837816">Brainstorm: The Power and Purpose of the Teenage Brain</a></div>
+        <div class="activity-detail">Daniel J. Siegel · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/17cd2e36-7dc1-454f-ba56-fa019da82a29">
+        
+        <img src="https://image.simplecastcdn.com/images/96792a27-13c3-40ce-b933-36bdb43a299e/6a82dab6-a145-4b79-903f-f69d0ab175fa/3000x3000/027_100objects_desert_storm_r1_3000x3000.png?aid=rss_feed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-21">Dec 21, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/17cd2e36-7dc1-454f-ba56-fa019da82a29">100 Objects #27: Desert Storm Trading Cards</a></div>
+        <div class="activity-detail">99% Invisible</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/78fe79c0-c28d-455b-8f10-65f9ec6651e0">
+        
+        <img src="https://media.wbur.org/wp/2026/12/psyop-3000x3000-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-21">Dec 21, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/78fe79c0-c28d-455b-8f10-65f9ec6651e0">Is this a psyop?</a></div>
+        <div class="activity-detail">Endless Thread</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/210d378d-3a51-4d05-9043-093ab37c95c6">
+        
+        <img src="https://image.simplecastcdn.com/images/2be48404-a43c-4fa8-a32c-760a3216272e/fab1584e-8ea9-4efa-9650-5e595861b2cd/3000x3000/image.jpg?aid=rss_feed" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-21">Dec 21, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/210d378d-3a51-4d05-9043-093ab37c95c6">698. Is Happiness the Wrong Goal?</a></div>
+        <div class="activity-detail">Freakonomics Radio</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/eaf28153-7bf4-4b54-834e-9398ad3e5465">
+        
+        <img src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x3000+0+0/resize/3000/quality/66/format/jpg/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F19%2Fd2%2F6c5c11d34e44889e29fc45f1422d%2Fd1b5d557-135b-449e-a722-cef22a5c943b.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-20">Dec 20, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/eaf28153-7bf4-4b54-834e-9398ad3e5465">Remembering Warren Buffett’s big bet</a></div>
+        <div class="activity-detail">Planet Money</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/c5354b86-69de-45ed-aac8-7df5df2a40d7">
+        
+        <img src="https://www.omnycontent.com/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/7f3d9150-a284-4eb5-afdd-b36b012c131c/8d46f171-5f07-4acd-b2e9-b513012aac3b/image.jpg?t=1796148700&size=Large" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-20">Dec 20, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/c5354b86-69de-45ed-aac8-7df5df2a40d7">How Lockheed’s Skunk Works Built a Fighter Jet Under a Circus Tent</a></div>
+        <div class="activity-detail">Business History</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/162006a0-cfdf-403c-9aff-65f68a023ac6">
+        
+        <img src="https://content.production.cdn.art19.com/images/6f/91/dd/e9/6f91dde9-9bab-4001-93b0-aac6ce238202/7c88aeeda2da7af397fb2ddc972f189c96fca11026e013f23d0895d155ae21950e2de6a426d0fa9c21790fd9afab2fd463b22d198d1d6d2c38dc33fc5a747762.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-20">Dec 20, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/162006a0-cfdf-403c-9aff-65f68a023ac6">Stop the Attitude ASAP: 5 Scripts for Kids Who Argue, Push Your Buttons &amp; Roll Their Eyes #661</a></div>
+        <div class="activity-detail">Calm Parenting Podcast</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/a54ed902-15e5-47c5-8a35-522b8d23300c">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/907855ec-cfcf-11f0-9a3b-93a7493281b1/image/3975610ca9675df4d7c894348753d28b.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-20">Dec 20, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/a54ed902-15e5-47c5-8a35-522b8d23300c">Do I Need to Forgive My Ex to Move On?</a></div>
+        <div class="activity-detail">Where Should We Begin? with Esther Perel</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="snipd">
+      <a class="activity-thumb" href="https://share.snipd.com/episode/afe5c0ee-288e-4017-aa30-7448bbe97411">
+        
+        <img src="https://megaphone-images.spotifycdn.com/podcasts/f1d2d19a-cfc6-11f0-83c5-13d410c8b1e1/image/b62fdc913348080a66bef2a8a1af770e.jpg?max-w=3000&max-h=3000&fit=crop&auto=format,compress" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-snipd">Podcast</span>
+          <time datetime="2026-12-20">Dec 20, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://share.snipd.com/episode/afe5c0ee-288e-4017-aa30-7448bbe97411">Grindr’s CEO says straight dating apps are doing it wrong</a></div>
+        <div class="activity-detail">Decoder with Nilay Patel</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8834970565">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386207995l/19193379._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8834970565">Martin Gardner&#39;s Science Magic: Tricks and Puzzles</a></div>
+        <div class="activity-detail">Martin Gardner · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8777003806">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1773468766l/232659867._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8777003806">On the Calculation of Volume IV</a></div>
+        <div class="activity-detail">Solvej Balle · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8491750553">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1752533621l/238241182._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8491750553">Emergence: A Memoir of Boyhood, Computation, and the Mysteries of Mind</a></div>
+        <div class="activity-detail">David Sussillo · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/7991725691">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1502819447l/36047031._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/7991725691">Walden</a></div>
+        <div class="activity-detail">Henry David Thoreau · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/7479874104">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673767248l/58249530._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/7479874104">Self-Care for Adult Children of Emotionally Immature Parents: Honor Your Emotions, Nurture Your Self &amp; Live with Confidence</a></div>
+        <div class="activity-detail">Lindsay C. Gibson · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/7479872941">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386906506l/18801495._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/7479872941">Machiavelli, Volume I</a></div>
+        <div class="activity-detail">Niccolò Machiavelli · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/7479871874">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1371115000l/18071525._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/7479871874">The Art of War</a></div>
+        <div class="activity-detail">Sun Tzu · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/6806523844">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1617249646l/57594864._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/6806523844">Mermaid Singing</a></div>
+        <div class="activity-detail">Charmian Clift · currently reading</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/Depdbl0m4wn/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/Depdbl0m4wn-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-10-18">Oct 18, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/Depdbl0m4wn/">F did great at the NY Open last weekend in Yonkers with @blitzdojo #d800</a></div>
+        
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/Db09himkXWG/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/Db09himkXWG-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-08-09">Aug 9, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/Db09himkXWG/">Wildlife and views at #orchardbeach #beachday #d800</a></div>
+        
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/DayuiHvjdgN/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/DayuiHvjdgN-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-07-14">Jul 14, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/DayuiHvjdgN/">All of a sudden, she&#39;s 13! And what a pleasure these 13 years have been, getting to know this smart, witty, and big-hearted girl.</a></div>
+        <div class="activity-detail">with @jcdevaney (co-poster)</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/DalkeqeDw0F/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/DalkeqeDw0F-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-07-09">Jul 9, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/DalkeqeDw0F/">Got a bit distracted with the world cup but here are this year&#39;s first and last day of school photos (Grades 4 and 7)</a></div>
+        <div class="activity-detail">with @jcdevaney (co-poster)</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/DZhvM-WuRd1/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/DZhvM-WuRd1-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-06-13">Jun 13, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/DZhvM-WuRd1/">Look who&#39;s ten!</a></div>
+        <div class="activity-detail">with @jcdevaney (co-poster)</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/DZEHGUCDL9b/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/DZEHGUCDL9b-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-06-01">Jun 1, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/DZEHGUCDL9b/">Barn swallows at Bush Terminal Park. Trying out some #wildlifephotography on the #d800. #nycwildlife</a></div>
+        
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="instagram">
+      <a class="activity-thumb" href="https://www.instagram.com/p/DYntBAyjAkL/">
+        
+        <span class="ig-grid ig-grid-1">
+          <img src="/assets/instagram/DYntBAyjAkL-1.jpg" alt="" loading="lazy">
+        </span>
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-instagram">Photo</span>
+          <time datetime="2026-05-21">May 21, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.instagram.com/p/DYntBAyjAkL/">Some more shots from @hybridtheorybreakingseries </a></div>
+        
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8417968530">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1614624700l/57267938._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-04-12">Apr 12, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8417968530">The World for Sale: Money, Power, and the Traders Who Barter the Earth&#39;s Resources</a></div>
+        <div class="activity-detail">Javier Blas · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8290659141">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328310442l/8161200._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-02-04">Feb 4, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8290659141">Once a Runner</a></div>
+        <div class="activity-detail">John L. Parker Jr. · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8292275569">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347800461l/324750._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-01-23">Jan 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8292275569">High Output Management</a></div>
+        <div class="activity-detail">Andrew S. Grove · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8292273742">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1527792286l/40268935._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-01-23">Jan 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8292273742">Barbarians at the Gate: The Fall of RJR Nabisco</a></div>
+        <div class="activity-detail">Bryan Burrough · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8292273340">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1522691164l/39704874._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-01-23">Jan 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8292273340">Mating in Captivity: Unlocking Erotic Intelligence</a></div>
+        <div class="activity-detail">Esther Perel · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8292276135">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1701791542l/157686100._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2026-01-23">Jan 23, 2026</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8292276135">Poor Charlie’s Almanack: The Essential Wit and Wisdom of Charles T. Munger</a></div>
+        <div class="activity-detail">Charles T. Munger · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/8157503023">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1595430336l/54636827._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2025-12-28">Dec 28, 2025</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/8157503023">Kink: Stories</a></div>
+        <div class="activity-detail">R.O. Kwon</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/453167045">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327892039l/59960._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2012-11-03">Nov 3, 2012</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/453167045">Batman: The Dark Knight Returns</a></div>
+        <div class="activity-detail">Frank Miller · 3★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/453166509">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1400716940l/47694._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2012-10-24">Oct 24, 2012</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/453166509">Eternals</a></div>
+        <div class="activity-detail">Neil Gaiman · 3★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/453165245">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1349044240l/5278848._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2012-10-15">Oct 15, 2012</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/453165245">Fourier Acoustics: Sound Radiation and Nearfield Acoustical Holography</a></div>
+        <div class="activity-detail">Earl G. Williams · 3★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/453164544">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348671498l/14637417._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2012-10-10">Oct 10, 2012</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/453164544">Microphone Array Signal Processing</a></div>
+        <div class="activity-detail">Jacob Benesty · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/453165753">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347750332l/7347759._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2012-08-28">Aug 28, 2012</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/453165753">Four Fish: The Future of the Last Wild Food</a></div>
+        <div class="activity-detail">Paul   Greenberg · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239146">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348564964l/118397._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239146">The Lucifer Principle: A Scientific Expedition into the Forces of History</a></div>
+        <div class="activity-detail">Howard Bloom</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236398">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1769901144l/30119._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236398">Where the Sidewalk Ends</a></div>
+        <div class="activity-detail">Shel Silverstein · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239159">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320438503l/870912._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239159">Affluenza</a></div>
+        <div class="activity-detail">Oliver  James</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238290">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385055754l/56360._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238290">Unequal Childhoods: Class, Race, and Family Life</a></div>
+        <div class="activity-detail">Annette Lareau</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238979">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1333578875l/567722._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238979">An Anthropologist on Mars: Seven Paradoxical Tales</a></div>
+        <div class="activity-detail">Oliver Sacks</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239004">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348321924l/90484._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239004">Notes and Tones: Musician-to-Musician Interviews</a></div>
+        <div class="activity-detail">Arthur  Taylor</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239152">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347417861l/5968387._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239152">Founders at Work: Stories of Startups&#39; Early Days</a></div>
+        <div class="activity-detail">Jessica Livingston</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239072">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745318770l/3088057._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239072">What to Listen For in Music</a></div>
+        <div class="activity-detail">Aaron Copland</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236504">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348990566l/5470._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236504">1984</a></div>
+        <div class="activity-detail">George Orwell · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239184">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1420382656l/160830._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239184">All Marketers Are Liars: The Power of Telling Authentic Stories in a Low-Trust World</a></div>
+        <div class="activity-detail">Seth Godin</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237983">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1556482805l/16981._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237983">Invisible Man</a></div>
+        <div class="activity-detail">Ralph Ellison</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239215">
+        
+        <img src="https://s.gr-assets.com/assets/nophoto/book/50x75-1b903c9eac1b2ba789662c08a0ae41e6.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239215">V. / The Crying of Lot 49 / Gravity&#39;s Rainbow</a></div>
+        <div class="activity-detail">Thomas Pynchon · 3★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239140">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1621117915l/114363._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239140">Zen and the Art of Motorcycle Maintenance</a></div>
+        <div class="activity-detail">Robert M. Pirsig</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239011">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327938444l/191241._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239011">Beneath the Underdog</a></div>
+        <div class="activity-detail">Charles Mingus</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237974">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388762731l/197935._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237974">From Hell</a></div>
+        <div class="activity-detail">Alan Moore</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238193">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1429732091l/7443._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238193">The Electric Kool-Aid Acid Test</a></div>
+        <div class="activity-detail">Tom Wolfe</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236393">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738790966l/4671._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236393">The Great Gatsby</a></div>
+        <div class="activity-detail">F. Scott Fitzgerald · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238304">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328874335l/254854._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238304">Doormen</a></div>
+        <div class="activity-detail">Peter Bearman</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239163">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388358737l/257057._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239163">Entrepreneur&#39;s Notebook: Practical Advice for Starting a New Business Venture</a></div>
+        <div class="activity-detail">Steven K. Gold</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238356">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1410163596l/33954._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238356">The Spook Who Sat by the Door</a></div>
+        <div class="activity-detail">Sam Greenlee</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238296">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388240690l/27146._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238296">Peddling Prosperity: Economic Sense and Nonsense in an Age of Diminished Expectations</a></div>
+        <div class="activity-detail">Paul Krugman</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237914">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390076259l/362439._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237914">How to Make It in the New Music Business: Lessons, Tips and Inspiration from Music&#39;s Biggest and Best</a></div>
+        <div class="activity-detail">Robert Wolff</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238346">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1372051592l/362440._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238346">Networking Strategies for the New Music Business</a></div>
+        <div class="activity-detail">Dan Kimpel</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239175">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347889528l/514592._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239175">Solution Selling: Creating Buyers in Difficult Selling Markets</a></div>
+        <div class="activity-detail">Michael T. Bosworth</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238049">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320414303l/623675._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238049">Even Cowgirls Get the Blues</a></div>
+        <div class="activity-detail">Tom Robbins</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238038">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1441567914l/647._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238038">No Logo</a></div>
+        <div class="activity-detail">Naomi Klein</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238135">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1405259753l/108583._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238135">The Corporation: The Pathological Pursuit of Profit and Power</a></div>
+        <div class="activity-detail">Joel Bakan</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239016">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347342016l/667678._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239016">Coltrane: Chasin&#39; the Trane</a></div>
+        <div class="activity-detail">J.C. Thomas</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239187">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386748131l/33448._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239187">Positioning: The Battle for Your Mind</a></div>
+        <div class="activity-detail">Al Ries</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238328">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348194833l/822959._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238328">Modern Jazz Voicings Arranging for Small and Medium Ensembles | Learn Jazz Harmony and Chord Voicings | Berklee Guide Jazz Arranging Book with Online Audio</a></div>
+        <div class="activity-detail">Ted Pease</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238082">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1463157317l/168668._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238082">Catch-22</a></div>
+        <div class="activity-detail">Joseph Heller</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239180">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1433591836l/833015._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239180">SPIN Selling: Situation Problem Implication Need-payoff</a></div>
+        <div class="activity-detail">Neil Rackham</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238153">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1547125681l/24113._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238153">Gödel, Escher, Bach: An Eternal Golden Braid</a></div>
+        <div class="activity-detail">Douglas R. Hofstadter</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238986">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1447047702l/63697._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238986">The Man Who Mistook His Wife for a Hat and Other Clinical Tales</a></div>
+        <div class="activity-detail">Oliver Sacks</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236528">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1156897088l/350._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236528">Stranger in a Strange Land</a></div>
+        <div class="activity-detail">Robert A. Heinlein · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239044">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1391388829l/17195._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239044">Stranger in a Strange Land</a></div>
+        <div class="activity-detail">Robert A. Heinlein</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238365">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1403642467l/13839._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238365">The Botany of Desire: A Plant&#39;s-Eye View of the World</a></div>
+        <div class="activity-detail">Michael Pollan</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236533">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1167348726l/22328._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236533">Neuromancer</a></div>
+        <div class="activity-detail">William Gibson · 2★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239093">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1393646376l/6473075._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239093">The Fall of the Roman Empire</a></div>
+        <div class="activity-detail">Michael    Grant</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239211">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1542903489l/2666._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239211">The Bonfire of the Vanities</a></div>
+        <div class="activity-detail">Tom Wolfe · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237949">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348414116l/85398._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237949">The Economy of Cities</a></div>
+        <div class="activity-detail">Jane Jacobs</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238320">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1317066134l/1175991._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238320">Smile When You&#39;re Lying</a></div>
+        <div class="activity-detail">Chuck Thompson</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239196">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348075651l/1188719._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239196">Business Plans That Win \$\$\$: Lessons from the MIT Enterprise Forum</a></div>
+        <div class="activity-detail">Stanley R. Rich</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239134">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320528138l/85397._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239134">Dark Age Ahead</a></div>
+        <div class="activity-detail">Jane Jacobs</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238243">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1554143667l/118049._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238243">Skinny Legs and All</a></div>
+        <div class="activity-detail">Tom Robbins</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238999">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924672l/54218._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238999">The Mismeasure of Man</a></div>
+        <div class="activity-detail">Stephen Jay Gould</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238171">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1703312483l/7745._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238171">Fear and Loathing in Las Vegas: A Savage Journey to the Heart of the American Dream</a></div>
+        <div class="activity-detail">Hunter S. Thompson</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238221">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1165603421l/6518.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238221">The Bell Jar</a></div>
+        <div class="activity-detail">Sylvia Plath</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238018">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631383737l/313605._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238018">Getting to Yes: Negotiating Agreement Without Giving In</a></div>
+        <div class="activity-detail">Roger Fisher</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239036">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1281988101l/12781._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239036">The Satanic Verses</a></div>
+        <div class="activity-detail">Salman Rushdie</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238335">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1316728928l/207759._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238335">The Art of Mingling</a></div>
+        <div class="activity-detail">Jeanne  Martinet</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239205">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1358570055l/1554669._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239205">The Man Who Traced America&#39;s Roots: His Life, His Works</a></div>
+        <div class="activity-detail">Alex Haley · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238278">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1611053346l/386411._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238278">Cat&#39;s Cradle</a></div>
+        <div class="activity-detail">Kurt Vonnegut Jr.</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239025">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1186336548l/1648253._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239025">Bright Moments: The Life and Legacy of Rahsaan Roland Kirk</a></div>
+        <div class="activity-detail">John Kruth</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236406">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1440319389l/4981._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236406">Slaughterhouse-Five</a></div>
+        <div class="activity-detail">Kurt Vonnegut Jr. · 5★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238273">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1285704606l/249158._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238273">On the Road</a></div>
+        <div class="activity-detail">Jack Kerouac</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239209">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1260470010l/4473._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239209">A Prayer for Owen Meany</a></div>
+        <div class="activity-detail">John Irving · 3★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238010">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1565872483l/2159._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238010">Confessions of an Economic Hit Man</a></div>
+        <div class="activity-detail">John Perkins</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239032">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1320560971l/112803._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239032">Gandhi: An Autobiography</a></div>
+        <div class="activity-detail">Mahatma Gandhi</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236469">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631501298l/1898._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236469">Into Thin Air: A Personal Account of the Mt. Everest Disaster</a></div>
+        <div class="activity-detail">Jon Krakauer · 4★</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239110">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442382181l/3457470._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239110">The Jews in the Roman World</a></div>
+        <div class="activity-detail">Michael    Grant</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56239056">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1417410878l/75162._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56239056">Soul on Ice</a></div>
+        <div class="activity-detail">Eldridge Cleaver</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238160">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1385316419l/2081._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238160">The Mind’s I: Fantasies and Reflections on Self and Soul</a></div>
+        <div class="activity-detail">Douglas R. Hofstadter</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238990">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1266462184l/2015870._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238990">Bicycling Science</a></div>
+        <div class="activity-detail">Frank Rowland Whitt</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238359">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1397777216l/1497948._SX50_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238359">A Liar&#39;s Autobiography: Volume VI</a></div>
+        <div class="activity-detail">Graham Chapman</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56238067">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327963315l/11225._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56238067">One Flew Over the Cuckoo&#39;s Nest</a></div>
+        <div class="activity-detail">Ken Kesey</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237921">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659249464l/2962025._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237921">The Black Swan: The Impact of the Highly Improbable</a></div>
+        <div class="activity-detail">Nassim Nicholas Taleb</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56237958">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1494279423l/2767._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56237958">A People’s History of the United States: 1492 - Present</a></div>
+        <div class="activity-detail">Howard Zinn</div>
+      </div>
+    </article>
+    
+      
+    <article class="activity-card" data-source="goodreads">
+      <a class="activity-thumb is-book" href="https://www.goodreads.com/review/show/56236404">
+        
+        <img src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1424037542l/7613._SY75_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        
+        
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-goodreads">Book</span>
+          <time datetime="2009-05-15">May 15, 2009</time>
+        </div>
+        <div class="activity-title"><a href="https://www.goodreads.com/review/show/56236404">Animal Farm</a></div>
+        <div class="activity-detail">George Orwell · 4★</div>
+      </div>
+    </article>
+    
   </div>
-
-
-  <div class="col-md-4">
-
-    <div id="instagram" class="text-center feed">
-      <h4><img src="img/instagram.png" alt="Instagram">
-        <a href="https://www.instagram.com/mimasterix/"> Photos</a></h4>
-<!-- LightWidget WIDGET --><script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe src="https://cdn.lightwidget.com/widgets/e436199aa2445dac9ec3aca26dda6e22.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
-    </div>
-
-    <div id="strava" class="text-center feed">
-      <iframe height='454' width='350' frameborder='0' allowtransparency='true' scrolling='no' src='http://www.strava.com/athletes/152967/latest-rides/f31bec4ff6d1d1be5b0df5aec77e048716de3ec0'></iframe>
-    </div>
-
-    <div id="concertPhotos" class="flickrFeed">
-      <h4><img src="img/flickr-9.png" alt="Flickr">
-        <a href="http://www.flickr.com/photos/48241739@N00/sets/72157604522889991/"> Concert photos</a></h4>
-      <a href="http://api.flickr.com/services/feeds/photoset.gne?set=72157604522889991&amp;nsid=48241739@N00"> Concert photos</a>
-    </div>
-
-    <div id="phonePhotos" class="flickrFeed">
-      <h4><img src="img/flickr-9.png" alt="Flickr">
-        <a href="http://www.flickr.com/photos/48241739@N00/sets/72157604518319708/"> Phone photos</a></h4>
-      <a href="http://api.flickr.com/services/feeds/photoset.gne?set=72157604518319708&amp;nsid=48241739@N00"> Phone photos</a>
-    </div>
-
-  </div>
+  
 </div>
+<style>
+.activity-feed{margin:1.5em 0}
+.activity-feed h4{font-family:'Droid Serif',Georgia,serif;margin:0 0 .6em}
+.activity-chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1em}
+.activity-chip{font:inherit;font-size:.85em;line-height:1.4;padding:.15em .8em;border:1px solid #bbb;border-radius:999px;background:#fff;color:#555;cursor:pointer}
+.activity-chip:hover{border-color:#888;color:#222}
+.activity-chip.is-active{background:#333;border-color:#333;color:#fff}
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.activity-card{background:#fff;border:1px solid #e3e3e3;box-shadow:2px 2px #ccc;display:flex;flex-direction:column;overflow:hidden}
+.activity-card[hidden]{display:none}
+.activity-thumb{position:relative;display:block;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
+.activity-thumb>img{width:100%;height:100%;object-fit:cover;display:block}
+.activity-thumb.is-book>img{object-fit:contain;padding:8px;box-sizing:border-box}
+.activity-thumb-empty{display:flex;height:100%;align-items:center;justify-content:center;color:#aaa;font-family:'Droid Serif',Georgia,serif;font-size:1.1em}
+.activity-feed .ig-grid{display:grid;gap:2px;height:100%}
+.activity-feed .ig-grid img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.activity-feed .ig-grid-1{grid-template-columns:1fr}
+.activity-feed .ig-grid-2{grid-template-columns:1fr 1fr}
+.activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.route-map{width:100%;height:100%;display:block;background:#faf3ee}
+.route-overlay{position:absolute;right:4px;bottom:4px;width:52%;aspect-ratio:4/3;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:4px}
+.activity-attrib{color:#aaa;font-size:.72em;margin-top:.6em}
+.activity-attrib a{color:#999}
+.activity-body{padding:.55em .7em .7em}
+.activity-meta{display:flex;align-items:center;gap:.5em;margin-bottom:.3em}
+.activity-meta time{color:#999;font-size:.78em}
+.activity-badge{font-size:.68em;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#888;border-radius:3px;padding:.1em .45em}
+.badge-snipd{background:#7b5ea7}.badge-goodreads{background:#8a6d3b}.badge-instagram{background:#c13584}
+.badge-instapaper{background:#444}.badge-strava{background:#fc4c02}.badge-lastfm{background:#d51007}
+.badge-reviewing{background:#337ab7}
+.activity-title{font-size:.92em;line-height:1.35}
+.activity-title a{color:#222;text-decoration:none}
+.activity-title a:hover{text-decoration:underline}
+.activity-detail{color:#888;font-size:.82em;line-height:1.35;margin-top:.2em}
+@media (max-width:480px){.activity-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}}
+</style>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.activity-chip');
+  var cards=document.querySelectorAll('.activity-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('is-active');chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = f!=='all' && card.getAttribute('data-source')!==f;
+      });
+    });
+  });
+})();
+</script>
 
       
     </div>
