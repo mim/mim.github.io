@@ -1,88 +1,117 @@
-<div class="row">
-  <div class="col-md-4">
-
-    <div id="pocketRead" class="googleFeed feed">
-      <h4><img src="img/pocket.png" alt="Pocket">
-        <a href="http://getpocket.com/users/asterix77/feed/read"> Articles I've read</a></h4>
-      <a href="http://getpocket.com/users/asterix77/feed/read"> Pocket: read</a>
-    </div>
-
-    <div id="pocketUnread" class="googleFeed feed">
-      <h4><img src="img/pocket.png" alt="Pocket">
-        <a href="http://getpocket.com/users/asterix77/feed/unread"> Articles I will read</a></h4>
-      <a href="http://getpocket.com/users/asterix77/feed/unread"> Pocket: unread</a>
-    </div>
-
-    <div id="mendeley" class="zoteroFeed feed">
-      <h4><img src="img/zotero.png" alt="Zotero">
-        <a href="http://api.zotero.org/users/1252116/items/top?start=0&limit=10"> Papers I've cited</a></h4>
-      <a href="http://api.zotero.org/users/1252116/items/top?start=0&limit=10">
-        Zotero</a>
-    </div>
-
-    <iframe src="https://publons.com/author/649619/widget/embed/?width=360&height=460" width="100%" height="460" style="border: solid 1px #ddd;"></iframe>
-    
+{% comment %}
+Merged activity feed from _data/activity.json (scripts/fetch_activity.py +
+Milo-populated items). Interleaved chronological card grid with source
+filter chips (Michael, 2026-12-30). Dateless books at the end.
+Render cap only; _data/activity.json keeps full history.
+{% endcomment %}
+<div class="activity-feed">
+  <h4>Recent activity</h4>
+  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 125 %}
+  {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | slice: 0, 30 %}
+  {% assign items = dated | concat: dateless %}
+  {% assign sources = items | map: "source" | uniq %}
+  <div class="activity-chips" role="group" aria-label="Filter activity by source">
+    <button type="button" class="activity-chip is-active" data-filter="all" aria-pressed="true">All</button>
+    {% assign chip_defs = "snipd:Podcasts,goodreads:Books,instagram:Photos,instapaper:Articles,strava:Runs,lastfm:Songs,reviewing:Reviewing" | split: "," %}
+    {% for def in chip_defs %}
+      {% assign parts = def | split: ":" %}
+      {% if sources contains parts[0] %}
+    <button type="button" class="activity-chip" data-filter="{{ parts[0] }}" aria-pressed="false">{{ parts[1] }}</button>
+      {% endif %}
+    {% endfor %}
   </div>
-
-
-  <div class="col-md-4">
-
-    <div id="tumblr" class="googleFeed feed">
-      <h4><img src="img/tumblr.png" alt="Tumblr">
-        <a href="http://asterix77.tumblr.com/"> Tumblr posts</a></h4>
-      <a href="http://asterix77.tumblr.com/rss"> Tumblr</a>
-    </div>
-
-    <div id="pinboard" class="googleFeed feed">
-      <h4><img src="img/pinboard.png" alt="Pinboard">
-        <a href="https://pinboard.in/u:asterix77"> Bookmarked webpages</a></h4>
-      <a href="https://feeds.pinboard.in/rss/secret:ff5028677079ee2a5b0b/u:asterix77/"> Delicious</a>
-    </div>
-
-    <div id="podcasts" class="lastfmFeed feed">
-      <h4><img src="img/lastfm.png" alt="Last.fm">
-        <a href="http://www.last.fm/user/asterix77pod"> Podcasts I've heard</a></h4>
-      <a href="http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=asterix77pod&api_key=84482b4e0a9ea0f0c31074b3dd3926da&format=json"> Last.fm Podcasts</a>
-    </div>
-
-    <div id="lastfm" class="lastfmFeed feed">
-      <h4><img src="img/lastfm.png" alt="Last.fm">
-        <a href="http://www.last.fm/user/mimasterix"> Songs I've heard</a></h4>
-      <a href="http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=mimasterix&api_key=84482b4e0a9ea0f0c31074b3dd3926da&format=json"> Last.fm</a>
-    </div>
-
-    <div id="libraryThing" class="googleFeed feed">
-      <h4><img src="img/librarything.png" alt="Library Thing">
-        <a href="http://www.librarything.com/catalog/asterix77"> Books I've read</a></h4>
-      <a href="http://www.librarything.com/rss/recent/asterix77"> Library thing</a>
-    </div>
-      
+  <div class="activity-grid">
+    {% for item in items %}
+      {% case item.source %}
+        {% when "snipd" %}{% assign label = "Podcast" %}
+        {% when "goodreads" %}{% assign label = "Book" %}
+        {% when "instagram" %}{% assign label = "Photo" %}
+        {% when "instapaper" %}{% assign label = "Article" %}
+        {% when "strava" %}{% assign label = "Run" %}
+        {% when "lastfm" %}{% assign label = "Song" %}
+        {% when "reviewing" %}{% assign label = "Reviewing" %}
+        {% else %}{% assign label = item.source | capitalize %}
+      {% endcase %}
+    <article class="activity-card" data-source="{{ item.source }}">
+      <a class="activity-thumb{% if item.source == 'goodreads' %} is-book{% endif %}" href="{{ item.url }}">
+        {% if item.images %}
+        <span class="ig-grid ig-grid-{{ item.images | size | at_most: 4 }}">
+          {% for img in item.images limit: 4 %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endfor %}
+        </span>
+        {% elsif item.cover %}
+        <img src="{{ item.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        {% if item.map %}<svg class="route-overlay" viewBox="0 0 400 300" aria-hidden="true">{% for t in item.map.tiles %}<image href="https://tile.openstreetmap.org/{{ item.map.z }}/{{ t[0] }}/{{ t[1] }}.png" x="{{ t[2] }}" y="{{ t[3] }}" width="256" height="256"/>{% endfor %}<polyline points="{{ item.map.route }}" fill="none" stroke="#fc4c02" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        {% elsif item.route %}<svg class="route-overlay" viewBox="0 0 100 75" aria-hidden="true"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>{% endif %}
+        {% elsif item.map %}
+        <svg class="route-map" viewBox="0 0 400 300" role="img" aria-label="Route map">{% for t in item.map.tiles %}<image href="https://tile.openstreetmap.org/{{ item.map.z }}/{{ t[0] }}/{{ t[1] }}.png" x="{{ t[2] }}" y="{{ t[3] }}" width="256" height="256"/>{% endfor %}<polyline points="{{ item.map.route }}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/><polyline points="{{ item.map.route }}" fill="none" stroke="#fc4c02" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        {% elsif item.route %}
+        <svg class="route-map" viewBox="0 0 100 75" role="img" aria-label="Route map"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        {% else %}
+        <span class="activity-thumb-empty">{{ label }}</span>
+        {% endif %}
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-{{ item.source }}">{{ label }}</span>
+          {% if item.date and item.date_simulated != true %}<time datetime="{{ item.date }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
+        </div>
+        <div class="activity-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</div>
+        {% if item.detail %}<div class="activity-detail">{{ item.detail | escape }}{% if item.shelf == "currently-reading" %} · currently reading{% endif %}{% if item.rating %} · {{ item.rating }}★{% endif %}</div>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
   </div>
-
-
-  <div class="col-md-4">
-
-    <div id="instagram" class="text-center feed">
-      <h4><img src="img/instagram.png" alt="Instagram">
-        <a href="https://www.instagram.com/mimasterix/"> Photos</a></h4>
-<!-- LightWidget WIDGET --><script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe src="https://cdn.lightwidget.com/widgets/e436199aa2445dac9ec3aca26dda6e22.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
-    </div>
-
-    <div id="strava" class="text-center feed">
-      <iframe height='454' width='350' frameborder='0' allowtransparency='true' scrolling='no' src='http://www.strava.com/athletes/152967/latest-rides/f31bec4ff6d1d1be5b0df5aec77e048716de3ec0'></iframe>
-    </div>
-
-    <div id="concertPhotos" class="flickrFeed">
-      <h4><img src="img/flickr-9.png" alt="Flickr">
-        <a href="http://www.flickr.com/photos/48241739@N00/sets/72157604522889991/"> Concert photos</a></h4>
-      <a href="http://api.flickr.com/services/feeds/photoset.gne?set=72157604522889991&amp;nsid=48241739@N00"> Concert photos</a>
-    </div>
-
-    <div id="phonePhotos" class="flickrFeed">
-      <h4><img src="img/flickr-9.png" alt="Flickr">
-        <a href="http://www.flickr.com/photos/48241739@N00/sets/72157604518319708/"> Phone photos</a></h4>
-      <a href="http://api.flickr.com/services/feeds/photoset.gne?set=72157604518319708&amp;nsid=48241739@N00"> Phone photos</a>
-    </div>
-
-  </div>
+  {% if sources contains "strava" %}<div class="activity-attrib">Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>{% endif %}
 </div>
+<style>
+.activity-feed{margin:1.5em 0}
+.activity-feed h4{font-family:'Droid Serif',Georgia,serif;margin:0 0 .6em}
+.activity-chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1em}
+.activity-chip{font:inherit;font-size:.85em;line-height:1.4;padding:.15em .8em;border:1px solid #bbb;border-radius:999px;background:#fff;color:#555;cursor:pointer}
+.activity-chip:hover{border-color:#888;color:#222}
+.activity-chip.is-active{background:#333;border-color:#333;color:#fff}
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.activity-card{background:#fff;border:1px solid #e3e3e3;box-shadow:2px 2px #ccc;display:flex;flex-direction:column;overflow:hidden}
+.activity-card[hidden]{display:none}
+.activity-thumb{position:relative;display:block;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
+.activity-thumb>img{width:100%;height:100%;object-fit:cover;display:block}
+.activity-thumb.is-book>img{object-fit:contain;padding:8px;box-sizing:border-box}
+.activity-thumb-empty{display:flex;height:100%;align-items:center;justify-content:center;color:#aaa;font-family:'Droid Serif',Georgia,serif;font-size:1.1em}
+.activity-feed .ig-grid{display:grid;gap:2px;height:100%}
+.activity-feed .ig-grid img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.activity-feed .ig-grid-1{grid-template-columns:1fr}
+.activity-feed .ig-grid-2{grid-template-columns:1fr 1fr}
+.activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.route-map{width:100%;height:100%;display:block;background:#faf3ee}
+.route-overlay{position:absolute;right:4px;bottom:4px;width:52%;aspect-ratio:4/3;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:4px}
+.activity-attrib{color:#aaa;font-size:.72em;margin-top:.6em}
+.activity-attrib a{color:#999}
+.activity-body{padding:.55em .7em .7em}
+.activity-meta{display:flex;align-items:center;gap:.5em;margin-bottom:.3em}
+.activity-meta time{color:#999;font-size:.78em}
+.activity-badge{font-size:.68em;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#888;border-radius:3px;padding:.1em .45em}
+.badge-snipd{background:#7b5ea7}.badge-goodreads{background:#8a6d3b}.badge-instagram{background:#c13584}
+.badge-instapaper{background:#444}.badge-strava{background:#fc4c02}.badge-lastfm{background:#d51007}
+.badge-reviewing{background:#337ab7}
+.activity-title{font-size:.92em;line-height:1.35}
+.activity-title a{color:#222;text-decoration:none}
+.activity-title a:hover{text-decoration:underline}
+.activity-detail{color:#888;font-size:.82em;line-height:1.35;margin-top:.2em}
+@media (max-width:480px){.activity-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}}
+</style>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.activity-chip');
+  var cards=document.querySelectorAll('.activity-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('is-active');chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = f!=='all' && card.getAttribute('data-source')!==f;
+      });
+    });
+  });
+})();
+</script>
