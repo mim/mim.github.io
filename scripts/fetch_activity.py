@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Fetch activity from all configured sources into _data/activity.json.
+
+Sources with missing secrets are skipped (exit 0). Existing items are
+always preserved and merged by (source, id) -- Milo-populated items
+(Snipd episodes, reviewing venues) are never clobbered.
+Rotated tokens (Strava refresh, Instagram long-lived) are written to
+.rotated_secrets.json for the workflow to persist back to Actions
+secrets when a PAT is available.
+"""
+import json, os, re, sys, urllib.request, urllib.parse, urllib.error
+from datetime import date, datetime, timezone
+from html import unescape
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "_data", "activity.json")
+TODAY = date.today().isoformat()
+rotated = {}
+
+def http(url, headers=None, data=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (activity-fetcher)", **(headers or {})}, data=data)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read()
+
+def http_json(url, headers=None, data=None):
+    return json.loads(http(url, headers, data))
+
+def item(source, id_, title, url=None, date_=None, detail=None, **kw):
+    d = {"source": source, "id": str(id_), "title": title, "url": url,
+         "date": date_, "detail": detail}
+    d.update(kw)
+    return {k: v for k, v in d.items() if v is not None}
+
+# ---------- no-secret sources ----------
+def goodreads():
+    out = []
+    for shelf, sort in [("currently-reading", "date_added"), ("read", "date_read")]:
+        wid = f"fetch{int(datetime.now(timezone.utc).timestamp())}{shelf[:4]}"
+        url = ("https://www.goodreads.com/review/custom_widget/2323798"
+               f"?shelf={shelf}&num_books=100&sort={sort}&order=d&widget_id={wid}")
+        html = http(url).decode("utf-8", "replace")
+        html = html.replace('\\"', '"').replace("\\/", "/").replace("\\n", "\n").replace("\\'", "'")
+        blocks = re.split(r"gr_custom_each_container", html)[1:]
+        for rank, b in enumerate(blocks, 1):
+            m = re.search(r'review/show/(\d+)', b)
+            t = re.search(r'gr_custom_title[^>]*>\s*<a[^>]*>(.*?)</a>', b, re.S)
+            a = re.search(r'gr_custom_author[^>]*>.*?by\s*(.*?)</div>', b, re.S)
+            c = re.search(r'<img[^>]+src=\\?"(https://i\.gr-assets\.com/[^"\\]+)', b)
+            stars = b.count("gr_flat_red_star_active") or None
+            if not (m and t):
+                continue
+            out.append(item("goodreads", m.group(1), unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip(),
+                            f"https://www.goodreads.com/review/show/{m.group(1)}",
+                            detail=unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip() if a else None,
+                            type="book", shelf=shelf, rank=rank,
+                            cover=c.group(1) if c else None, rating=stars))
+    return out
+
+# ---------- secret sources (skipped when absent) ----------
+def instapaper():
+    tok = os.environ.get("INSTAPAPER_TOKEN")
+    if not tok:
+        return None
+    data = http_json("https://www.instapaper.com/api/2/bookmarks?section=home&limit=100",
+                     {"Authorization": f"Bearer {tok}"})
+    rows = data if isinstance(data, list) else data.get("bookmarks", data.get("data", []))
+    out = []
+    for b in rows:
+        ts = b.get("time") or b.get("created_at") or b.get("timestamp")
+        d = None
+        if isinstance(ts, (int, float)):
+            d = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+        elif isinstance(ts, str):
+            d = ts[:10]
+        out.append(item("instapaper", b.get("bookmark_id") or b.get("id") or b.get("url"),
+                        b.get("title") or b.get("url"), b.get("url"), d, type="article"))
+    return out
+
+def lastfm():
+    key = os.environ.get("LASTFM_API_KEY")
+    if not key:
+        return None
+    data = http_json("https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks"
+                     f"&user=mimasterix&api_key={key}&format=json&limit=50")
+    out = []
+    for t in data.get("recenttracks", {}).get("track", []):
+        uts = t.get("date", {}).get("uts")
+        if not uts:  # now playing
+            continue
+        artist = t.get("artist", {}).get("#text", "")
+        out.append(item("lastfm", f"{uts}-{t.get('name','')}",
+                        f"{artist} – {t.get('name','')}", t.get("url"),
+                        datetime.fromtimestamp(int(uts), timezone.utc).date().isoformat(),
+                        detail=t.get("album", {}).get("#text") or None, type="song"))
+    return out
+
+def strava():
+    cid, sec, ref = (os.environ.get(k) for k in
+                     ("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"))
+    if not (cid and sec and ref):
+        return None
+    tok = http_json("https://www.strava.com/oauth/token", data=urllib.parse.urlencode(
+        {"client_id": cid, "client_secret": sec, "refresh_token": ref,
+         "grant_type": "refresh_token"}).encode())
+    if tok.get("refresh_token") and tok["refresh_token"] != ref:
+        rotated["STRAVA_REFRESH_TOKEN"] = tok["refresh_token"]
+    acts = http_json("https://www.strava.com/api/v3/athlete/activities?per_page=30",
+                     {"Authorization": f"Bearer {tok['access_token']}"})
+    out = []
+    for a in acts:
+        km = a.get("distance", 0) / 1000
+        out.append(item("strava", a["id"], a.get("name", "Activity"),
+                        f"https://www.strava.com/activities/{a['id']}",
+                        (a.get("start_date_local") or "")[:10] or None,
+                        detail=f"{a.get('type','')} · {km:.1f} km" if km else a.get("type"),
+                        type="activity"))
+    return out
+
+def instagram():
+    tok = os.environ.get("INSTAGRAM_ACCESS_TOKEN")
+    if not tok:
+        return None
+    # Refresh long-lived token (valid >24h old, <60d); persist rotated value.
+    try:
+        r = http_json("https://graph.instagram.com/refresh_access_token"
+                      f"?grant_type=ig_refresh_token&access_token={tok}")
+        if r.get("access_token") and r["access_token"] != tok:
+            rotated["INSTAGRAM_ACCESS_TOKEN"] = r["access_token"]
+            tok = r["access_token"]
+    except Exception as e:
+        print(f"instagram token refresh skipped: {e}", file=sys.stderr)
+    fields = "id,caption,media_type,media_url,permalink,timestamp,children{media_url,media_type}"
+    data = http_json(f"https://graph.instagram.com/me/media?fields={fields}&limit=25"
+                     f"&access_token={tok}")
+    out = []
+    for m in data.get("data", []):
+        permalink = m.get("permalink", "")
+        short = permalink.rstrip("/").split("/")[-1] or m["id"]
+        urls = [c["media_url"] for c in m.get("children", {}).get("data", [])
+                if c.get("media_type") != "VIDEO" and c.get("media_url")]
+        if not urls and m.get("media_url"):
+            urls = [m["media_url"]]
+        images = []
+        for n, u in enumerate(urls, 1):
+            rel = f"/assets/instagram/{short}-{n}.jpg"
+            path = os.path.join(ROOT, rel.lstrip("/"))
+            if not os.path.exists(path):
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "wb") as f:
+                    f.write(http(u))
+            images.append(rel)
+        caption = (m.get("caption") or "").strip()
+        out.append(item("instagram", short, caption.split("\n")[0] or "Instagram post",
+                        permalink, (m.get("timestamp") or "")[:10] or None,
+                        type="carousel", caption=caption, images=images))
+    return out
+
+SOURCES = [("goodreads", goodreads),
+           ("instapaper", instapaper), ("lastfm", lastfm),
+           ("strava", strava), ("instagram", instagram)]
+
+def key_of(i):
+    return (i.get("source"), str(i.get("id") or i.get("review_id") or i.get("url") or i.get("title")))
+
+def main():
+    existing = []
+    if os.path.exists(DATA):
+        existing = json.load(open(DATA)).get("items", [])
+    merged = {}
+    for i in existing:  # preserve everything, incl. Milo-populated
+        if i.get("source") == "zotero":  # dropped 2026-12-30 (stale, newest 2020)
+            continue
+        i.setdefault("id", str(i.get("review_id") or i.get("url") or i.get("title")))
+        merged[key_of(i)] = i
+    for name, fn in SOURCES:
+        try:
+            got = fn()
+        except Exception as e:
+            print(f"{name}: FAILED {e} (keeping existing items)", file=sys.stderr)
+            continue
+        if got is None:
+            print(f"{name}: skipped (no secret)")
+            continue
+        for i in got:
+            old = merged.get(key_of(i), {})
+            i.setdefault("first_seen", old.get("first_seen", TODAY))
+            if not i.get("date") and old.get("date"):
+                i["date"] = old["date"]
+            merged[key_of(i)] = {**old, **i}
+        print(f"{name}: {len(got)} items")
+    # Dated items first (newest first); dateless (Goodreads) after, by rank.
+    def sort_key(i):
+        if i.get("date"):
+            return (0, -date.fromisoformat(i["date"][:10]).toordinal(), i.get("rank", 0))
+        return (1, i.get("rank", 0), 0)
+    items = sorted(merged.values(), key=sort_key)
+    os.makedirs(os.path.dirname(DATA), exist_ok=True)
+    with open(DATA, "w") as f:
+        json.dump({"generated": TODAY, "items": items}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    if rotated:
+        with open(os.path.join(ROOT, ".rotated_secrets.json"), "w") as f:
+            json.dump(rotated, f)
+        print(f"rotated tokens: {', '.join(rotated)} (workflow persists if PAT set)")
+    print(f"total: {len(items)} items")
+
+if __name__ == "__main__":
+    main()

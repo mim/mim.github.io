@@ -1,0 +1,61 @@
+name: Update activity feed
+on:
+  schedule:
+    - cron: "17 11 * * *"  # daily ~06:17 ET
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/**", "scripts/**", "_includes/**", "_layouts/**", "index.html", "_config.yml", "css/**", "_data/**"]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Fetch activity (sources without secrets are skipped)
+        env:
+          INSTAPAPER_TOKEN: ${{ secrets.INSTAPAPER_TOKEN }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: python3 scripts/fetch_activity.py
+      - name: Persist rotated tokens (needs ACTIONS_SECRET_PAT secret)
+        if: hashFiles('.rotated_secrets.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.ACTIONS_SECRET_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Tokens rotated but ACTIONS_SECRET_PAT is not set; update Strava/Instagram secrets manually."
+            rm .rotated_secrets.json; exit 0
+          fi
+          python3 - <<'EOF'
+          import json, subprocess
+          for k, v in json.load(open(".rotated_secrets.json")).items():
+              subprocess.run(["gh", "secret", "set", k, "--body", v], check=True)
+              print("updated", k)
+          EOF
+          rm .rotated_secrets.json
+      - name: Commit if changed
+        run: |
+          git config user.name "activity-fetcher"
+          git config user.email "actions@github.com"
+          git add _data/activity.json assets/instagram
+          git diff --cached --quiet || git commit -m "Update activity feed $(date +%F)"
+          git push
+  build-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.3" }
+      - name: Jekyll build check
+        run: |
+          gem install jekyll -v "~> 4.3" --no-document
+          jekyll build --trace
+          grep -q "activity-feed" _site/index.html && echo "feed rendered OK"
