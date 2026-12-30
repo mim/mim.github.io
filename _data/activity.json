@@ -3,7 +3,7 @@
  "items": [
   {
    "source": "duolingo",
-   "id": "2026-12-30",
+   "id": "week-2026-12-28",
    "title": "Duolingo",
    "url": "https://www.duolingo.com/profile/MichaelMan91434",
    "date": "2026-12-30",
@@ -20,7 +20,19 @@
     "streak": 1181,
     "current_course": "CHESS_CH"
    },
-   "first_seen": "2026-12-30"
+   "first_seen": "2026-12-30",
+   "week_start": "2026-12-28",
+   "baseline_snapshot": {
+    "total_xp": 267189,
+    "courses": {
+     "English": 495,
+     "French": 162895,
+     "Spanish": 598,
+     "Korean": 1543
+    },
+    "streak": 1181,
+    "current_course": "CHESS_CH"
+   }
   },
   {
    "source": "snipd",
