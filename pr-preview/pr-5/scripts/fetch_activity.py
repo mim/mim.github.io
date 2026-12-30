@@ -58,6 +58,37 @@ def goodreads():
     return out
 
 # ---------- secret sources (skipped when absent) ----------
+def og_image(url):
+    """Article page -> og:image / twitter:image URL, or None.
+
+    One polite GET: 10s timeout, first 512KB only, HTML only.
+    Any failure (paywall, bot wall, timeout) just means no cover.
+    """
+    if not url or not url.startswith(("http://", "https://")):
+        return None
+    try:
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; mr-pc.org activity feed)",
+            "Accept": "text/html"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            if "html" not in (r.headers.get("Content-Type") or "html"):
+                return None
+            html = r.read(512 * 1024).decode("utf-8", "replace")
+            final = r.geturl()
+    except Exception as e:
+        print(f"og:image {url}: {e}", file=sys.stderr)
+        return None
+    for pat in (r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
+                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image["\']'):
+        m = re.search(pat, html, re.I)
+        if m:
+            img = urllib.parse.urljoin(final, unescape(m.group(1)).strip())
+            if img.startswith(("http://", "https://")):
+                return img
+    return None
+
 def instapaper():
     tok = os.environ.get("INSTAPAPER_TOKEN")
     if not tok:
@@ -65,7 +96,7 @@ def instapaper():
     data = http_json("https://www.instapaper.com/api/2/bookmarks?section=home&limit=100",
                      {"Authorization": f"Bearer {tok}"})
     rows = data if isinstance(data, list) else data.get("bookmarks", data.get("data", []))
-    out = []
+    out, todo = [], []
     for b in rows:
         ts = b.get("time") or b.get("created_at") or b.get("timestamp")
         d = None
@@ -73,8 +104,28 @@ def instapaper():
             d = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
         elif isinstance(ts, str):
             d = ts[:10]
-        out.append(item("instapaper", b.get("bookmark_id") or b.get("id") or b.get("url"),
-                        b.get("title") or b.get("url"), b.get("url"), d, type="article"))
+        bid = str(b.get("bookmark_id") or b.get("id") or b.get("url"))
+        old = EXISTING.get(("instapaper", bid), {})
+        # Cover cached in activity.json; cover_checked stops daily
+        # refetching pages that have no og:image (or block us).
+        cover = old.get("cover")
+        checked = old.get("cover_checked")
+        it = item("instapaper", bid, b.get("title") or b.get("url"),
+                  b.get("url"), d, type="article",
+                  detail=urllib.parse.urlsplit(b.get("url") or "").netloc or None,
+                  cover=cover, cover_checked=checked)
+        out.append(it)
+        if not cover and not checked and b.get("url"):
+            todo.append(it)
+    # Max 40 new page fetches per run, 8 at a time; rest next run.
+    from concurrent.futures import ThreadPoolExecutor
+    todo = todo[:40]
+    if todo:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            for it, img in zip(todo, ex.map(lambda i: og_image(i["url"]), todo)):
+                it["cover_checked"] = TODAY
+                if img:
+                    it["cover"] = img
     return out
 
 def lastfm():
@@ -136,6 +187,48 @@ def route_points(encoded, w=100, h=75, pad=6):
     oy = (h - span_y * scale) / 2 - min(ys) * scale
     return " ".join(f"{x*scale+ox:.1f},{y*scale+oy:.1f}" for x, y in xy)
 
+def map_data(encoded, w=400, h=300):
+    """Polyline -> OSM tile map spec for an SVG in a w x h viewBox.
+
+    Returns {"z": zoom, "tiles": [[tile_x, tile_y, offset_x, offset_y], ...],
+    "route": "x,y x,y ..."} with offsets/route in viewBox pixels, or None.
+    Tiles are hotlinked from tile.openstreetmap.org by the browser (low
+    volume, lazy-loaded, attribution in the template) -- no image
+    processing and no API key. Zoom is the highest that fits the route
+    bbox with margin; viewport is centred on the route.
+    """
+    if not encoded:
+        return None
+    try:
+        pts = decode_polyline(encoded)
+    except Exception:
+        return None
+    if len(pts) < 2:
+        return None
+    if len(pts) > 150:
+        step = len(pts) / 150
+        pts = [pts[int(i * step)] for i in range(150)] + [pts[-1]]
+    def merc(lat, lng, z):
+        n = 256 * 2 ** z
+        x = (lng + 180) / 360 * n
+        s = math.sin(math.radians(max(-85.05, min(85.05, lat))))
+        y = (0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * n
+        return x, y
+    for z in range(17, 2, -1):
+        xy = [merc(lat, lng, z) for lat, lng in pts]
+        xs, ys = [p[0] for p in xy], [p[1] for p in xy]
+        if max(xs) - min(xs) <= w - 40 and max(ys) - min(ys) <= h - 40:
+            break
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    ox, oy = cx - w / 2, cy - h / 2  # viewport origin in world pixels
+    tiles = []
+    for tx in range(int(ox // 256), int((ox + w) // 256) + 1):
+        for ty in range(int(oy // 256), int((oy + h) // 256) + 1):
+            if 0 <= tx < 2 ** z and 0 <= ty < 2 ** z:
+                tiles.append([tx, ty, round(tx * 256 - ox), round(ty * 256 - oy)])
+    route = " ".join(f"{x - ox:.0f},{y - oy:.0f}" for x, y in xy)
+    return {"z": z, "tiles": tiles, "route": route}
+
 def strava():
     cid, sec, ref = (os.environ.get(k) for k in
                      ("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"))
@@ -152,7 +245,9 @@ def strava():
     out, photo_budget = [], 30  # rate limits: 100/15min, 1000/day
     for a in acts:
         km = a.get("distance", 0) / 1000
-        route = route_points((a.get("map") or {}).get("summary_polyline"))
+        poly = (a.get("map") or {}).get("summary_polyline")
+        route = route_points(poly)
+        rmap = map_data(poly)
         # Primary photo, cached in activity.json: only fetch when the
         # activity has photos and we don't already have one stored.
         photo = EXISTING.get(("strava", str(a["id"])), {}).get("cover")
@@ -175,7 +270,7 @@ def strava():
                         f"https://www.strava.com/activities/{a['id']}",
                         (a.get("start_date_local") or "")[:10] or None,
                         detail=f"{a.get('type','')} · {km:.1f} km" if km else a.get("type"),
-                        type="activity", route=route, cover=photo))
+                        type="activity", route=route, map=rmap, cover=photo))
     return out
 
 def instagram():
@@ -234,6 +329,7 @@ def main():
             continue
         i.setdefault("id", str(i.get("review_id") or i.get("url") or i.get("title")))
         merged[key_of(i)] = i
+        EXISTING[key_of(i)] = i  # cache lookups (Strava photos, article covers)
     for name, fn in SOURCES:
         try:
             got = fn()
