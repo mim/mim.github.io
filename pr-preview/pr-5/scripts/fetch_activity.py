@@ -50,10 +50,30 @@ def goodreads():
             stars = b.count("gr_flat_red_star_active") or None
             if not (m and t):
                 continue
+            # Dates: widget payload has none. Read books keep their
+            # backfilled real date (CSV). Currently-reading books get a
+            # simulated date spread over the last ~4 weeks by rank
+            # (flagged date_simulated, hidden in template) so they
+            # interleave near the top instead of sinking to the end;
+            # assigned once and preserved. When a book moves to read,
+            # the simulated date is replaced by the move date.
+            from datetime import timedelta
+            old = EXISTING.get(("goodreads", m.group(1)), {})
+            d, sim = None, None
+            if shelf == "currently-reading":
+                if old.get("date") and old.get("date_simulated"):
+                    d, sim = old["date"], True
+                else:
+                    d = (date.today() - timedelta(days=min(2 * rank, 28))).isoformat()
+                    sim = True
+            elif old.get("shelf") == "currently-reading" and old.get("date_simulated"):
+                d = TODAY  # just finished (approx; CSV backfill can correct)
+            elif old.get("date") and not old.get("date_simulated"):
+                d = old["date"]
             out.append(item("goodreads", m.group(1), unescape(re.sub(r"<[^>]+>", "", t.group(1))).strip(),
-                            f"https://www.goodreads.com/review/show/{m.group(1)}",
+                            f"https://www.goodreads.com/review/show/{m.group(1)}", d,
                             detail=unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip() if a else None,
-                            type="book", shelf=shelf, rank=rank,
+                            type="book", shelf=shelf, rank=rank, date_simulated=sim,
                             cover=c.group(1) if c else None, rating=stars))
     return out
 
@@ -342,9 +362,12 @@ def main():
         for i in got:
             old = merged.get(key_of(i), {})
             i.setdefault("first_seen", old.get("first_seen", TODAY))
-            if not i.get("date") and old.get("date"):
+            if not i.get("date") and old.get("date") and not (
+                    i.get("shelf") == "read" and old.get("date_simulated")):
                 i["date"] = old["date"]
             merged[key_of(i)] = {**old, **i}
+            if i.get("shelf") == "read":
+                merged[key_of(i)].pop("date_simulated", None)
         print(f"{name}: {len(got)} items")
     # Dated items first (newest first); dateless (Goodreads) after, by rank.
     def sort_key(i):
