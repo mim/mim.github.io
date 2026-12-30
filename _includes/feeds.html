@@ -4,7 +4,11 @@ Milo-populated items). Grouped by date, newest first.
 {% endcomment %}
 <div class="activity-feed feed">
   <h4>Recent activity</h4>
-  {% assign items = site.data.activity.items | slice: 0, 60 %}
+  {% comment %}Render cap only; _data/activity.json keeps full history.
+  Latest 100 dated items, then up to 30 dateless (Goodreads) by rank.{% endcomment %}
+  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 100 %}
+  {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | slice: 0, 30 %}
+  {% assign items = dated | concat: dateless %}
   {% assign by_date = items | group_by: "date" %}
   {% for day in by_date %}
   <div class="activity-day">
