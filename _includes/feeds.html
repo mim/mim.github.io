@@ -1,46 +1,106 @@
 {% comment %}
 Merged activity feed from _data/activity.json (scripts/fetch_activity.py +
-Milo-populated items). Grouped by date, newest first.
+Milo-populated items). Interleaved chronological card grid with source
+filter chips (Michael, 2026-12-30). Dateless books at the end.
+Render cap only; _data/activity.json keeps full history.
 {% endcomment %}
-<div class="activity-feed feed">
+<div class="activity-feed">
   <h4>Recent activity</h4>
-  {% comment %}Render cap only; _data/activity.json keeps full history.
-  Latest 100 dated items, then up to 30 dateless (Goodreads) by rank.{% endcomment %}
   {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 100 %}
   {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | slice: 0, 30 %}
   {% assign items = dated | concat: dateless %}
-  {% assign by_date = items | group_by: "date" %}
-  {% for day in by_date %}
-  <div class="activity-day">
-    <h5>{% if day.name %}{{ day.name }}{% else %}Recently{% endif %}</h5>
-    <ul>
-      {% for item in day.items %}
-      <li class="activity-item activity-{{ item.source }}">
-        <span class="activity-source">{{ item.source }}</span>
-        {% if item.url %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}
-        {% if item.detail %}<span class="activity-detail">— {{ item.detail | escape }}</span>{% endif %}
-        {% if item.shelf == "currently-reading" %}<span class="activity-detail">(currently reading)</span>{% endif %}
-        {% if item.rating %}<span class="activity-detail">{{ item.rating }}★</span>{% endif %}
+  {% assign sources = items | map: "source" | uniq %}
+  <div class="activity-chips" role="group" aria-label="Filter activity by source">
+    <button type="button" class="activity-chip is-active" data-filter="all" aria-pressed="true">All</button>
+    {% assign chip_defs = "snipd:Podcasts,goodreads:Books,instagram:Photos,instapaper:Articles,strava:Runs,lastfm:Songs,reviewing:Reviewing" | split: "," %}
+    {% for def in chip_defs %}
+      {% assign parts = def | split: ":" %}
+      {% if sources contains parts[0] %}
+    <button type="button" class="activity-chip" data-filter="{{ parts[0] }}" aria-pressed="false">{{ parts[1] }}</button>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="activity-grid">
+    {% for item in items %}
+      {% case item.source %}
+        {% when "snipd" %}{% assign label = "Podcast" %}
+        {% when "goodreads" %}{% assign label = "Book" %}
+        {% when "instagram" %}{% assign label = "Photo" %}
+        {% when "instapaper" %}{% assign label = "Article" %}
+        {% when "strava" %}{% assign label = "Run" %}
+        {% when "lastfm" %}{% assign label = "Song" %}
+        {% when "reviewing" %}{% assign label = "Reviewing" %}
+        {% else %}{% assign label = item.source | capitalize %}
+      {% endcase %}
+    <article class="activity-card" data-source="{{ item.source }}">
+      <a class="activity-thumb{% if item.source == 'goodreads' %} is-book{% endif %}" href="{{ item.url }}">
         {% if item.images %}
         <span class="ig-grid ig-grid-{{ item.images | size | at_most: 4 }}">
-          {% for img in item.images %}<a href="{{ item.url }}"><img src="{{ img | relative_url }}" alt="" loading="lazy"></a>{% endfor %}
+          {% for img in item.images limit: 4 %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endfor %}
         </span>
+        {% elsif item.cover %}
+        <img src="{{ item.cover }}" alt="" loading="lazy">
+        {% else %}
+        <span class="activity-thumb-empty">{{ label }}</span>
         {% endif %}
-        {% if item.cover %}<img class="activity-cover" src="{{ item.cover }}" alt="" loading="lazy">{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
+      </a>
+      <div class="activity-body">
+        <div class="activity-meta">
+          <span class="activity-badge badge-{{ item.source }}">{{ label }}</span>
+          {% if item.date %}<time datetime="{{ item.date }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
+        </div>
+        <div class="activity-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</div>
+        {% if item.detail %}<div class="activity-detail">{{ item.detail | escape }}{% if item.shelf == "currently-reading" %} · currently reading{% endif %}{% if item.rating %} · {{ item.rating }}★{% endif %}</div>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
   </div>
-  {% endfor %}
 </div>
 <style>
-.activity-feed h5{color:#888;margin:.8em 0 .2em;font-size:.9em}
-.activity-source{display:inline-block;min-width:6.5em;color:#999;font-size:.85em;text-transform:capitalize}
-.activity-detail{color:#888}
-.activity-cover{height:3em;vertical-align:middle;margin-left:.4em}
-.activity-feed .ig-grid{display:grid;gap:2px;max-width:480px;margin:.3em 0 .3em 6.5em}
-.activity-feed .ig-grid img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/4}
+.activity-feed{margin:1.5em 0}
+.activity-feed h4{font-family:'Droid Serif',Georgia,serif;margin:0 0 .6em}
+.activity-chips{display:flex;flex-wrap:wrap;gap:.4em;margin:0 0 1em}
+.activity-chip{font:inherit;font-size:.85em;line-height:1.4;padding:.15em .8em;border:1px solid #bbb;border-radius:999px;background:#fff;color:#555;cursor:pointer}
+.activity-chip:hover{border-color:#888;color:#222}
+.activity-chip.is-active{background:#333;border-color:#333;color:#fff}
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.activity-card{background:#fff;border:1px solid #e3e3e3;box-shadow:2px 2px #ccc;display:flex;flex-direction:column;overflow:hidden}
+.activity-card[hidden]{display:none}
+.activity-thumb{display:block;aspect-ratio:4/3;background:#f4f4f4;overflow:hidden}
+.activity-thumb>img{width:100%;height:100%;object-fit:cover;display:block}
+.activity-thumb.is-book>img{object-fit:contain;padding:8px;box-sizing:border-box}
+.activity-thumb-empty{display:flex;height:100%;align-items:center;justify-content:center;color:#aaa;font-family:'Droid Serif',Georgia,serif;font-size:1.1em}
+.activity-feed .ig-grid{display:grid;gap:2px;height:100%}
+.activity-feed .ig-grid img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
 .activity-feed .ig-grid-1{grid-template-columns:1fr}
 .activity-feed .ig-grid-2{grid-template-columns:1fr 1fr}
-.activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr}
+.activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.activity-body{padding:.55em .7em .7em}
+.activity-meta{display:flex;align-items:center;gap:.5em;margin-bottom:.3em}
+.activity-meta time{color:#999;font-size:.78em}
+.activity-badge{font-size:.68em;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#888;border-radius:3px;padding:.1em .45em}
+.badge-snipd{background:#7b5ea7}.badge-goodreads{background:#8a6d3b}.badge-instagram{background:#c13584}
+.badge-instapaper{background:#444}.badge-strava{background:#fc4c02}.badge-lastfm{background:#d51007}
+.badge-reviewing{background:#337ab7}
+.activity-title{font-size:.92em;line-height:1.35}
+.activity-title a{color:#222;text-decoration:none}
+.activity-title a:hover{text-decoration:underline}
+.activity-detail{color:#888;font-size:.82em;line-height:1.35;margin-top:.2em}
+@media (max-width:480px){.activity-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}}
 </style>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.activity-chip');
+  var cards=document.querySelectorAll('.activity-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('is-active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('is-active');chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        card.hidden = f!=='all' && card.getAttribute('data-source')!==f;
+      });
+    });
+  });
+})();
+</script>

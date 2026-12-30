@@ -46,6 +46,31 @@ jobs:
           folder: _site_prod
           branch: gh-pages
           clean-exclude: pr-preview
+      - name: Fetch live activity for preview (same-repo PRs only, not committed)
+        if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          INSTAPAPER_TOKEN: ${{ secrets.INSTAPAPER_TOKEN }}
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: python3 scripts/fetch_activity.py || echo "::warning::live fetch failed; preview uses committed data"
+      - name: Persist rotated tokens (needs ACTIONS_SECRET_PAT secret)
+        if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository && hashFiles('.rotated_secrets.json') != ''
+        env:
+          GH_TOKEN: ${{ secrets.ACTIONS_SECRET_PAT }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Tokens rotated but ACTIONS_SECRET_PAT is not set."
+            rm .rotated_secrets.json; exit 0
+          fi
+          python3 - <<'PYEOF'
+          import json, subprocess
+          for k, v in json.load(open(".rotated_secrets.json")).items():
+              subprocess.run(["gh", "secret", "set", k, "--body", v], check=True)
+              print("updated", k)
+          PYEOF
+          rm .rotated_secrets.json
       - name: Build preview
         if: github.event.action != 'closed'
         run: |
