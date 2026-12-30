@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>JavaScript and Canvas drawing</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="02a-exercises.js"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="javascript-and-canvas-drawing">JavaScript and Canvas drawing</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/JavaScript-crash-course.html">CS 307 JS Crash course</a> and <a href="https://cs.wellesley.edu/~cs307/readings/canvas.html">CS 307 canvas tutorial</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Go over basics of JavaScript
+    <ul>
+      <li>Variables, functions, conditionals, loops, data structures</li>
+      <li>Object-oriented concepts: using objects, classes, methods</li>
+    </ul>
+  </li>
+  <li>Start going over HTML5 Canvas 2D drawing</li>
+  <li>Do some coding examples</li>
+</ul>
+
+<hr /><h2 id="about-javascript">About JavaScript</h2>
+
+<ul>
+  <li>Dynamic language widely supported by modern web browsers</li>
+  <li>Similar syntactically to Java</li>
+  <li>But semantically resembles Lisp and Python
+    <ul>
+      <li>weakly typed, has anonymous functions and closures</li>
+    </ul>
+  </li>
+  <li>No connection to Java besides name</li>
+</ul>
+
+<hr /><h2 id="put-javascript-in-html-using-the-script-tag">Put JavaScript in html using the SCRIPT tag</h2>
+
+<ul>
+  <li>Switch from HTML to JavaScript (JS) using the <code class="language-plaintext highlighter-rouge">script</code> tag</li>
+  <li><code class="language-plaintext highlighter-rouge">src</code> attribute loads JS code  from another file or URL</li>
+  <li>if no <code class="language-plaintext highlighter-rouge">src</code> then JS code is between start and end <code class="language-plaintext highlighter-rouge">script</code> tags</li>
+</ul>
+
+<p>Bare-bones skeleton of a web page using JS:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;html&gt;</span>
+  <span class="nt">&lt;head&gt;</span>
+    ...
+    <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"yourcode.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+    ...
+  <span class="nt">&lt;/head&gt;</span>
+  <span class="nt">&lt;body&gt;</span>
+    <span class="nt">&lt;script&gt;</span>
+       <span class="kd">var</span> <span class="nx">num</span> <span class="o">=</span> <span class="mi">27</span><span class="p">;</span>
+       <span class="p">...</span>
+    <span class="nt">&lt;/script&gt;</span>
+  <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre></div></div>
+
+<hr /><h2 id="javascript-syntax">JavaScript syntax</h2>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">if</code> statements and <code class="language-plaintext highlighter-rouge">for</code> and <code class="language-plaintext highlighter-rouge">while</code> loops look just like Java</li>
+  <li>The following nested loops with conditionals print the prime numbers from 2 to <code class="language-plaintext highlighter-rouge">max</code>.</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">max</span> <span class="o">=</span> <span class="mi">50</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">2</span> <span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">max</span> <span class="p">;</span> <span class="nx">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// loop over possible factors up to sqrt of i</span>
+        <span class="nx">j</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+        <span class="kd">var</span> <span class="nx">prime</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span> <span class="nx">prime</span> <span class="o">&amp;&amp;</span> <span class="nx">j</span><span class="o">*</span><span class="nx">j</span> <span class="o">&lt;=</span> <span class="nx">i</span> <span class="p">)</span> <span class="p">{</span>
+           <span class="k">if </span><span class="p">(</span> <span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="nx">j</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">)</span> <span class="p">{</span>
+               <span class="c1">// console.log(j + " evenly divides " + i);</span>
+               <span class="nx">prime</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+           <span class="p">}</span>
+           <span class="nx">j</span><span class="o">++</span><span class="p">;</span>
+       <span class="p">}</span>
+       <span class="k">if </span><span class="p">(</span> <span class="nx">prime</span> <span class="p">)</span> <span class="p">{</span>
+           <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">prime: </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">i</span><span class="p">);</span>
+       <span class="p">}</span>                        
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="javascript-syntax-1">JavaScript syntax</h3>
+
+<ul>
+  <li>Statements look like Java, ending in semi-colons.
+    <ul>
+      <li>They are technically optional, but that leads to lots of bugs</li>
+    </ul>
+  </li>
+  <li>Both <code class="language-plaintext highlighter-rouge">// comment</code> and <code class="language-plaintext highlighter-rouge">/* comment */</code> work as comments.</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="cm">/* omit this dumb code
+      var x = 3;  // magic number is 3
+      var y = 7;  // another mystical number
+    */</span>
+</code></pre></div></div>
+
+<hr /><h2 id="debugging">Debugging</h2>
+
+<ul>
+  <li>Built-in functions
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">alert</code>: halts the program and pops up a window that must be acknowledged</li>
+      <li><code class="language-plaintext highlighter-rouge">console.log</code>: writes its argument to a hidden window (JavaScript console)</li>
+    </ul>
+  </li>
+  <li>To open the JavaScript console
+    <ul>
+      <li>In Google Chrome: <code class="language-plaintext highlighter-rouge">Command+Option+J</code> (Mac) or <code class="language-plaintext highlighter-rouge">Control+Shift+J</code> (Windows, Linux)</li>
+      <li>In Firefox: <code class="language-plaintext highlighter-rouge">Command+Shift+J</code> (Mac) or <code class="language-plaintext highlighter-rouge">Control+Shift+J</code> (Windows, Linux)</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="debugging-javascript-console">Debugging: JavaScript Console</h3>
+
+<ul>
+  <li>Open your JavaScript console</li>
+  <li>Copy the following code and paste it into the console
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">sum</span> <span class="o">=</span> <span class="nx">x</span> <span class="o">+</span> <span class="nx">y</span><span class="p">;</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the values are </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">x</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> and </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">y</span><span class="p">);</span>
+<span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the sum is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">sum</span><span class="p">);</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">they add up to </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">sum</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Notice the difference between <code class="language-plaintext highlighter-rouge">alert()</code> and <code class="language-plaintext highlighter-rouge">console.log()</code>.</li>
+  <li>Note also that <code class="language-plaintext highlighter-rouge">alert()</code> stops the browser
+    <ul>
+      <li>rhe second call to <code class="language-plaintext highlighter-rouge">console.log()</code> doesn’t happen until you click <code class="language-plaintext highlighter-rouge">OK</code> in the alert</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="datatypes">Datatypes</h2>
+
+<ul>
+  <li>JavaScript has a few scalar datatypes:
+    <ul>
+      <li>strings (delimited by either single or double quotes)</li>
+      <li>numbers, notated in the usual way</li>
+      <li>booleans, notated by the bare words <code class="language-plaintext highlighter-rouge">true</code> and <code class="language-plaintext highlighter-rouge">false</code>.</li>
+    </ul>
+  </li>
+  <li>The string concatenation operator is <code class="language-plaintext highlighter-rouge">+</code> (the plus sign)
+    <ul>
+      <li>but if both operands are numbers, adds them</li>
+      <li>not known until run-time due to dynamic typing</li>
+    </ul>
+  </li>
+  <li>This illustrates an easy mistake to make:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+<span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the sum is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">x</span> <span class="o">+</span> <span class="nx">y</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>–</p><h3 id="compound-datatypes-arrays">Compound Datatypes: Arrays</h3>
+
+<ul>
+  <li>JavaScript has arrays, also called <em>lists</em>
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// an array of some primes</span>
+<span class="kd">var</span> <span class="nx">primes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">];</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">we currently have </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">primes</span><span class="p">.</span><span class="nx">length</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> primes.</span><span class="dl">"</span><span class="p">);</span>
+<span class="nx">primes</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="mi">17</span><span class="p">;</span>   <span class="c1">// add another</span>
+<span class="nx">primes</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="mi">19</span><span class="p">);</span>  <span class="c1">// and another</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">primes</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Arrays are zero-based and indexed by integers.</li>
+  <li>They support a number of <a href="http://www.w3schools.com/js/js_array_methods.asp">useful array methods</a> as well.</li>
+</ul>
+
+<p>–</p><h3 id="compound-datatypes-objects">Compound Datatypes: Objects</h3>
+
+<ul>
+  <li>In JavaScript, an “object” is a data structure of name-value pairs</li>
+  <li>Other languages call hashtables (Lisp, Java), associative arrays (PHP), dictionaries
+(Smalltalk, Python), hashes (Perl), etc.
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// an object representing a movie</span>
+<span class="kd">var</span> <span class="nx">movie1</span> <span class="o">=</span> <span class="p">{</span> <span class="na">title</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Dr. Zhivago</span><span class="dl">"</span><span class="p">,</span>
+               <span class="na">director</span><span class="p">:</span> <span class="dl">"</span><span class="s2">David Lean</span><span class="dl">"</span><span class="p">,</span>
+               <span class="na">starring</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">Omar Sharif</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Julie Christie</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Geraldine Chaplin</span><span class="dl">"</span><span class="p">],</span>
+               <span class="na">release</span><span class="p">:</span> <span class="mi">1965</span> <span class="p">}</span>
+<span class="nx">movie1</span><span class="p">.</span><span class="nx">running_time</span> <span class="o">=</span> <span class="mi">197</span><span class="p">;</span> <span class="c1">// in minutes</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The title is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">title</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Note that values can be scalar or compound
+    <ul>
+      <li>e.g., an array literal of strings for the stars of the movie</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="json">JSON</h3>
+
+<ul>
+  <li>You can convert a JavaScript data structure into a string (for printing or sending/receiving over the web) using <code class="language-plaintext highlighter-rouge">JSON.stringify()</code>.</li>
+  <li>You can convert such a string back into the data structure using <code class="language-plaintext highlighter-rouge">JSON.parse()</code>.
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">movie1</span> <span class="o">=</span> <span class="p">{</span> <span class="na">title</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Dr. Zhivago</span><span class="dl">"</span><span class="p">,</span>
+               <span class="na">director</span><span class="p">:</span> <span class="dl">"</span><span class="s2">David Lean</span><span class="dl">"</span><span class="p">};</span>
+<span class="kd">var</span> <span class="nx">movie_string</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">movie1</span><span class="p">);</span>
+<span class="kd">var</span> <span class="nx">movie_copy</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nx">movie_string</span><span class="p">);</span>
+<span class="k">if</span><span class="p">(</span> <span class="nx">movie1</span> <span class="o">!=</span> <span class="nx">movie_copy</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The copy is a different object from the original</span><span class="dl">"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">if</span><span class="p">(</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">title</span> <span class="o">==</span> <span class="nx">movie_copy</span><span class="p">.</span><span class="nx">title</span> <span class="o">&amp;&amp;</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">director</span> <span class="o">==</span> <span class="nx">movie_copy</span><span class="p">.</span><span class="nx">director</span> <span class="p">)</span> <span class="p">{</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">But they have the same title and director</span><span class="dl">"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>This is called <a href="http://en.wikipedia.org/wiki/Serialization"><em>Serialization</em></a>.</li>
+  <li>It’s so nice and compact that it is now a common representations of web data, called <a href="http://json.org">JSON</a> or JavaScript Object Notation.</li>
+</ul>
+
+<hr /><h2 id="variables-and-scope">Variables and Scope</h2>
+
+<ul>
+  <li>In JS, variables don’t have types; data does.</li>
+  <li>So a variable can store any type of data, and you don’t have to declare the datatype.</li>
+  <li>This is allowed:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">five</span><span class="dl">"</span><span class="p">;</span> <span class="c1">// a string</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>     <span class="c1">// a number</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>  <span class="c1">// a boolean</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">];</span> <span class="c1">// an array</span>
+<span class="nx">x</span> <span class="o">=</span> <span class="p">{</span><span class="na">a</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">b</span><span class="p">:</span> <span class="mi">3</span><span class="p">};</span>  <span class="c1">// an object</span>
+</code></pre></div>    </div>
+  </li>
+  <li>But really it’s a bad idea
+    <ul>
+      <li>Anyone reading your code will not know what kind of data is stored in <code class="language-plaintext highlighter-rouge">x</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="naming-one-of-two-hard-things-in-computer-science">Naming (<a href="https://twitter.com/secretGeek/status/7269997868?ref_src=twsrc%5Etfw%7Ctwcamp%5Etweetembed%7Ctwterm%5E7269997868&amp;ref_url=https%3A%2F%2Fmartinfowler.com%2Fbliki%2FTwoHardThings.html">one of two hard things in computer science</a>)</h3>
+
+<ul>
+  <li>What is this variable for?
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">students</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Could be
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">students</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>   <span class="c1">// maybe numStudents is better?</span>
+<span class="nx">students</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">alice</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">bob</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">charlie</span><span class="dl">"</span> <span class="p">];</span>  <span class="c1">// maybe studentList?</span>
+<span class="nx">students</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">alice, bob, and charlie</span><span class="dl">"</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Since the datatype isn’t there, use better names: <code class="language-plaintext highlighter-rouge">numStudents</code>, <code class="language-plaintext highlighter-rouge">studentNameList</code>, <code class="language-plaintext highlighter-rouge">formattedStudentNames</code>
+    <ul>
+      <li>See <a href="https://google.github.io/styleguide/javascriptguide.xml">Google JavaScript Style Guide</a></li>
+    </ul>
+  </li>
+  <li>When creating a variable, you can declare it using <code class="language-plaintext highlighter-rouge">var</code>
+    <ul>
+      <li>Optional, but you should do it</li>
+    </ul>
+  </li>
+  <li>Do <em>not</em> use <code class="language-plaintext highlighter-rouge">var</code> if you are re-assigning to an existing variable.</li>
+</ul>
+
+<hr /><h2 id="functions">Functions</h2>
+
+<ul>
+  <li>Functions have a simple syntax:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">add5</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">5</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the result is </span><span class="dl">"</span> <span class="o">+</span> <span class="nf">add5</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>  
+</code></pre></div>    </div>
+  </li>
+  <li>In general:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">nameOfFunction</span><span class="p">(</span><span class="nx">arg1</span><span class="p">,</span> <span class="nx">arg2</span><span class="p">,</span> <span class="nx">arg3</span><span class="p">,</span> <span class="nx">arg4</span><span class="p">)</span> <span class="p">{</span>
+    <span class="c1">// body</span>
+    <span class="k">return</span> <span class="nx">ans</span><span class="p">;</span>   <span class="c1">// optional</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>JavaScript does not check that a function is invoked with the right number of
+arguments
+    <ul>
+      <li>Common cause of errors</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="local-variables">Local Variables</h3>
+
+<ul>
+  <li>Variables declared inside of functions will mask global variables of the same name
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>  <span class="c1">// global named x</span>
+<span class="kd">function</span> <span class="nf">addToGlobalx</span><span class="p">(</span><span class="nx">y</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nx">x</span><span class="o">++</span><span class="p">;</span>           <span class="c1">// increments global x</span>
+    <span class="k">return</span> <span class="nx">y</span> <span class="o">+</span> <span class="nx">x</span><span class="p">;</span>  <span class="c1">// refers to global x</span>
+<span class="p">}</span>
+<span class="kd">function</span> <span class="nf">addToLocalx</span><span class="p">(</span><span class="nx">y</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>     <span class="c1">// new local named x</span>
+    <span class="nx">x</span><span class="o">++</span><span class="p">;</span>           <span class="c1">// increments local x</span>
+    <span class="k">return</span> <span class="nx">y</span> <span class="o">+</span> <span class="nx">x</span><span class="p">;</span>  <span class="c1">// refers to local X</span>
+<span class="p">}</span>
+<span class="c1">// global x keeps increasing</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToGlobalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  <span class="c1">// 9</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToGlobalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  <span class="c1">// 10</span>
+<span class="c1">// but local x is always 2</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToLocalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>   <span class="c1">// 6</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToLocalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>   <span class="c1">// 6</span>
+</code></pre></div>    </div>
+  </li>
+  <li>(There are other scopes, such as closures, but we will not use them much)</li>
+</ul>
+
+<p>–</p><h3 id="anonymous-functions">Anonymous Functions</h3>
+
+<ul>
+  <li>You can also have an <em>anonymous</em> function</li>
+  <li>You can store it in a variable, so it acts like a regular function
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">add4</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">;</span> <span class="p">};</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the result is </span><span class="dl">"</span> <span class="o">+</span> <span class="nf">add4</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  
+</code></pre></div>    </div>
+  </li>
+  <li>Nearly the same as
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">add5</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">5</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li>The <a href="../libs/tw.js">TW</a> library uses anonymous functions
+    <ul>
+      <li>but you probably won’t need to write your own for this class</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="functions-as-first-class-objects">Functions as First Class Objects</h3>
+
+<ul>
+  <li>In Javascript, functions are <em>First-class objects</em>, meaning they
+    <ul>
+      <li>can be stored in a variable. (We saw that with <code class="language-plaintext highlighter-rouge">add4</code>.)</li>
+      <li>can be passed as an argument to a function or method.</li>
+      <li>can later be invoked, when desired.</li>
+    </ul>
+  </li>
+  <li>For example
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">five</span> <span class="o">=</span> <span class="nf">function </span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="mi">5</span><span class="p">;</span> <span class="p">};</span>
+<span class="kd">var</span> <span class="nx">next</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">curr</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="nf">curr</span><span class="p">();</span> <span class="p">};</span>
+<span class="kd">var</span> <span class="nx">ans</span> <span class="o">=</span> <span class="nf">next</span><span class="p">(</span><span class="nx">five</span><span class="p">);</span>
+<span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the answer is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">ans</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>To call the function, use parens: <code class="language-plaintext highlighter-rouge">five()</code></li>
+  <li>To refer to the function, don’t: <code class="language-plaintext highlighter-rouge">five</code></li>
+</ul>
+
+<p>–</p><h3 id="functions-with-keyword-arguments">Functions with Keyword Arguments</h3>
+
+<ul>
+  <li>Functions with lots of arguments can be inconvenient:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nf">glFrustum</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>JavaScript doesn’t have named arguments, but it fakes it using objects:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cm">/* returns the volume of a box with the given dimensions, 'width,'
+   'height,' and 'depth.' */</span>
+    
+<span class="kd">function</span> <span class="nf">boxVolume</span><span class="p">(</span><span class="nx">dims</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">return</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">width</span> <span class="o">*</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">height</span> <span class="o">*</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">depth</span><span class="p">;</span>
+<span class="p">}</span>
+    
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">boxVolume</span><span class="p">(</span> <span class="p">{</span><span class="na">width</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">height</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="na">depth</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span> <span class="p">));</span>
+</code></pre></div>    </div>
+  </li>
+  <li>Note the curly braces around the object literal
+    <ul>
+      <li>and the whole literal is the <code class="language-plaintext highlighter-rouge">dims</code> parameter of the function</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="using-objects">Using Objects</h2>
+
+<ul>
+  <li>JavaScript doesn’t really have <em>classes</em> the way that Java and C++ do
+    <ul>
+      <li>But it can be implemented and often is, e.g., by Three.js</li>
+    </ul>
+  </li>
+  <li>To create an instance of an object, use the <code class="language-plaintext highlighter-rouge">new</code> keyword
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="kd">var</span> <span class="nx">box</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="nx">w</span><span class="p">,</span><span class="nx">h</span><span class="p">,</span><span class="nx">d</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>To invoke a method on an object, use the <code class="language-plaintext highlighter-rouge">.</code> operator
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">objvar</span><span class="p">.</span><span class="nf">method</span><span class="p">(</span><span class="nx">arg1</span><span class="p">,</span><span class="nx">arg2</span><span class="p">,...);</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>–</p><h3 id="investigating-objects">Investigating objects</h3>
+
+<ul>
+  <li>How can you find out what methods an object supports?</li>
+  <li>Reading the documentation</li>
+  <li>Use the JavaScript debugger
+    <ul>
+      <li>Type the variable name and then <code class="language-plaintext highlighter-rouge">.</code> and a menu of possibilities will appear</li>
+    </ul>
+  </li>
+  <li>What methods do these objects support?
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">a_string</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">JavaScript is fun</span><span class="dl">"</span><span class="p">;</span>
+<span class="kd">var</span> <span class="nx">a_list</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">and</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">also</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">useful</span><span class="dl">"</span><span class="p">];</span>
+<span class="kd">var</span> <span class="nx">a_date</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">();</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<hr /><h2 id="the-html5-canvas-element">The HTML5 <code class="language-plaintext highlighter-rouge">&lt;canvas&gt;</code> element</h2>
+
+<ul>
+  <li>Provides a canvas on which JavaScript can draw
+    <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;canvas</span> <span class="na">id=</span><span class="s">"tutorial"</span> <span class="na">width=</span><span class="s">"150"</span> <span class="na">height=</span><span class="s">"150"</span><span class="nt">&gt;&lt;/canvas&gt;</span>
+</code></pre></div>    </div>
+  </li>
+  <li>We will use the 2D drawing “context” for now</li>
+  <li>Also used by WebGL and Three.js behind the scenes for 3D</li>
+  <li>To access the 2D context from JavaScript:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">tutorial</span><span class="dl">'</span><span class="p">);</span>
+<span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>(This section is based on the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial">MDN Canvas Tutorial</a>)</li>
+</ul>
+
+<p>–</p><h3 id="a-simple-example-codepen">A simple example (<a href="https://codepen.io/asterix77/pen/VwYJaML">codepen</a>)</h3>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+ <span class="nt">&lt;head&gt;</span>
+  <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"application/javascript"</span><span class="nt">&gt;</span>
+    <span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+      <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+      <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(200, 0, 0)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgba(0, 0, 200, 0.5)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="nt">&lt;/script&gt;</span>
+ <span class="nt">&lt;/head&gt;</span>
+ <span class="nt">&lt;body</span> <span class="na">onload=</span><span class="s">"draw();"</span><span class="nt">&gt;</span>
+   <span class="nt">&lt;canvas</span> <span class="na">id=</span><span class="s">"canvas"</span> <span class="na">width=</span><span class="s">"150"</span> <span class="na">height=</span><span class="s">"150"</span><span class="nt">&gt;&lt;/canvas&gt;</span>
+ <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="the-grid">The grid</h3>
+
+<p><img src="https://mdn.mozillademos.org/files/224/Canvas_default_grid.png" alt="HTML5 Canvas Grid" /></p>
+
+<ul>
+  <li>By default, the origin is in the top left</li>
+  <li>Increasing <code class="language-plaintext highlighter-rouge">y</code> values go down the page (opposite of 8th grade math)</li>
+  <li>Specify points/coordinates as <code class="language-plaintext highlighter-rouge">(x,y)</code> pairs</li>
+</ul>
+
+<hr /><h2 id="drawing-rectangles">Drawing rectangles</h2>
+
+<ul>
+  <li>Canvas only supports two primitive shapes: rectangles and paths</li>
+  <li>To draw rectangles:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">fillRect(x, y, width, height)</code>: Draws a filled rectangle</li>
+      <li><code class="language-plaintext highlighter-rouge">strokeRect(x, y, width, height)</code>: Draws a rectangular outline</li>
+      <li><code class="language-plaintext highlighter-rouge">clearRect(x, y, width, height)</code>: Clears the specified rectangular area, making it fully transparent</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">(x,y)</code> in this case specifies the top left corner</li>
+</ul>
+
+<p>–</p><h3 id="you-try-drawing-rectangles">You try: Drawing rectangles</h3>
+
+<ul>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/PowrNep">this codepen</a></li>
+  <li>Try to draw this picture using the above rectangle functions</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/245/Canvas_rect.png" alt="Rectangle example" /></p>
+
+<p>–</p><h3 id="answer-drawing-rectangles">Answer: Drawing rectangles</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">clearRect</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">strokeRect</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="drawing-paths">Drawing paths</h2>
+
+<ul>
+  <li>A path is a list of points, connected by segments of lines</li>
+  <li>Segments can be different shapes, curved, straight, different colors</li>
+  <li>To make shapes using paths
+    <ol>
+      <li>Create the path using <code class="language-plaintext highlighter-rouge">beginPath()</code></li>
+      <li>Use <code class="language-plaintext highlighter-rouge">moveto(x,y)</code> to go to the start point</li>
+      <li>Add segments to the path</li>
+      <li>Draw it using either <code class="language-plaintext highlighter-rouge">fill()</code> (solid shape) or <code class="language-plaintext highlighter-rouge">stroke()</code> (just outline)</li>
+    </ol>
+  </li>
+</ul>
+
+<p>–</p><h3 id="path-example-drawing-a-triangle-codepen">Path example: Drawing a triangle (<a href="https://codepen.io/asterix77/pen/rNaEegg">codepen</a>)</h3>
+
+<p><img src="https://mdn.mozillademos.org/files/9847/triangle.png" alt="Triangle drawn as a path" /></p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">75</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="you-try-drawing-two-triangles">You try: Drawing two triangles</h3>
+
+<ul>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/ZEYdWgZ">this codepen</a></li>
+  <li>Try to draw this picture using the above path functions</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/238/Canvas_lineTo.png" alt="Two triangles example" /></p>
+
+<p>–</p><h3 id="answer-drawing-two-triangles">Answer: Drawing two triangles</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="c1">// Filled triangle</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">105</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">105</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+    <span class="c1">// Stroked triangle</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">125</span><span class="p">,</span> <span class="mi">125</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">125</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">125</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">closePath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">stroke</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="drawing-arcs-in-paths">Drawing arcs in paths</h2>
+
+<ul>
+  <li>There are two path functions to add arcs (portions of circles)</li>
+  <li><code class="language-plaintext highlighter-rouge">arc(x, y, radius, startAngle, endAngle, anticlockwise)</code> draws an arc
+    <ul>
+      <li>centered at <code class="language-plaintext highlighter-rouge">(x, y)</code></li>
+      <li>with radius <code class="language-plaintext highlighter-rouge">r</code></li>
+      <li>starting at <code class="language-plaintext highlighter-rouge">startAngle</code> (in radians with 0 to the right)</li>
+      <li>ending at <code class="language-plaintext highlighter-rouge">endAngle</code></li>
+      <li>going in the given direction indicated by anticlockwise (defaulting to clockwise)</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">arcTo(x1, y1, x2, y2, radius)</code> draws an arc
+    <ul>
+      <li>starting at current point</li>
+      <li>going to <code class="language-plaintext highlighter-rouge">(x1, y1)</code> and then <code class="language-plaintext highlighter-rouge">(x2, y2)</code></li>
+      <li>for a circle with radius <code class="language-plaintext highlighter-rouge">radius</code></li>
+    </ul>
+  </li>
+  <li>Angles in radians can be computed with <code class="language-plaintext highlighter-rouge">radians = (Math.PI/180)*degrees</code></li>
+</ul>
+
+<p>–</p><h3 id="you-try-complete-the-smiley-face">You try: complete the smiley face</h3>
+
+<ul>
+  <li>Start from this <a href="https://codepen.io/asterix77/pen/dyPBXYO">codepen</a></li>
+  <li>Complete the smiley face to match this picture (don’t worry about the orange lines):</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/252/Canvas_smiley.png" alt="Smiley face" /></p>
+
+<p>–</p><h3 id="answer-complete-the-smiley-face">Answer: complete the smiley face</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+     <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span> <span class="c1">// Outer circle</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">75</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span><span class="p">,</span> <span class="kc">false</span><span class="p">);</span>  <span class="c1">// Mouth (clockwise)</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">65</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>  <span class="c1">// Left eye</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">65</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>  <span class="c1">// Right eye</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">stroke</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="coloring-shapes">Coloring shapes</h2>
+
+<ul>
+  <li>Setting the context’s <code class="language-plaintext highlighter-rouge">fillStyle</code> property affects all future shapes
+    <ul>
+      <li>until the property is set again</li>
+      <li>Same for <code class="language-plaintext highlighter-rouge">strokeStyle</code></li>
+    </ul>
+  </li>
+  <li>Can use any CSS color specification
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">orange</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#FFA500</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(255, 165, 0)</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgba(255, 165, 0, 1)</span><span class="dl">'</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>–</p><h3 id="example-coloring-circles-codepen">Example: coloring circles (<a href="https://codepen.io/asterix77/pen/jOEjrwJ">codepen</a>)</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(0, </span><span class="dl">'</span> <span class="o">+</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span> 
+                         <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">j</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mf">12.5</span> <span class="o">+</span> <span class="nx">j</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mf">12.5</span> <span class="o">+</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<p><img src="../images/filledCircleGrid.png" alt="Filled circle grid" /></p>
+
+<p>–</p><h3 id="you-try-rectangle-grid">You try: rectangle grid</h3>
+
+<ul>
+  <li>Start from this <a href="https://codepen.io/asterix77/pen/WNbqxXP">codepen</a></li>
+  <li>Try to match this picture</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/5417/Canvas_fillstyle.png" alt="Filled rectangles" /></p>
+
+<p>–</p><h3 id="answer-rectangle-grid">Answer: rectangle grid</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(</span><span class="dl">'</span> <span class="o">+</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span>
+                       <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">j</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, 0)</span><span class="dl">'</span><span class="p">;</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="nx">j</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>JavaScript syntax looks a lot like Java</li>
+  <li>The console is your friend, use it</li>
+  <li>Data has a type, variables do not</li>
+  <li>Functions are first-class objects</li>
+  <li>Objects look like Java objects</li>
+  <li>We can use the <code class="language-plaintext highlighter-rouge">&lt;canvas&gt;</code> element to draw many shapes</li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

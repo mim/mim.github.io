@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Materials and Lighting</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-5/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+  <link rel="stylesheet" href="../css/3620.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-5/prod-src/t/cisc3620/readings/09a-lighting.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="materials-and-lighting">Materials and Lighting</h1>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<h2 id="the-lambert-and-phong-models">The Lambert and Phong Models</h2>
+
+<p>In this reading, you’ll learn how to create objects with different surface
+materials, such as dull or shiny surfaces, and how to add simple light sources
+to the scene. In order to render realistic looking graphical images of such
+scenes, we need to understand how surfaces reflect light. This process is
+captured in the Lambert and Phong Models.</p>
+
+<h2 id="lighting-models">Lighting Models</h2>
+
+<p>You’ll notice that when we color objects directly using RGB, there is no
+shading or other realistic effects. They’re just “cartoon” objects. In fact,
+since there is no shading, it’s impossible to see where two faces meet unless
+they are different colors.</p>
+
+<p>Lighting models are a replacement for “direct color” (where we directly
+specify what color something is using RGB). Instead, the actual RGB values are
+<em>computed</em> based on properties of the object, the lights in the scene, and so
+forth.</p>
+
+<p>There are several kinds of lighting models used in Computer Graphics, and
+within those kinds, there are many algorithms. Let’s first lay out the
+landscape, and then explore what’s available in  Three.js. The two primary
+categories of lighting are</p>
+
+<ul>
+  <li>Global: take into account properties of the whole scene</li>
+  <li>Local: take into account only
+    <ul>
+      <li>material</li>
+      <li>surface geometry</li>
+      <li>lights (location, kind, and color)</li>
+    </ul>
+  </li>
+</ul>
+
+<p><em>Global</em> lighting models take into account interactions of light with objects
+in the room. For example:</p>
+
+<ul>
+  <li>light will bounce off one object and onto another, lighting it</li>
+  <li>objects may block light from a source</li>
+  <li>shadows may be cast</li>
+  <li>reflections may be cast</li>
+  <li>diffraction may occur</li>
+</ul>
+
+<p>Global lighting algorithms fall into two basic categories, ray-tracing and
+radiosity algorithms:</p>
+
+<p><a href="http://en.wikipedia.org/wiki/Ray_tracing_\(graphics\)">Ray-tracing</a>:
+conceptually, the algorithm traces a ray from the light source onto an object
+in the scene, where it bounces onto something else, then to something else,
+…, until it finally hits the eye. Often the ray of light will split,
+particularly at clear surfaces, such as glass or water, so you have to trace
+two light rays from then on. Furthermore, most rays of light won’t intersect
+the eye. For efficiency, then, algorithms may trace the rays backwards, from
+the eye into the scene, back towards light sources (either lights or lit
+objects). (See the above Wikipedia article for more information on ray-tracing
+and some cool pictures.)</p>
+
+<p><a href="http://en.wikipedia.org/wiki/Radiosity_\(computer_graphics\)">Radiosity</a>: any
+surface that is not completely black is treated as a light source, as if it
+glows. Of course, the color that it emits depends on the color of light that
+falls on it. The light falling on the surface is determined by direct lighting
+from the light sources in the scene and also indirect lighting from the other
+objects in the scene. Thus, every object’s color is determined by every other
+object’s color. You can see the dilemma: how can you determine what an
+object’s color is if it depends on another object whose color is determined by
+the first object’s color? How to escape?</p>
+
+<p>Radiosity algorithms typically work by iterative improvement (successive
+approximation): first handling direct lighting, then primary effects (other
+objects’ direct lighting color), then secondary effects (other objects’
+indirect lighting color) and so on, until there is no more change.</p>
+
+<p>Global lighting models are very expensive to compute. According to Tony
+DeRose, rendering a single frame of the Pixar movie <em>Finding Nemo</em> took <em>four
+hours</em>. For <em>The Incredibles</em> , the next Pixar movie, rendering each frame
+took <em>ten hours</em> , which means that the algorithms have gotten more expensive
+even though the hardware is speeding up.</p>
+
+<p><em>Local</em> lighting models are perfect for a pipeline architecture like OpenGL’s,
+because very little information is taken into account in choosing the RGB.
+This enhances speed at the price of quality. To determine the color of a
+polygon, we need the following information:</p>
+
+<ul>
+  <li>material: what kind of stuff is the object made of? Blue silk is different from blue jeans. Blue jeans are different from black jeans.</li>
+  <li>surface geometry: is the surface curved? How is it oriented? What direction is it facing? How would we even define the direction that a curved surface is facing?</li>
+  <li>lights: what lights are in the scene? Are they colored? How bright are they? What directions does the light go?</li>
+</ul>
+
+<p>Three.js manages to fall somewhere in between, because it can use the Scene
+Graph data structure to compute shadows, but it doesn’t do the full ray-
+tracing or radiosity computation. We’ll look at shadows later,  Three.js makes
+them quite easy.</p>
+
+<p>The rest of this readng describes local lighting models, as in Three.js. The
+mathematical lighting models that are used by Three.js are the “Lambert Model”
+and the “Phong Model.” The Phong Model is a superset of the Lambert Model, so
+we’ll start with the Lambert Model and then extend it to the Phong Model.
+We’re going to proceed in a “bottom-up” fashion, first explaining the
+conceptual building blocks, before we see how they all fit together.</p>
+
+<h2 id="local-lighting">Local Lighting</h2>
+
+<p>To see a demo of what we’ll be able to accomplish with material and lighting,
+run the lit teddy bear demo:</p>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Lit teddybear" src="https://codepen.io/asterix77/embed/vYOaKEz?height=600&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/vYOaKEz">Lit teddybear</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>There are three lights that you can control: ambient light, a point light and
+a directional light. We’ll learn more about these soon.</p>
+
+<h2 id="material-types">Material Types</h2>
+
+<p>Because local lighting is focussed on speed, a great many simplifications are
+made. Many of these may seem overly simplistic or even bizarre.</p>
+
+<p>The first thing is to say that there are only three ways that light can
+reflect off a surface, which we’ll call diffuse, specular, and translucent:</p>
+
+<ul>
+  <li>Diffuse: These are rough surfaces, where an incoming ray of light scatters in all directions. The result is that the direction from which the material is viewed doesn’t matter much in determining its color and intensity. Examples:
+    <ul>
+      <li>carpet, cloth</li>
+      <li>dirt, rough rock</li>
+      <li>dry grass</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Look at the lit bear from different angles and you’ll see that the direction
+from which you view a patch of brown doesn’t affect the color (the brown is a
+diffuse material).</p>
+
+<ul>
+  <li>Specular: These are smooth, shiny surfaces, where an incoming ray of light might bounce, mirror-like, and proceed on. The result is that, if the camera is lined up with the reflected rays, we’ll see a bright spot caused by that reflection. This is called a specular highlight. Examples:
+    <ul>
+      <li>plastic</li>
+      <li>metal</li>
+      <li>polished leather</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Look at the lit bear’s eyes, which are made from a specular material, and
+you’ll see a specular highlight.</p>
+
+<ul>
+  <li>Translucent: These are surfaces that transmit as well as reflect light. These can really only be handled properly using ray tracing. Local lighting can do transparency after a fashion. However, we will defer transparency for a while. Examples:
+    <ul>
+      <li>water</li>
+      <li>glass</li>
+      <li>soap bubbles</li>
+    </ul>
+  </li>
+</ul>
+
+<p>So, we really only need to understand <em>diffuse</em> and <em>specular</em> surfaces. The
+modeling of diffuse reflection of light has the brightness of the surface
+computed by <em>Lambert’s cosine law</em>. See the Wikipedia article on <a href="http://en.wikipedia.org/wiki/Lambertian_reflectance">Lambertian
+reflectance</a>. The
+modeling of specular reflection uses a model by Bui Tuong Phong and so is
+called the <a href="http://en.wikipedia.org/wiki/Phong_reflection_model">Phong reflection
+model</a>. (Click through to
+this second Wikipedia entry, because the first figure is very good.) His
+computation includes Lambertian as a special case. Three.js calls these
+materials <code class="language-plaintext highlighter-rouge">Lambertian</code> and <code class="language-plaintext highlighter-rouge">Phong</code>, so we will too.</p>
+
+<h2 id="kinds-of-light">Kinds of Light</h2>
+
+<p>In talking about kinds of material, we divided them into diffuse (Lambert) and
+specular (Phong). (We’re not going to talk about translucent in this reading.)
+Of course, most materials have some of each: you get color from the diffuse
+properties of, say, leather, but a shine of specular highlight at the right
+angle.</p>
+
+<p>A major part of the Phong light model, then, is light interacting with these
+two properties of material. The model, therefore, divides <em>light</em> into
+different kinds, so that <em>diffuse</em> light interacts with the <em>diffuse</em> material
+property and <em>specular</em> light interacts with the <em>specular</em> material property.
+It seems weird to say there are different kinds of light, but it’s just to
+have a number corresponding to the numbers describing the materials; these
+numbers get multiplied together in the models.</p>
+
+<p>The three kinds of light are:</p>
+
+<ul>
+  <li>ambient</li>
+  <li>diffuse</li>
+  <li>specular</li>
+</ul>
+
+<p>As we just said, the diffuse and specular light components interact with the
+corresponding material properties.</p>
+
+<p>What is “ambient” light? As you might guess from the name, it’s the light all
+around us. In most real-world scenes, there is lots of light around, bouncing
+off objects and so forth. We can call this “ambient” light: light that comes
+from nowhere in particular. Thus, ambient light is <em>indirect</em> and <em>non-
+directional</em>. It’s the local-lighting equivalent of “ radiosity.”</p>
+
+<p>Even though in local lighting, we don’t trace ambient light rays back to a
+specific light source, there is still a connection. This is because, in the
+real world, when you turn on a light in a room, the whole room becomes a bit
+brighter. Thus, each Three.js light source can add a bit of ambient light to
+the scene, brightening every object.</p>
+
+<p>That ambient light interacts with the “ambient” property of a material.
+Because of the way it’s used, a material’s ambient property is often exactly
+the same color as the diffuse property, but they need not be.</p>
+
+<p>Thus, each material also has the three properties: ambient, diffuse, and
+specular. We’ll get into the exact mathematics later, but for now, you can
+think of these properties as <em>colors</em>. For example, the ambient property of
+brown leather is, well, brown, so that when white ambient light falls on it,
+the leather looks brown. Similarly, the diffuse property is brown. The
+specular property of the leather is probably gray (colorless), because when
+white specular light reflects off shiny leather, the reflected light is white,
+not brown.</p>
+
+<h2 id="light-sources">Light Sources</h2>
+
+<p>In Three.js, you create a light source as an object and add it to the scene.
+Lights that are part of the scene contribute to the lighting of the objects in
+the scene. The lights themselves are not visible, even if the camera is
+staring straight at them. Lights only manifest themselves by illuminating
+objects and interacting with the objects’ materials. (You can of course, put a
+sphere or something at the location of a light, if you want.) Three.js has
+some “helper” objects that can do this for you.</p>
+
+<h2 id="ambient-lights">Ambient Lights</h2>
+
+<p>As we said above, ambient light is generalized, non-directional light that
+illuminates all objects equally, regardless of their physical or geometrical
+relationship to any light source. Thus, the location of an ambient light
+source is irrelevant.</p>
+
+<p>In Three.js, you can create an <a href="https://threejs.org/docs/index.html#api/lights/AmbientLight">ambient
+light</a> like this;</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">light0</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">AmbientLight</span><span class="p">(</span> <span class="mh">0x202020</span> <span class="p">);</span> <span class="c1">// 10%</span>
+</code></pre></div></div>
+
+<p>This light is a very dark gray, contributing just a little brightening to the
+scene.</p>
+
+<h2 id="point-sources">Point Sources</h2>
+
+<p>A common source of light in Three.js is a “point source.” You can think of it
+as a small light bulb, radiating light in all directions around it. This is
+somewhat unrealistic, but it’s easy to compute with.</p>
+
+<p>To do this in Three.js, we use a
+<a href="http://threejs.org/docs/#api/lights/PointLight">THREE.PointLight</a>:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// white light, 50% intensity, falling to zero in 80 units:</span>
+    <span class="kd">var</span> <span class="nx">light1</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PointLight</span><span class="p">(</span> <span class="nx">TW</span><span class="p">.</span><span class="nx">WHITE</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">80</span> <span class="p">);</span>
+    <span class="nx">light1</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span> <span class="p">);</span>
+    <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">light1</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Like many of the light types in Three.js, but unlike the ambient light, a
+point light has an <em>intensity</em>. This is just a factor that the lighting
+computation is multiplied by, so you can use this to make a light brighter or
+dimmer. The default value of intensity (second argument for the
+<code class="language-plaintext highlighter-rouge">THREE.PointLight()</code> constructor) is 1.</p>
+
+<p>Also, point lights can <em>attenuate</em> with distance, so that the intensity goes
+down for surfaces that are farther from the point light. In the real world,
+light attenuates inversely with the square of distance (because the light
+energy is spread out over the surface of a sphere). Thus, if there were a
+planet that were half the distance from the sun as the earth is, it would get
+<em>four</em> times as much solar energy. However, years of experience in Computer
+Graphics has shown that this bit of physics seems to make lights fade too
+quickly and so, instead, a linear attenuation is used. The third argument to
+the <code class="language-plaintext highlighter-rouge">THREE.PointLight()</code> constructor is the distance at which this light’s
+intensity attenuates to zero. In the example above, the light is at zero
+intensity 80 units from the point <code class="language-plaintext highlighter-rouge">(0,10,10)</code>, half intensity at 40 units
+away, three-quarters intensity at 20 units away, and so forth.</p>
+
+<h2 id="lambert-model">Lambert Model</h2>
+
+<p>Phong’s model combines the ambient, diffuse and specular components into one
+big, hairy equation. We’ll first address the Lambertian part of it, and then
+get to the Phong Model.</p>
+
+<p>First, we need some notational building blocks:</p>
+
+<ul>
+  <li>\(\vec{n}\) : the normal vector for the surface. In this context, the normal vector is a vector that is <em>perpendicular</em> (or <em>orthogonal</em> ) to the surface. The normal vector is how we define the “orientation” of a surface – the direction it’s “facing.” The normal vector is the same over a whole plane, but may change over each point on a curved surface. The normal vector is often <em>normalized</em> to be a unit vector (length 1).</li>
+  <li>\(\vec{\ell}\) : the vector towards the light source; that is, a vector from the point on the surface to the light source (not used for ambient light). For distant lights, this vector doesn’t change from point to point.</li>
+</ul>
+
+<p>In the model, we will have parameters captured in the vector \(L\) that
+represent the intensity of the incoming light. We saw this in the Three.js
+code above. Turn them up and the light gets brighter.</p>
+
+<p>We also have to worry about how much of the incoming light gets reflected. Let
+this be a number called \(R\). This number is a fraction, so if \(R =0.8\),
+that means that 80 percent of the incoming light is reflected. (We actually
+have 9 such numbers, specifying the reflection fraction for specular red,
+ambient green, and so on, for all 9 combinations.)</p>
+
+<p>As we discussed earlier, in general, \(R\) can depend on:</p>
+
+<ul>
+  <li>material properties: cotton is different from leather</li>
+  <li>orientation of the surface</li>
+  <li>direction of the light source</li>
+  <li>distance to the light source</li>
+</ul>
+
+<p>The light that gets reflected is the product of the incoming light intensity,
+\(L\) , and the fraction \(R\) :</p>
+
+<p>\[I = L R\]</p>
+
+<p>That is, the intensity of light that is reflected from a surface (and ends up
+on the image plane and the framebuffer) is the intensity of the incoming light
+(landing on the surface) multiplied by the reflection number.</p>
+
+<p>Note that the above equation is just shorthand for the sum of 9 computations
+multiplying the ambient/diffuse/specular, red/green/blue light by the
+ambient/diffuse/specular, red/green/blue material. And that’s just for one
+light! If we have multiple lights, we need to add up more contributions.</p>
+
+<p>This leads to the problem of <em>overdriving</em> the lighting, where every material
+turns white because there’s so much light falling on it. This happens
+sometimes in practice: you have a decently lit scene, and you add another
+light, and then you have to turn down your original lights (and your ambient
+light) to get the balance right.</p>
+
+<p>Why does \(R\) depend on the light source? That is, why does the reflection
+fraction depend on which light we’re talking about? Because the direction and
+distance change. But since all the light sources work the same way, we’re not
+going to worry about which light source it is, and we’ll just have our
+abstract Lambert Model:</p>
+
+<p>Abstract Lambert Model
+\[ I = L_a R_a + L_d R_d \]</p>
+
+<p>That is, the intensity of the color of an object is</p>
+
+<ul>
+  <li>the ambient light falling on it, multiplied by the reflection amount for ambient light, plus</li>
+  <li>the diffuse light falling on it, multiplied by the reflection amount for diffuse light.</li>
+</ul>
+
+<p>The above equation is our abstract Lambert Model. Now let’s see how to compute
+the two \(R\) values.</p>
+
+<h2 id="ambient">Ambient</h2>
+
+<p>Reflection of ambient light doesn’t depend on direction or distance or
+orientation, so it’s solely based on the material property: is the material
+dark or light? Note that it can be dark for blue and light for red and green.
+If white light falls on such a material, what does it look like? So, \(R_a\)
+is a simple constant, which we will call kamb, just to remind ourselves that
+it’s a constant:</p>
+
+<p>\[R_a = k_a\]</p>
+
+<p>Note that \(0 \le k_a \le 1\). Why?</p>
+
+<p>This constant is chosen by you the programmer as part of the material
+properties for an object, in the same way that you choose color. There are
+actually three such values, one each for red, green, and blue.</p>
+
+<h2 id="diffuselambertian">Diffuse/Lambertian</h2>
+
+<p>For Lambertian/diffuse surfaces, we assume that light scatters in all
+directions. In lay person’s vocabulary, such surfaces are often called
+“matte”.</p>
+
+<p>However, the angle of the light does matter, because the energy (photons) is
+spread over a larger area. Consequently, we have</p>
+
+<p>\[R_d = k_d \vec{\ell} \cdot \vec{n}\]</p>
+
+<p>Recall that \(\vec{\ell}\) is the light vector, the direction to the light source, and
+\(\vec{n}\) is the normal vector, the orientation of the surface. The \(\cdot\) operator
+is the <em>dot product</em> between the two vectors, described in the reading on
+<a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">geometry</a>. The dot product of two normalized vectors (unit
+length) gives the cosine of the angle between them. Thus the meaning of this
+equation is that the amount of light reflected from a diffuse surface is the
+product of a constant, chosen by you the programmer, multiplied by the cosine
+of the angle between \(\vec{\ell}\) and \(\vec{n}\). As before, there are actually 3 such
+constants, one each for red, green, and blue.</p>
+
+<p>Now, we finally have our finished Lambert Model:</p>
+
+<p>\[ I = L_a k_a + L_d k_d \vec{\ell} \cdot \vec{n}\]</p>
+
+<h2 id="lambertian-materials-in-threejs">Lambertian Materials in Three.js</h2>
+
+<p>In the past, we created surfaces with <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code>, which doesn’t
+take into account the lights available in the scene. In Three.js, you can make
+a <a href="https://threejs.org/docs/index.html#api/materials/MeshLambertMaterial">Lambertian
+material</a>
+like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">mat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshLambertMaterial</span><span class="p">(</span> <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">cyan</span><span class="p">}</span> <span class="p">);</span>
+</code></pre></div></div>
+
+<p>Of course, you can specify the color in many ways, as we’ve seen before. The
+developers of Three.js decided that materials will reflect ambient light the
+same way they reflect diffuse light, captured with the <code class="language-plaintext highlighter-rouge">color</code> property. Using
+color specifications like this is a shorthand for specifying reflection
+coefficients for the red, green, and blue primaries.</p>
+
+<h2 id="phong-model">Phong Model</h2>
+
+<p>Now, let’s turn to the full Phong Model by adding in specular reflections.
+With specular reflections, the material is (locally) smooth and is acting like
+a mirror. The incoming light rays bounce off the material and head off at an
+angle equal to their incoming angle. To understand what this means, we first
+need some more notational building blocks:</p>
+
+<ul>
+  <li>\(\vec{v}\) : the vector towards the eye; that is, the Center of Projection (COP). If \(\vec{v}\) says that the surface faces away from the viewer, the surface is invisible and OpenGL can skip the calculation.</li>
+  <li>\(\vec{r}\) : the reflection vector of the light. If the surface at that point were a shiny plane, like a mirror, \(\vec{r}\) is the direction that the light would bounce in.</li>
+</ul>
+
+<p>The following figure illustrates these vectors:</p>
+
+<figure class="image ">
+  <img src="images/specular-reflection.png" alt="The eye vector (purple) and the reflection vector (red)" />
+  <figcaption>The eye vector (purple) and the reflection vector (red)</figcaption>
+</figure>
+
+<p>The blue vector is
+the incoming light. The red vector is \(\vec{r}\), the reflection vector. The purple
+vector is \(\vec{v}\), the vector from the surface to the eye. If \(\vec{r}\) and \(\vec{v}\) are
+“close,” the specular highlight will be visible.</p>
+
+<p>If the direction of our view, \(\vec{v}\) , is “near” the reflection direction,
+\(\vec{r}\) , as in the above diagram, we should see a lot of that reflected light.
+This is called a “specular highlight”.</p>
+
+<p>\[R_s = k_s ( \vec{v} \cdot \vec{r} )^\alpha \]</p>
+
+<p>The dot product is large when the two vectors are “lined up.” The \(\alpha\) exponent
+is a number that gives the “shininess.” The higher the shininess, the smaller
+the spotlight, because the dot product (which is less than one), is raised to
+a higher power. OpenGL allows  \(\alpha\) to be between zero and 128. In addition to \(\alpha\),
+the OpenGL programmer gets to choose the specularity coefficient, \(k_s\) for
+each of red, green, and blue. As usual, the specularity coefficient is between
+zero and one.</p>
+
+<h2 id="the-complete-phong-model">The Complete Phong Model</h2>
+
+<p>Adding this last part to the Lambert Model gives us the Abstract Phong Model:</p>
+
+<p>\[I = L_a R_a + L_d R_d + L_s R_s\]</p>
+
+<p>Filling in the details of the above mathematical models, we get the Concrete Phong Model:</p>
+
+<p>\[I = L_a k_a + L_d k_d \vec{\ell} \cdot \vec{n} + L_s k_s (\vec{v} \cdot \vec{r} )^\alpha \]</p>
+
+<h2 id="phong-materials-in-threejs">Phong Materials in Three.js</h2>
+
+<p>All that work is to understand the following deceptively simple lines of code
+to set up a <a href="http://threejs.org/docs/#api/materials/MeshPhongMaterial">Phong
+Material</a> in
+Three.js:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">mat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshPhongMaterial</span><span class="p">(</span>
+        <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">cyan</span><span class="p">,</span>
+         <span class="na">specular</span><span class="p">:</span> <span class="mh">0xCCCCCC</span><span class="p">,</span>
+         <span class="na">shininess</span><span class="p">:</span> <span class="mi">30</span><span class="p">});</span>
+</code></pre></div></div>
+
+<p>In the example above, we used <code class="language-plaintext highlighter-rouge">0xCCCCCC</code> (silver) as the specular color. Since
+<code class="language-plaintext highlighter-rouge">0xCC</code> is 204, and 204/255 is 0.8, this amounts to a specularity coefficient
+of 80 percent, equally for red, green, and blue. This material will reflect
+80% of all specular light falling on it.</p>
+
+<p>The dot product of the reflection vector and the eye vector is raised to the
+30th power, which makes this a fairly shiny object.</p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>There are three kinds of light: ambient, diffuse and specular</li>
+  <li>Ambient is constant from all directions</li>
+  <li>Diffuse depends on the angle between the light and the surface</li>
+  <li>Specular depends on the angle between the reflected incoming light and the eye, and also depends on a scalar quantity called shininess</li>
+  <li>In Three.js, the <code class="language-plaintext highlighter-rouge">color</code> attribute of a material captures how it interacts with diffuse and ambient light, and the <code class="language-plaintext highlighter-rouge">specular</code> and <code class="language-plaintext highlighter-rouge">shininess</code> properties capture the specular reflection of the surface material</li>
+  <li>In Three.js, you can have:
+    <ul>
+      <li>Point lights</li>
+      <li>Ambient light</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/09-lighting.html">https://cs.wellesley.edu/~cs307/readings/09-lighting.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

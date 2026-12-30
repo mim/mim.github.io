@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Introduction to Canvas Drawing</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="02a-exercises.js"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="introduction-to-canvas-drawing">Introduction to Canvas Drawing</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/lectures/02a.html">CS 307 lecture 2a</a> which is copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Covered last time
+    <ul>
+      <li>The HTML5 <code class="language-plaintext highlighter-rouge">&lt;canvas&gt;</code> element</li>
+      <li>Drawing rectangles</li>
+      <li>Drawing paths</li>
+    </ul>
+  </li>
+  <li>Drawing arcs in paths</li>
+  <li>Setting properties of path segments</li>
+  <li>Transformations and saving and restoring state</li>
+  <li>Exercises
+    <ul>
+      <li>draw a tree</li>
+      <li>draw a house</li>
+      <li>draw a village</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="the-html5-canvas-element">The HTML5 <code class="language-plaintext highlighter-rouge">&lt;canvas&gt;</code> element</h2>
+
+<ul>
+  <li>Provides a canvas on which JavaScript can draw
+    <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;canvas</span> <span class="na">id=</span><span class="s">"tutorial"</span> <span class="na">width=</span><span class="s">"150"</span> <span class="na">height=</span><span class="s">"150"</span><span class="nt">&gt;&lt;/canvas&gt;</span>
+</code></pre></div>    </div>
+  </li>
+  <li>We will use the 2D drawing “context” for now</li>
+  <li>Also used by WebGL and Three.js behind the scenes for 3D</li>
+  <li>To access the 2D context from JavaScript:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">tutorial</span><span class="dl">'</span><span class="p">);</span>
+<span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>(This section is based on the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial">MDN Canvas Tutorial</a>)</li>
+</ul>
+
+<p>–</p><h3 id="a-simple-example-codepen">A simple example (<a href="https://codepen.io/asterix77/pen/VwYJaML">codepen</a>)</h3>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="nt">&lt;html&gt;</span>
+ <span class="nt">&lt;head&gt;</span>
+  <span class="nt">&lt;meta</span> <span class="na">charset=</span><span class="s">"utf-8"</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;script </span><span class="na">type=</span><span class="s">"application/javascript"</span><span class="nt">&gt;</span>
+    <span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+      <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+      <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(200, 0, 0)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgba(0, 0, 200, 0.5)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="nt">&lt;/script&gt;</span>
+ <span class="nt">&lt;/head&gt;</span>
+ <span class="nt">&lt;body</span> <span class="na">onload=</span><span class="s">"draw();"</span><span class="nt">&gt;</span>
+   <span class="nt">&lt;canvas</span> <span class="na">id=</span><span class="s">"canvas"</span> <span class="na">width=</span><span class="s">"150"</span> <span class="na">height=</span><span class="s">"150"</span><span class="nt">&gt;&lt;/canvas&gt;</span>
+ <span class="nt">&lt;/body&gt;</span>
+<span class="nt">&lt;/html&gt;</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="the-grid">The grid</h3>
+
+<p><img src="https://mdn.mozillademos.org/files/224/Canvas_default_grid.png" alt="HTML5 Canvas Grid" /></p>
+
+<ul>
+  <li>By default, the origin is in the top left</li>
+  <li>Increasing <code class="language-plaintext highlighter-rouge">y</code> values go down the page (opposite of 8th grade math)</li>
+  <li>Specify points/coordinates as <code class="language-plaintext highlighter-rouge">(x,y)</code> pairs</li>
+</ul>
+
+<hr /><h2 id="drawing-rectangles">Drawing rectangles</h2>
+
+<ul>
+  <li>Canvas only supports two primitive shapes: rectangles and paths</li>
+  <li>To draw rectangles:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">fillRect(x, y, width, height)</code>: Draws a filled rectangle</li>
+      <li><code class="language-plaintext highlighter-rouge">strokeRect(x, y, width, height)</code>: Draws a rectangular outline</li>
+      <li><code class="language-plaintext highlighter-rouge">clearRect(x, y, width, height)</code>: Clears the specified rectangular area, making it fully transparent</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">(x,y)</code> in this case specifies the top left corner</li>
+</ul>
+
+<p>–</p><h3 id="you-try-drawing-rectangles">You try: Drawing rectangles</h3>
+
+<ul>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/PowrNep">this codepen</a></li>
+  <li>Try to draw this picture using the above rectangle functions</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/245/Canvas_rect.png" alt="Rectangle example" /></p>
+
+<p>–</p><h3 id="answer-drawing-rectangles">Answer: Drawing rectangles</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">clearRect</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">strokeRect</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="drawing-paths">Drawing paths</h2>
+
+<ul>
+  <li>A path is a list of points, connected by segments of lines</li>
+  <li>Segments can be different shapes, curved, straight, different colors</li>
+  <li>To make shapes using paths
+    <ol>
+      <li>Create the path using <code class="language-plaintext highlighter-rouge">beginPath()</code></li>
+      <li>Use <code class="language-plaintext highlighter-rouge">moveto(x,y)</code> to go to the start point</li>
+      <li>Add segments to the path</li>
+      <li>Draw it using either <code class="language-plaintext highlighter-rouge">fill()</code> (solid shape) or <code class="language-plaintext highlighter-rouge">stroke()</code> (just outline)</li>
+    </ol>
+  </li>
+</ul>
+
+<p>–</p><h3 id="path-example-drawing-a-triangle-codepen">Path example: Drawing a triangle (<a href="https://codepen.io/asterix77/pen/rNaEegg">codepen</a>)</h3>
+
+<p><img src="https://mdn.mozillademos.org/files/9847/triangle.png" alt="Triangle drawn as a path" /></p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">50</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">75</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="you-try-drawing-two-triangles">You try: Drawing two triangles</h3>
+
+<ul>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/ZEYdWgZ">this codepen</a></li>
+  <li>Try to draw this picture using the above path functions</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/238/Canvas_lineTo.png" alt="Two triangles example" /></p>
+
+<p>–</p><h3 id="answer-drawing-two-triangles">Answer: Drawing two triangles</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="c1">// Filled triangle</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">105</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">105</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+    <span class="c1">// Stroked triangle</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">125</span><span class="p">,</span> <span class="mi">125</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">125</span><span class="p">,</span> <span class="mi">45</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">lineTo</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">125</span><span class="p">);</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">closePath</span><span class="p">();</span>
+    <span class="nx">ctx</span><span class="p">.</span><span class="nf">stroke</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="drawing-arcs-in-paths">Drawing arcs in paths</h2>
+
+<ul>
+  <li>There are two path functions to add arcs (portions of circles)</li>
+  <li><code class="language-plaintext highlighter-rouge">arc(x, y, radius, startAngle, endAngle, anticlockwise)</code> draws an arc
+    <ul>
+      <li>centered at <code class="language-plaintext highlighter-rouge">(x, y)</code></li>
+      <li>with radius <code class="language-plaintext highlighter-rouge">r</code></li>
+      <li>starting at <code class="language-plaintext highlighter-rouge">startAngle</code> (in radians with 0 to the right)</li>
+      <li>ending at <code class="language-plaintext highlighter-rouge">endAngle</code></li>
+      <li>going in the given direction indicated by anticlockwise (defaulting to clockwise)</li>
+    </ul>
+  </li>
+  <li><code class="language-plaintext highlighter-rouge">arcTo(x1, y1, x2, y2, radius)</code> draws an arc
+    <ul>
+      <li>starting at current point</li>
+      <li>going to <code class="language-plaintext highlighter-rouge">(x1, y1)</code> and then <code class="language-plaintext highlighter-rouge">(x2, y2)</code></li>
+      <li>for a circle with radius <code class="language-plaintext highlighter-rouge">radius</code></li>
+    </ul>
+  </li>
+  <li>Angles in radians can be computed with <code class="language-plaintext highlighter-rouge">radians = (Math.PI/180)*degrees</code></li>
+</ul>
+
+<p>–</p><h3 id="you-try-complete-the-smiley-face">You try: complete the smiley face</h3>
+
+<ul>
+  <li>Start from this <a href="https://codepen.io/asterix77/pen/dyPBXYO">codepen</a></li>
+  <li>Complete the smiley face to match this picture (don’t worry about the orange lines):</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/252/Canvas_smiley.png" alt="Smiley face" /></p>
+
+<p>–</p><h3 id="answer-complete-the-smiley-face">Answer: complete the smiley face</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">canvas</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">if </span><span class="p">(</span><span class="nx">canvas</span><span class="p">.</span><span class="nx">getContext</span><span class="p">)</span> <span class="p">{</span>
+     <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nx">canvas</span><span class="p">.</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span> <span class="c1">// Outer circle</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">75</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span><span class="p">,</span> <span class="kc">false</span><span class="p">);</span>  <span class="c1">// Mouth (clockwise)</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">65</span><span class="p">,</span> <span class="mi">65</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>  <span class="c1">// Left eye</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">moveTo</span><span class="p">(</span><span class="mi">95</span><span class="p">,</span> <span class="mi">65</span><span class="p">);</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>  <span class="c1">// Right eye</span>
+     <span class="nx">ctx</span><span class="p">.</span><span class="nf">stroke</span><span class="p">();</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="coloring-shapes">Coloring shapes</h2>
+
+<ul>
+  <li>Setting the context’s <code class="language-plaintext highlighter-rouge">fillStyle</code> property affects all future shapes
+    <ul>
+      <li>until the property is set again</li>
+      <li>Same for <code class="language-plaintext highlighter-rouge">strokeStyle</code></li>
+    </ul>
+  </li>
+  <li>Can use any CSS color specification
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">orange</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#FFA500</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(255, 165, 0)</span><span class="dl">'</span><span class="p">;</span>
+<span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgba(255, 165, 0, 1)</span><span class="dl">'</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>–</p><h3 id="example-coloring-circles-codepen">Example: coloring circles (<a href="https://codepen.io/asterix77/pen/jOEjrwJ">codepen</a>)</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+    <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(0, </span><span class="dl">'</span> <span class="o">+</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span> 
+                         <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">j</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">)</span><span class="dl">'</span><span class="p">;</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">beginPath</span><span class="p">();</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">arc</span><span class="p">(</span><span class="mf">12.5</span> <span class="o">+</span> <span class="nx">j</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mf">12.5</span> <span class="o">+</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">Math</span><span class="p">.</span><span class="nx">PI</span> <span class="o">*</span> <span class="mi">2</span><span class="p">,</span> <span class="kc">true</span><span class="p">);</span>
+        <span class="nx">ctx</span><span class="p">.</span><span class="nf">fill</span><span class="p">();</span>
+      <span class="p">}</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+</code></pre></div></div>
+
+<p><img src="../images/filledCircleGrid.png" alt="Filled circle grid" /></p>
+
+<p>–</p><h3 id="you-try-rectangle-grid">You try: rectangle grid</h3>
+
+<ul>
+  <li>Start from this <a href="https://codepen.io/asterix77/pen/WNbqxXP">codepen</a></li>
+  <li>Try to match this picture</li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/5417/Canvas_fillstyle.png" alt="Filled rectangles" /></p>
+
+<p>–</p><h3 id="answer-rectangle-grid">Answer: rectangle grid</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(</span><span class="dl">'</span> <span class="o">+</span> <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span>
+                       <span class="nb">Math</span><span class="p">.</span><span class="nf">floor</span><span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mf">42.5</span> <span class="o">*</span> <span class="nx">j</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, 0)</span><span class="dl">'</span><span class="p">;</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="nx">j</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr /><h2 id="saving-and-restoring-state">Saving and restoring state</h2>
+
+<ul>
+  <li>There are two canvas methods that can make your life much easier
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">save()</code> save the entire state of the canvas to a stack</li>
+      <li><code class="language-plaintext highlighter-rouge">restore()</code> restore the state from the top of the stack</li>
+    </ul>
+  </li>
+  <li>The state that is saved is transforms (more soon), <code class="language-plaintext highlighter-rouge">strokeStyle</code>, <code class="language-plaintext highlighter-rouge">fillStyle</code>, etc.</li>
+  <li>If you use them in pairs, your code will be much more modular</li>
+</ul>
+
+<p>–</p><h3 id="example-nested-squares">Example: nested squares</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>                  
+ 
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#09F</span><span class="dl">'</span><span class="p">;</span>      
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">);</span> 
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>                  
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#FFF</span><span class="dl">'</span><span class="p">;</span>      
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">globalAlpha</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">;</span> 
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">);</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>               
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>               
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="example-nested-squares-1">Example: nested squares</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">);</span>   <span class="c1">// Draw a rectangle with default settings</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>                     <span class="c1">// Save the default state</span>
+ 
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#09F</span><span class="dl">'</span><span class="p">;</span>         <span class="c1">// Make changes to the settings</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">);</span> <span class="c1">// Draw a rectangle with new settings</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>                     <span class="c1">// Save the current state</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">#FFF</span><span class="dl">'</span><span class="p">;</span>         <span class="c1">// Make changes to the settings</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nx">globalAlpha</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">;</span> 
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">90</span><span class="p">);</span>   <span class="c1">// Draw a rectangle with new settings</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>                  <span class="c1">// Restore previous state</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">);</span>   <span class="c1">// Draw a rectangle with restored settings</span>
+
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>                  <span class="c1">// Restore original state</span>
+  <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">);</span>   <span class="c1">// Draw a rectangle with restored settings</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="example-nested-squares-2">Example nested squares</h3>
+
+<p><a href="https://codepen.io/asterix77/pen/zYGOwrP?editors=1010">Codepen</a></p>
+
+<p><img src="https://mdn.mozillademos.org/files/249/Canvas_savestate.png" alt="Nested squares screenshot" /></p>
+
+<hr /><h2 id="transformations-translating">Transformations: Translating</h2>
+
+<ul>
+  <li>Canvas transformations move the canvas and origin around</li>
+  <li>Translate moves the canvas and its origin to a different point
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">translate(x,y)</code></li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="https://mdn.mozillademos.org/files/234/Canvas_grid_translate.png" alt="Canvas translation example" /></p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">save()</code> the canvas state before calling, <code class="language-plaintext highlighter-rouge">restore()</code> after</li>
+</ul>
+
+<p>–</p><h3 id="example-translation">Example: translation</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(</span><span class="dl">'</span> <span class="o">+</span> <span class="p">(</span><span class="mi">51</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span> <span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mi">51</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, 255)</span><span class="dl">'</span><span class="p">;</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">translate</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="nx">j</span> <span class="o">*</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span> <span class="o">+</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">50</span><span class="p">);</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="example-translation-codepen">Example: translation <a href="https://codepen.io/asterix77/pen/xxGKdqz?editors=1010">codepen</a></h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">function</span> <span class="nf">draw</span><span class="p">()</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">ctx</span> <span class="o">=</span> <span class="nb">document</span><span class="p">.</span><span class="nf">getElementById</span><span class="p">(</span><span class="dl">'</span><span class="s1">canvas</span><span class="dl">'</span><span class="p">).</span><span class="nf">getContext</span><span class="p">(</span><span class="dl">'</span><span class="s1">2d</span><span class="dl">'</span><span class="p">);</span>
+  <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">for </span><span class="p">(</span><span class="kd">var</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">save</span><span class="p">();</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nx">fillStyle</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">rgb(</span><span class="dl">'</span> <span class="o">+</span> <span class="p">(</span><span class="mi">51</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, </span><span class="dl">'</span> <span class="o">+</span> <span class="p">(</span><span class="mi">255</span> <span class="o">-</span> <span class="mi">51</span> <span class="o">*</span> <span class="nx">i</span><span class="p">)</span> <span class="o">+</span> <span class="dl">'</span><span class="s1">, 255)</span><span class="dl">'</span><span class="p">;</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">translate</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="nx">j</span> <span class="o">*</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span> <span class="o">+</span> <span class="nx">i</span> <span class="o">*</span> <span class="mi">50</span><span class="p">);</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">fillRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">25</span><span class="p">);</span>
+      <span class="nx">ctx</span><span class="p">.</span><span class="nf">restore</span><span class="p">();</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p><img src="https://mdn.mozillademos.org/files/9857/translate.png" alt="Square grid screenshot" /></p>
+
+<p>–</p><h3 id="other-transformations">Other transformations</h3>
+
+<ul>
+  <li>We will discuss this much more when we talk about instance transformations in 3D</li>
+  <li>But other transformations like this are rotation and scaling
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">rotate(angle)</code></li>
+      <li><code class="language-plaintext highlighter-rouge">scale(xScale, yScale)</code></li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="exercise-1-drawing-a-tree">Exercise 1: Drawing a tree</h2>
+
+<ul>
+  <li>Start from this <a href="https://codepen.io/asterix77/pen/jOPNBpO">codepen</a>
+    <ul>
+      <li>Note that there is a function <code class="language-plaintext highlighter-rouge">flipY()</code> that changes the coordinate so the positive y direction is up</li>
+    </ul>
+  </li>
+  <li>Write the function <code class="language-plaintext highlighter-rouge">drawTreeAt(ctx,x,y,height,width,radius)</code>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">drawTreeAt(ctx,200,50,90,20,30);</code> should draw</li>
+    </ul>
+  </li>
+</ul>
+
+<div id="canvas1parent"></div>
+
+<hr /><h2 id="exercise-2-scene-2-a-projected-house">Exercise 2: Scene 2, A Projected House</h2>
+
+<ul>
+  <li>Click on the tiny <code class="language-plaintext highlighter-rouge">fork</code> button on the bottom right to make a copy of your codepen</li>
+  <li>Add a function <code class="language-plaintext highlighter-rouge">drawHouseAt(ctx, x, y, width, height, dx, dy)</code></li>
+  <li><code class="language-plaintext highlighter-rouge">drawHouseAt(ctx,200,50,30,40,10,6);</code> should draw</li>
+</ul>
+
+<div id="canvas2parent"></div>
+
+<ul>
+  <li>See if you can use a <code class="language-plaintext highlighter-rouge">translate(x,y)</code> transformation
+    <ul>
+      <li>Write a function <code class="language-plaintext highlighter-rouge">drawHouse(ctx, width, height, dx, dy)</code> that draws a house at the origin</li>
+      <li>Make <code class="language-plaintext highlighter-rouge">drawHouseAt()</code> save the state, translate, call <code class="language-plaintext highlighter-rouge">drawHouse()</code>, and then restore</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="exercise-3-scene-3-houses-in-a-forest">Exercise 3: Scene 3, Houses in a Forest</h2>
+
+<ul>
+  <li>Click on the tiny <code class="language-plaintext highlighter-rouge">fork</code> button on the bottom right to make a copy of your codepen</li>
+  <li>Use the <code class="language-plaintext highlighter-rouge">drawTreeAt()</code> and <code class="language-plaintext highlighter-rouge">drawHouseAt()</code> functions to draw many houses any trees scattered about, like this</li>
+</ul>
+
+<div id="canvas3parent"></div>
+
+<p>–</p><h3 id="codepen-solution">Codepen Solution</h3>
+
+<iframe height="501" style="width: 100%;" scrolling="no" title="WNvNKpO" src="https://codepen.io/asterix77/embed/WNvNKpO?height=501&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/WNvNKpO">WNvNKpO</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>Drawing in a 2D coordinate system isn’t so bad.</li>
+  <li>Achieve effects using methods on a <em>context</em> object.</li>
+  <li>Code using functions to achieve higher-level effects.</li>
+  <li>Parameterize the functions, e.g. a function to draw a tree with a given width and height.</li>
+  <li>Make the functions be <em>generic</em> , e.g. a house with its origin at the lower left.</li>
+  <li>Use transformations to translate the generic objects.</li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

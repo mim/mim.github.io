@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Keyboard and GUI Controls</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="keyboard-and-gui-controls">Keyboard and GUI Controls</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/controlsKeyboardGUI.html">this CS 307 reading</a> and <a href="https://cs.wellesley.edu/~cs307/lectures/03.html">this lecture</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Review <a href="../labs/02b-introToThreejs.html#/4/1">two-barns</a> example from last time, <code class="language-plaintext highlighter-rouge">position.set()</code></li>
+  <li>Review exercise: <a href="../labs/02b-introToThreejs.html#/5">Adding a steeple</a> to make a church</li>
+  <li>Keyboard controls</li>
+  <li>GUI controls</li>
+  <li>Exercises: Adjusting steeple height with keyboard and GUI controls</li>
+</ul>
+
+<hr /><h2 id="keyboard-controls">Keyboard Controls</h2>
+
+<ul>
+  <li>Recall that the TW module sets up an orbiting camera whose position can be controlled with the mouse and keyboard
+    <ul>
+      <li>as described for the <a href="../demos/barn-tw.html">barn demo</a>.</li>
+    </ul>
+  </li>
+  <li>We can also create our own keyboard controls.</li>
+  <li>Try out this simple demonstration of an <a href="adjustBoxKeyboard.html">adjustable box</a>
+    <ul>
+      <li>whose width can be controlled with the ‘+’ (expand) and ‘-‘ (shrink) keys</li>
+      <li>Type ‘?’ to see these new keyboard controls added to the top of the list of available keys</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="keyboard-controls-simple-example">Keyboard controls: simple example</h3>
+
+<p>Here is the JavaScript code:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">boxWidth</span> <span class="o">=</span> <span class="mi">30</span><span class="p">;</span>  <span class="c1">// global variable</span>
+
+<span class="kd">function</span> <span class="nf">addBox</span> <span class="p">(</span><span class="nx">width</span><span class="p">,</span><span class="nx">height</span><span class="p">,</span><span class="nx">depth</span><span class="p">)</span> <span class="p">{</span>
+  <span class="kd">var</span> <span class="nx">boxGeom</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="nx">width</span><span class="p">,</span><span class="nx">height</span><span class="p">,</span><span class="nx">depth</span><span class="p">);</span>
+  <span class="nx">boxMesh</span> <span class="o">=</span> <span class="nx">TW</span><span class="p">.</span><span class="nf">createMesh</span><span class="p">(</span><span class="nx">boxGeom</span><span class="p">);</span>
+  <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">boxMesh</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">expandBox</span><span class="p">()</span> <span class="p">{</span>  <span class="c1">// callback function</span>
+  <span class="nx">scene</span><span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="nx">boxMesh</span><span class="p">);</span>
+  <span class="nx">boxWidth</span> <span class="o">=</span> <span class="nx">boxWidth</span> <span class="o">+</span> <span class="mi">2</span><span class="p">;</span>
+  <span class="nf">addBox</span><span class="p">(</span><span class="nx">boxWidth</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">60</span><span class="p">);</span>
+  <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// binding of callback function to a key</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">'</span><span class="s1">+</span><span class="dl">'</span><span class="p">,</span> <span class="nx">expandBox</span><span class="p">,</span> <span class="dl">"</span><span class="s2">wider box</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="keyboard-controls-1">Keyboard controls</h3>
+
+<ul>
+  <li>The JavaScript code contains just a few key elements:</li>
+  <li>one or more global variables to control (in this case, <code class="language-plaintext highlighter-rouge">boxWidth</code>)</li>
+  <li>one or more <em>callback functions</em> that modify the global variable(s) and then rebuild and redraw the scene
+    <ul>
+      <li>in this case, the <code class="language-plaintext highlighter-rouge">expandBox()</code> and <code class="language-plaintext highlighter-rouge">shrinkBox()</code> functions</li>
+      <li>note the use of the <code class="language-plaintext highlighter-rouge">remove()</code> method to remove an existing <code class="language-plaintext highlighter-rouge">Mesh</code> object from the scene</li>
+    </ul>
+  </li>
+  <li>a binding of the callback function to a particular key
+    <ul>
+      <li>uses the function <code class="language-plaintext highlighter-rouge">TW.setKeyboardCallback(key,function,docstring)</code></li>
+      <li>note that this should be called after the <code class="language-plaintext highlighter-rouge">TW.mainInit()</code> function that creates the initial keyboard controls</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="keyboard-controls-more-complete-example">Keyboard controls: More complete example</h3>
+
+<iframe height="554" style="width: 100%;" scrolling="no" title="Box keyboard controls" src="https://codepen.io/asterix77/embed/poJJmZo?height=554&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/poJJmZo">Box keyboard controls</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="gui-controls-datgui">GUI controls: <code class="language-plaintext highlighter-rouge">dat.GUI</code></h2>
+
+<ul>
+  <li>We can also create a GUI with <em>slider controls</em>
+    <ul>
+      <li>to adjust parameters over a continuous range of values.</li>
+    </ul>
+  </li>
+  <li>Some folks at Google have made this easy to do with <a href="http://workshop.chromeexperiments.com/examples/gui/"><code class="language-plaintext highlighter-rouge">dat.GUI</code></a>
+    <ul>
+      <li>a package for creating a GUI to modify JavaScript variables.</li>
+    </ul>
+  </li>
+  <li>Try out this new example of our <a href="adjustBoxGUI.html">adjustable box</a>.</li>
+  <li>The sliders in the upper right corner of the page allow you to smoothly adjust the width, height, and depth of the box</li>
+</ul>
+
+<p>–</p><h3 id="datgui-simple-example"><code class="language-plaintext highlighter-rouge">dat.GUI</code> simple example</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// global object variable with parameters to control</span>
+<span class="kd">var</span> <span class="nx">sceneParams</span> <span class="o">=</span> <span class="p">{</span> <span class="na">boxWidth</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="na">boxHeight</span><span class="p">:</span> <span class="mi">40</span><span class="p">,</span> <span class="p">...</span> <span class="p">}</span>
+
+<span class="kd">function</span> <span class="nf">addBox</span> <span class="p">(</span><span class="nx">width</span><span class="p">,</span><span class="nx">height</span><span class="p">,</span><span class="nx">depth</span><span class="p">)</span> <span class="p">{</span> <span class="p">...</span> <span class="p">}</span> <span class="c1">// as before</span>
+
+<span class="c1">// callback function</span>
+<span class="kd">function</span> <span class="nf">redrawBox</span><span class="p">()</span> <span class="p">{</span>
+  <span class="nx">scene</span><span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="nx">boxMesh</span><span class="p">);</span>
+  <span class="nf">addBox</span><span class="p">(</span><span class="nx">sceneParams</span><span class="p">.</span><span class="nx">boxWidth</span><span class="p">,</span><span class="nx">sceneParams</span><span class="p">.</span><span class="nx">boxHeight</span><span class="p">,</span> <span class="p">...);</span>
+  <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="kd">var</span> <span class="nx">gui</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">dat</span><span class="p">.</span><span class="nc">GUI</span><span class="p">();</span>   <span class="c1">// new dat.GUI object</span>
+
+<span class="c1">// call add() and onChange(), with global object variable,</span>
+<span class="c1">// parameter, range of values, callback function</span>
+<span class="nx">gui</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">sceneParams</span><span class="p">,</span><span class="dl">'</span><span class="s1">boxWidth</span><span class="dl">'</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">30</span><span class="p">).</span><span class="nf">onChange</span><span class="p">(</span><span class="nx">redrawBox</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="datgui"><code class="language-plaintext highlighter-rouge">dat.GUI</code></h3>
+
+<ul>
+  <li>The JavaScript code again contains just a few key elements:</li>
+  <li>one or more global object variables that contain parameters to be controlled, with initial values
+    <ul>
+      <li>in this case, <code class="language-plaintext highlighter-rouge">sceneParams</code></li>
+    </ul>
+  </li>
+  <li>one or more <em>callback functions</em> that are called when the user modifies one of the parameters in the GUI
+    <ul>
+      <li>rebuild and redraw the scene</li>
+      <li>in this case, the <code class="language-plaintext highlighter-rouge">redrawBox()</code> function</li>
+    </ul>
+  </li>
+  <li>creation of a new <code class="language-plaintext highlighter-rouge">dat.GUI</code> object (called <code class="language-plaintext highlighter-rouge">gui</code> in the code below)</li>
+  <li>calls to the <code class="language-plaintext highlighter-rouge">add()</code> method and <code class="language-plaintext highlighter-rouge">onChange()</code> <em>event handler</em>
+    <ul>
+      <li>these two calls can be combined in a single code statement</li>
+      <li>specify each combination of global object variable, parameter, range of values for the slider, and callback function to execute when the parameter is changed by the user</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="datgui-full-example"><code class="language-plaintext highlighter-rouge">dat.GUI</code> full example</h3>
+
+<iframe height="505" style="width: 100%;" scrolling="no" title="dyooLgM" src="https://codepen.io/asterix77/embed/dyooLgM?height=505&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/dyooLgM">dyooLgM</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>When creating a GUI for your own programs, be sure to adjust the scene
+bounding box to accommodate the range of values that you allow for your
+parameters!</p>
+
+<p>–</p><h3 id="for-more-information-on-datgui">For more information on <code class="language-plaintext highlighter-rouge">dat.GUI</code></h3>
+
+<ul>
+  <li>See the <a href="http://workshop.chromeexperiments.com/examples/gui/">dat.GUI tutorial</a></li>
+  <li>See the <a href="https://github.com/dataarts/dat.gui">dat.GUI github page</a></li>
+  <li>See the <a href="https://github.com/dataarts/dat.gui/blob/master/API.md">dat.GUI API documentation</a></li>
+</ul>
+
+<hr /><h2 id="placing-objects">Placing Objects</h2>
+
+<ul>
+  <li>An object’s geometry has a set of vertices, possibly, but not necessarily, including the origin.</li>
+  <li>We can <em>place</em> an object in the scene at a location different from its vertices by using the <code class="language-plaintext highlighter-rouge">.position.set()</code> method of <code class="language-plaintext highlighter-rouge">Object3D</code> (a superclass of a <code class="language-plaintext highlighter-rouge">Mesh</code>).</li>
+  <li>The <code class="language-plaintext highlighter-rouge">.position.set()</code> method is <em>very</em> similar to canvas’ <code class="language-plaintext highlighter-rouge">translate()</code> function: it moves the origin, but Three.js takes care of saving/restoring for us.</li>
+</ul>
+
+<p>–</p><h3 id="placing-objects-1">Placing objects</h3>
+
+<iframe height="503" style="width: 100%;" scrolling="no" title="Two-barn using position" src="https://codepen.io/asterix77/embed/ZEGEqJL?height=503&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/ZEGEqJL">Two-barn using position</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="exercise-keyboard-controls">Exercise: Keyboard Controls</h2>
+
+<p>To implement a new keyboard control, you need to have</p>
+
+<ul>
+  <li>one or more global variables, used by the scene modeling code</li>
+  <li>a callback function that modifies the global variable(s) and then rebuilds and redraws the scene</li>
+  <li>a binding of the callback function to a key, using <code class="language-plaintext highlighter-rouge">TW.setKeyboardCallback(key,function,docstring)</code> (call this function after <code class="language-plaintext highlighter-rouge">TW.mainInit()</code>)</li>
+</ul>
+
+<p>–</p><h3 id="exercise-adjusting-the-height-of-the-steeple">Exercise: Adjusting the Height of the Steeple</h3>
+
+<ol>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/JjddVqY?editors=1010">this pen</a>. The important part is:</li>
+</ol>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">steepleHeight</span> <span class="o">=</span> <span class="mi">36</span><span class="p">;</span>   <span class="cm">/* global variable to be controlled */</span>
+    <span class="kd">var</span> <span class="nx">steepleWidth</span> <span class="o">=</span> <span class="mi">6</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">steepleMesh</span><span class="p">;</span>
+    <span class="c1">//</span>
+    <span class="kd">function</span> <span class="nf">placeSteeple</span><span class="p">(</span><span class="nx">steepleHeight</span><span class="p">,</span><span class="nx">steepleWidth</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">half</span> <span class="o">=</span> <span class="nx">steepleWidth</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">;</span>
+        <span class="kd">var</span> <span class="nx">steepleGeom</span> <span class="o">=</span> <span class="nf">createSteeple</span><span class="p">(</span><span class="nx">steepleWidth</span><span class="p">,</span><span class="nx">steepleHeight</span><span class="p">);</span>
+        <span class="nx">steepleMesh</span> <span class="o">=</span> <span class="nx">TW</span><span class="p">.</span><span class="nf">createMesh</span><span class="p">(</span><span class="nx">steepleGeom</span><span class="p">);</span>
+        <span class="nx">steepleMesh</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">barnWidth</span><span class="o">*</span><span class="mf">0.5</span><span class="p">,</span>
+                                 <span class="nx">barnHeight</span><span class="o">+</span><span class="nx">barnWidth</span><span class="o">*</span><span class="mf">0.5</span><span class="o">-</span><span class="nx">half</span><span class="p">,</span>
+                                 <span class="o">-</span><span class="nx">half</span><span class="p">);</span>
+        <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">steepleMesh</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<ol start="2">
+  <li>Implement a function to
+    <ol>
+      <li>remove the current steeple</li>
+      <li>increment the height</li>
+      <li>create a new steeple and place it on the barn</li>
+      <li>redraw the scene</li>
+    </ol>
+  </li>
+  <li>Add a keyboard callback to your code that allows you to grow the steeple by entering the ‘+’ key. Your result might look like <a href="https://codepen.io/asterix77/pen/rNVVbgE?editors=1010">this pen</a></li>
+  <li>(Optional) add a second keyboard callback to your code that makes the steeple shorter when you enter ‘-‘.</li>
+</ol>
+
+<hr /><h2 id="exercise-gui-controls">Exercise: GUI Controls</h2>
+
+<p>To implement a new GUI control, you need to have</p>
+
+<ul>
+  <li>one or more global object variables that contain parameters to be controlled, with initial values</li>
+  <li>one or more callback functions that are called when the user modifies one of the parameters, and rebuild and redraw the scene</li>
+  <li>a new <code class="language-plaintext highlighter-rouge">dat.GUI</code> object</li>
+  <li>calls to the <code class="language-plaintext highlighter-rouge">add()</code> method and <code class="language-plaintext highlighter-rouge">onChange()</code> event handler that specify a global object variable, parameter, range of values for the slider, and callback function</li>
+</ul>
+
+<p>–</p><h3 id="exercise-adjusting-the-steeple-height-with-a-gui">Exercise: Adjusting the Steeple Height with a GUI</h3>
+
+<ul>
+  <li>Modify your code from the previous exercise to <em>use a GUI control instead of a keyboard control</em> , to adjust the height of the steeple</li>
+  <li>Your result might look like <a href="https://codepen.io/asterix77/pen/VwLLOzM?editors=1010">this pen</a></li>
+</ul>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>Keyboard controls are straightforward when using the TW library</li>
+  <li>GUI controls are straightforward using the dat.GUI library</li>
+  <li>Placing objects with <code class="language-plaintext highlighter-rouge">.position.set()</code> makes your life easier</li>
+  <li>The steeple can be adjusted with keyboard controls or GUI controls</li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

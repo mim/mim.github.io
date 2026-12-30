@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Meet a Computer Scientist</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="meet-a-computer-scientist">Meet a Computer Scientist</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<hr /><h2 id="im-francescas-dad">I’m Francesca’s dad</h2>
+
+<ul>
+  <li>I majored in computer science in college</li>
+  <li>I sometimes teach computer science at Brooklyn College</li>
+  <li>I write computer programs that try to understand sound
+    <ul>
+      <li>And other signals</li>
+    </ul>
+  </li>
+  <li>I like coding because it lets me express myself
+    <ul>
+      <li>It’s fun to create whatever I want</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="i-work-at-meta-reality-labs">I work at Meta (Reality Labs)</h2>
+
+<!-- .slide: data-background-iframe="https://gfycat.com/ifr/AromaticLeafyAllosaurus" data-background-interactive --> 
+
+<hr /><h2 id="which-uses-computer-graphics">Which uses computer graphics</h2>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Town with sun and shadows and anti-aliasing" src="https://codepen.io/asterix77/embed/BaoYVYJ?default-tab=result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+</iframe>
+
+<hr /><h2 id="you-can-make-computer-graphics-in-processing">You can make computer graphics in Processing</h2>
+
+<!-- .slide: data-background-iframe="https://openprocessing.org/sketch/528001" data-background-interactive --> 
+
+<hr /><h2 id="you-can-make-games-in-scratch">You can make games in Scratch</h2>
+
+<!-- .slide: data-background-iframe="https://scratch.mit.edu/projects/208512067/embed/" data-background-interactive --> 
+
+<hr /><h2 id="these-slides-are-made-from-code">These slides are made from code</h2>
+
+<p><img src="slidesCode.png" alt="Code" /></p>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>
