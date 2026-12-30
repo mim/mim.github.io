@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HSL Coloring</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/t/cisc3620/labs/03b-color.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+  <script type="text/javascript" src="/js/feeds.js"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <p><!-- the following two scripts are for MathJax -->
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+       tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
+    });
+  </script></p>
+
+<h1 id="hsl-coloring">HSL Coloring</h1>
+
+<h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Recap and quiz questions: Setting face colors in Three.js (<a href="Lecture5.pdf">slides</a>)</li>
+  <li>Exercise from last time: <a href="03a-controls.html#colorChurch">Coloring the church</a></li>
+  <li>Recap and quiz questions: <a href="03a-controls.html#parametric">Parametric equations and interpolation</a></li>
+  <li>RGB model and <a href="../demos/Color/colorcube.html">color cube demo</a></li>
+  <li>HSL and HSV color models</li>
+  <li>Parametric triangles and color interpolation</li>
+  <li>Exercise: Colorful stars</li>
+</ul>
+
+<h2 id="hsl-and-hsv-color-models">HSL and HSV Color Models</h2>
+
+<ul>
+  <li>HSV and HSL are common, useful color models. Hue and Saturation are the same for both models. Value and Lightness are similar. For humans, these models are more intuitive than RGB.</li>
+</ul>
+
+<p><img src="img/colorReps.png" alt="" /></p>
+
+<ul>
+  <li>Three.js provides support for HSL and there are many online tools for <a href="http://hslpicker.com/"> selecting HSL colors</a>.</li>
+</ul>
+
+<p>In the example below, the <code class="language-plaintext highlighter-rouge">setHSL()</code> method is used to specify hue,
+saturation, and lightness values for a color. Note that each of these values
+must be converted to a range from 0.0 to 1.0.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>var myColor = new THREE.Color();
+myColor.setHSL(0.6, 0.9, 0.8);
+alert("myColor is " + myColor.getHexString());
+</code></pre></div></div>
+
+<p style="background-color: #9ec2f9">This text is displayed with
+     <code>myColor</code> as background.</p>
+
+<ul>
+  <li>The CMYK model is good to know about, but won’t be used in this course.</li>
+</ul>
+
+<h2 id="parametric-triangles-and-color-interpolation">Parametric Triangles and Color Interpolation<a name="interp"></a></h2>
+
+<p>The <em>Parametric equation of a triangle</em> defines an area that is created from a
+vertex and a line segment, using a parametric equation between the vertex and
+a point on the line segment, where the point on the line segment is itself
+defined by a parametric equation.</p>
+
+<blockquote>
+  <p><a href="img/param-triangle.svg"><img src="img/param-
+triangle.svg" alt="" /></a></p>
+
+  <p>Two parametric lines, one of
+which is an endpoint of the other, create a parametric triangle</p>
+</blockquote>
+
+<p>The equation Q(s,t) can also be expressed as:</p>
+
+<blockquote>
+  <p>\[ Q(s,t) = A(1-t)s+Bts + C(1-s) \]</p>
+</blockquote>
+
+<p>We can think of this as a weighted sum of the coordinates of the three
+vertices:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Q = A * wa + B * wb + C * wc
+wa + wb + wc == 1
+0 ≤ wa, wb, wc, ≤ 1
+</code></pre></div></div>
+
+<p>There are three key elements for doing color interpolation over triangles in
+Three.js:</p>
+
+<ul>
+  <li>the <code class="language-plaintext highlighter-rouge">vertexColors</code> property of the geometry is an <em>array</em> of colors.</li>
+  <li>each <code class="language-plaintext highlighter-rouge">THREE.Face3</code> object has an array of three colors, one for each vertex in the face.</li>
+  <li>in the <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code> object, we set the <code class="language-plaintext highlighter-rouge">vertexColors</code> property to the magic constant <code class="language-plaintext highlighter-rouge">THREE.VertexColors</code></li>
+</ul>
+
+<p>Note that vertices that have different properties but happen to have the same
+spatial coordinates are <em>different objects</em>.</p>
+
+<p>Let’s explore these ideas with this demo:  <a href="../demos/Color/triangleInterpolation2.shtml">triangle
+interpolation</a>.</p>
+
+<h3 id="exercise-colorful-stars">Exercise: Colorful Stars<a name="stars"></a></h3>
+
+<p>This <a href="03b-exercises/stars-start.html">stars-start.html</a> code file contains a
+function named <code class="language-plaintext highlighter-rouge">starGeometry()</code> that creates and returns a <code class="language-plaintext highlighter-rouge">Three.Geometry</code>
+object for a three-pointed star.</p>
+
+<p>Let’s take a minute to understand that geometry.</p>
+
+<p>Modify this code to create a star that uses <em>color interpolation</em> of the
+triangular faces, and adds it to the scene. Your result might look like this:
+<a href="03b-exercises/stars1.html">stars1.html</a></p>
+
+<p>Some tips:</p>
+
+<ul>
+  <li>The starting code includes an array of <code class="language-plaintext highlighter-rouge">THREE.Color</code> objects named <code class="language-plaintext highlighter-rouge">colors</code>. Feel free to change the colors to whatever you want!</li>
+  <li>
+    <p>When creating the material for the star using <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code>, add a second property to the input object (in addition to the <code class="language-plaintext highlighter-rouge">vertexColors</code> property) that tells Three.js to render both sides of the triangular faces:</p>
+
+    <p><code class="language-plaintext highlighter-rouge">side: THREE.DoubleSide</code></p>
+  </li>
+</ul>
+
+<p><strong>(Optional)</strong> Add six additional stars to the scene that each have a uniform
+color, and which are placed around the central star, something like this:
+<a href="03b-exercises/stars.html">stars.html</a>.</p>
+
+<p>Some tips for this part:</p>
+
+<ul>
+  <li>Think about how this can be done with a loop</li>
+  <li>Use the same array of colors that you used for the central star</li>
+  <li>Recall that <code class="language-plaintext highlighter-rouge">position.set()</code> can be used to place a mesh at a desired location</li>
+  <li>Remember to adjust the bounding box supplied to <code class="language-plaintext highlighter-rouge">TW.cameraSetup()</code> to see the additional stars</li>
+</ul>
+
+<h2 id="next-time">Next Time</h2>
+
+<p>We’ll turn to the Instance Transformation to start putting together scenes out
+of bigger building blocks. However, we’ll always know how to build objects out
+of raw geometry if we ever find that the bigger building blocks are too
+limiting.</p>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/lectures/03b.html">https://cs.wellesley.edu/~cs307/lectures/03b.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

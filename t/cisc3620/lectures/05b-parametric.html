@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Parametric lines and triangles</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="parametric-lines-and-triangles">Parametric lines and triangles</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/03a-color.html">this CS 307 reading</a>, <a href="https://cs.wellesley.edu/~cs307/readings/03b-color.html">this CS 307 reading</a>, <a href="https://cs.wellesley.edu/~cs307/lectures/03.html">this CS 307 lecture</a>, and <a href="https://cs.wellesley.edu/~cs307/lectures/03b.html">this CS 307 lecture</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<hr /><h2 id="plan-parametric-lines-and-triangles">Plan: Parametric lines and triangles</h2>
+
+<ul>
+  <li>Parametric equation for a line</li>
+  <li>Parametric line metaphors</li>
+  <li>Exercises with parametric lines</li>
+  <li>Parametric equation for a triangle</li>
+  <li>Equation of a triangle from three points</li>
+  <li>Color interpolation</li>
+  <li>Exercises with color interpolation in Three.js</li>
+</ul>
+
+<hr /><h2 id="smooth-and-flat-shading">Smooth and Flat Shading</h2>
+
+<p><img src="http://www.ece.northwestern.edu/local-apps/matlabhelp/techdoc/visualize/chlighta.gif" alt="" /></p>
+
+<ul>
+  <li>There is special software for the graphics card for computing the color of a “fragment” (such as a triangle) called the <em>shader</em></li>
+  <li>When shading a fragment where the vertices are different colors, the shader has two choices:
+    <ul>
+      <li><em>flat</em> shading: only one color is used, the color of one of the vertices. All the pixels get the same color.</li>
+      <li><em>smooth</em> shading: interpolate the color between vertices.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="parametric-equation-for-a-line">Parametric Equation for a Line</h2>
+
+<ul>
+  <li>To learn how WebGL/OpenGL does this linear interpolation, we first have to
+understand how OpenGL represents lines.</li>
+  <li>It uses <strong>parametric equations</strong>.</li>
+  <li>Suppose we want to define a line from point A to point B.
+    <ul>
+      <li>Points A and B could be in 2D or 3D, same math</li>
+    </ul>
+  </li>
+  <li>The <em>vector</em> from A to B we will call <strong>v</strong>.</li>
+  <li>These are all equivalent ways to generate a point on the line from t:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + vt</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + (B-A)t</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A(1-t) + B*t</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="parametric-line-plot">Parametric line plot</h3>
+
+<ul>
+  <li>These are all equivalent ways to generate a point on the line from t:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + vt</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + (B-A)t</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A(1-t) + B*t</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="image stretch">
+  <img src="../readings/images/line.png" alt="Figure 1: a line in a 2D coordinate system" />
+  <figcaption>Figure 1: a line in a 2D coordinate system</figcaption>
+</figure>
+
+<p>–</p><h3 id="the-parameter-t">The parameter t</h3>
+
+<blockquote>
+  <p>P(t) = A + (B-A)t</p>
+</blockquote>
+
+<ul>
+  <li>The parameter t can be any real number.</li>
+  <li>Any value of t generates a point on the line.</li>
+  <li>Thus, the 3D line is like the number line</li>
+  <li>What point is at t=0? t=1? t&lt;0? t&gt;1?</li>
+</ul>
+
+<p>–</p><h3 id="analogies">Analogies</h3>
+
+<blockquote>
+  <p>P(t) = A + vt</p>
+</blockquote>
+
+<ul>
+  <li>Defines the line using point A and a <em>vector</em>, v.</li>
+  <li>A is a location, v is a direction</li>
+  <li>If you start at A and go in direction v, your path will be a line.</li>
+  <li>If we imagine that you start at A at time 0 and you move with constant velocity
+    <ul>
+      <li>any point on the line is defined just by the time.</li>
+      <li>For example, P(4.5) would be your location 4.5 hours after you started.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="same-line-different-parameter">Same line, different parameter</h3>
+
+<ul>
+  <li>We can define lines that go through the same points but that have different equations</li>
+  <li>For example, a line from B to A.</li>
+  <li>In that case, the equation looks like:</li>
+</ul>
+
+<blockquote>
+  <p>Q(s) = B + (A-B)s</p>
+</blockquote>
+
+<ul>
+  <li>What point is at s=0? s=1? s&lt;0? s&gt;1?</li>
+</ul>
+
+<p>–</p><h3 id="same-line-different-parameter-1">Same line, different parameter</h3>
+
+<ul>
+  <li>It generates the same points as P(t), but the interpretation of the parameter is different.</li>
+  <li>In this case, the parameter goes in the opposite direction.
+    <ul>
+      <li>Someone driving on I-95 from NYC to Boston drives the same road</li>
+      <li>as someone driving I-95 from NYC to Boston, same road, different trip</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="parametric-line-metaphor-bug-paths">Parametric Line Metaphor: Bug Paths</h2>
+
+<figure class="image stretch">
+  <img src="../readings/images/line.png" alt="Figure 1: a line in a 2D coordinate system" />
+  <figcaption>Figure 1: a line in a 2D coordinate system</figcaption>
+</figure>
+
+<ul>
+  <li>consider the picture in Figure 1. The coordinates of the points are:
+    <ul>
+      <li>A = (2,2), B = (4,3), C = (8,5)</li>
+    </ul>
+  </li>
+  <li>Suppose we have an ant crawling along the line.
+    <ul>
+      <li>It starts at point A at time 0 and gets to point B at time 1</li>
+      <li>Let’s measure time in minutes and position in meters</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="ant-path">Ant path</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/line.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<ul>
+  <li>consider the picture in Figure 1. The coordinates of the points are:
+    <ul>
+      <li>A = (2,2), B = (4,3), C = (8,5)</li>
+    </ul>
+  </li>
+  <li>What vector is the ant moving along?</li>
+  <li>What is the parametric equation for the line?</li>
+  <li>What is the ant’s height as a function of time?</li>
+  <li>What is the ant’s horizontal position as a function of time?</li>
+  <li>How fast is the ant moving?</li>
+</ul>
+
+<p>–</p><h3 id="beetle-path">Beetle path</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/line.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<ul>
+  <li>consider the picture in Figure 1. The coordinates of the points are:
+    <ul>
+      <li>A = (2,2), B = (4,3), C = (8,5)</li>
+    </ul>
+  </li>
+  <li>Now we have a beetle that starts at B at t=0 and gets to C at t=1.</li>
+  <li>What vector is the beetle moving along?</li>
+  <li>What is the parametric equation for the line?</li>
+  <li>What is the beetle’s height as a function of time?</li>
+  <li>What is the beetle’s horizontal position as a function of time?</li>
+  <li>How fast is the beetle moving?</li>
+</ul>
+
+<p>–</p><h3 id="but-wait">But wait</h3>
+
+<ul>
+  <li>Why are there two different equations for the same line?</li>
+  <li>There are infinitely many parametric equations for the same line
+    <ul>
+      <li>We can choose one that is convenient for the problem we want to solve</li>
+    </ul>
+  </li>
+  <li>Also, we can ask questions like:</li>
+</ul>
+
+<blockquote>
+  <p>Suppose a centipede starts at C at time 0 and gets to A at time 1. At what time does it meet (and eat) the ant? Where does this gruesome event occur?</p>
+</blockquote>
+
+<hr /><h2 id="when-do-lines-meet">When do lines meet?</h2>
+
+<p>Before we answer that question, let’s look at another situation, this with two lines:</p>
+
+<figure class="image stretch">
+  <img src="../readings/images/lines.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<ul>
+  <li>We now have two lines, the cyan one and the magenta one.
+    <ul>
+      <li>We can see that they intersect, but where? Do the bugs meet?</li>
+    </ul>
+  </li>
+  <li>What is the equation of the cyan line?</li>
+  <li>What is the equation of the magenta line?</li>
+  <li>At what point do the lines meet?</li>
+  <li>At what value of t in the cyan line do the lines meet? s for magenta?
+    <ul>
+      <li>If they are the same, the bugs are there at the same time</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="parametric-line-meaning">Parametric line meaning</h3>
+
+<ul>
+  <li>Lines are intuitively one-dimensional things</li>
+  <li>So a single 1D number should be sufficient for specifying a location on the line</li>
+  <li>That is the parameter of the parametric equation</li>
+</ul>
+
+<hr /><h2 id="parametric-line-metaphor-mixtures">Parametric Line Metaphor: Mixtures</h2>
+
+<ul>
+  <li>We can think of parametric lines in another way</li>
+  <li>
+    <p>Namely as a <em>weighted average</em> or as a <em>mixture</em>.</p>
+  </li>
+  <li>Let’s think about a line from A to C:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + (C-A)t</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A + Ct - At</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= A(1-t) + Ct</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Intuitively, the point B is 1/3rd of the way from A to C</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/line.png" alt="Figure 3: a line in a 2D coordinate system" />
+  <figcaption>Figure 3: a line in a 2D coordinate system</figcaption>
+</figure>
+
+<p>–</p><h3 id="parameter-of-b">Parameter of B</h3>
+
+<ul>
+  <li>We can make the following observations:
+    <ul>
+      <li>B = (4,3)</li>
+      <li>The parametric equation evaluated at 1/3 gives us B:</li>
+    </ul>
+  </li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(1/3)</td>
+      <td>= A(2/3) + C(1/3)</td>
+    </tr>
+    <tr>
+      <td>P(1/3)</td>
+      <td>= (2,2)(2/3) + (8,5)(1/3)</td>
+    </tr>
+    <tr>
+      <td>P(1/3)</td>
+      <td>= (4/3,4/3) + (8/3,5/3)</td>
+    </tr>
+    <tr>
+      <td>P(1/3)</td>
+      <td>= (12/3,9/3)</td>
+    </tr>
+    <tr>
+      <td>P(1/3)</td>
+      <td>= (4,3)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="weighted-sum">Weighted sum</h3>
+
+<ul>
+  <li>This is a weighted sum</li>
+  <li>there’s a weight on A and a weight on C, and we multiply the points by the weights and then add:</li>
+</ul>
+
+<blockquote>
+  <p>P(1/3) = A(2/3) + C(1/3)</p>
+</blockquote>
+
+<ul>
+  <li>The weight on A is twice the weight on C,
+    <ul>
+      <li>and the point B is twice as close to A as it is to C.</li>
+      <li>That’s why we used 2/3 as the weight instead of 1/3.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="weighted-sum-course-grades">Weighted sum: Course grades</h3>
+
+<ul>
+  <li>Thus, points on the line segment from A to C can be viewed as weighted averages of the two endpoints.
+    <ul>
+      <li>For example, if a course’s grade depends only on a midterm and a final</li>
+      <li>and the final counts twice as much as the midterm</li>
+    </ul>
+  </li>
+  <li>How would you compute the course grade?</li>
+</ul>
+
+<p>–</p><h3 id="weighted-sum-cooking-rice">Weighted sum: Cooking rice</h3>
+
+<ul>
+  <li>We can also think of the points on the line segment as different <em>mixtures</em> of the endpoints.</li>
+  <li>For example, when cooking rice, we need to get the right balance of rice and water.</li>
+  <li>If the point A represents 100% water and the point C represents 100% rice
+    <ul>
+      <li>the parameter of any point on the line segments represents a ratio of rice to water.</li>
+    </ul>
+  </li>
+  <li>The point B has a parameter of 1/3, so what proportion is it?</li>
+</ul>
+
+<p>–</p><h3 id="mixtures-outside-of-0-1">Mixtures outside of 0-1</h3>
+
+<ul>
+  <li>The “mixture” metaphor doesn’t work so well for points on the line outside the line segment (110% rice and -10% water?),</li>
+  <li>but it works very well for points on the interior of the line segment</li>
+  <li>and computer graphics is usually more concerned with line segments than infinite lines.</li>
+  <li>So this is a useful metaphor.</li>
+</ul>
+
+<p>–</p><h3 id="color-mixtures">Color mixtures</h3>
+
+<ul>
+  <li>If points A and C are different colors and the line segment is being drawn with interpolated color
+    <ul>
+      <li>the points on the line segment can be colored using the mixture idea.</li>
+    </ul>
+  </li>
+  <li>If A is red (1,0,0) and C is green (0,1,0), what color is B?</li>
+</ul>
+
+<hr /><h2 id="3d-parametric-line-example">3D Parametric Line Example</h2>
+
+<ul>
+  <li>Suppose we want a line from A through B, with:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>= (1,2,3)</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>= (2,5,1)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>We can write down the following equations:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(t)</td>
+      <td>= A+(B-A)t</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= (1,2,3)+(1,3,-2)t</td>
+    </tr>
+    <tr>
+      <td>P(t)</td>
+      <td>= (1+t, 2+3t, 3-2t)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>By introducing a parameter (in this case, “t”), we write an equation that generates each coordinate independently.
+    <ul>
+      <li>The equations in this example are:</li>
+    </ul>
+  </li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>x(t)</td>
+      <td>= 1+t</td>
+    </tr>
+    <tr>
+      <td>y(t)</td>
+      <td>= 2+3t</td>
+    </tr>
+    <tr>
+      <td>z(t)</td>
+      <td>= 3-2t</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="why-are-parametric-equations-so-cool">Why are parametric equations so cool?</h3>
+
+<ul>
+  <li>No special cases! Unlike “y=mx+b,” parametric equations work for all lines. (Where does “y=mx+b” fail?)</li>
+  <li>They work in 3D! Each coordinate gets its own equation</li>
+  <li>Lines and segments have <strong>direction</strong>, because vectors do. This is useful for rays of light, for example.</li>
+  <li>Special values of t: 0, 1, between 0 and 1.
+    <ul>
+      <li>For example, if you know that the parameter of a point on line from A to B is t=0.3</li>
+      <li>you know that the point is <em>between</em> A and B, and closer to A.</li>
+    </ul>
+  </li>
+  <li>We can think of this as a mixture of the endpoints.
+    <ul>
+      <li>So, if one vertex is red and the other is yellow,</li>
+      <li>all the points on the line segment connecting them are mixtures of red and yellow</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="exercise-finding-a-point-on-a-parametric-line">Exercise: Finding a Point on a Parametric Line</h2>
+
+<p>Problem: Find the coordinates of a point 2/3 of the way from A=(2,3,4) to B=(5,9,1)</p>
+
+<p>–</p><h3 id="solution">Solution</h3>
+
+<ul>
+  <li>Since the point is 2/3 of the way from A to B, our parameter is 2/3 and our starting point is A.</li>
+  <li>Our vector v is (B-A).</li>
+</ul>
+
+<blockquote>
+  <p>v = B-A = (5-2, 9-3, 1-4) = (3,6,-3)</p>
+
+</blockquote>
+
+<ul>
+  <li>Now, we can substitute into our equation and solve</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(2/3)</td>
+      <td>= A+v(2/3)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (2,3,4) + (3,6,-3)(2/3)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (2,3,4) + (2,4,-2)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (4,7,2)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>So, the point 2/3 of the way from A to B has coordinates (4,7,2). Done!</li>
+</ul>
+
+<p>–</p><h3 id="solution-2">Solution 2</h3>
+
+<p>We could also use the mixture formulation: two parts B to one part A:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(2/3)</td>
+      <td>= A(1/3)+B(2/3)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (2,3,4)(1/3) + (5,9,1)(2/3)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (2/3,1,4/3) + (10/3,6,2/3)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= (4,7,2)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>This may seem weird at first, because we’re using a weight of 1/3 on A and a
+weight of 2/3 on B, but the point is closer to B, so the weight on B has to be
+greater.</p>
+
+<hr /><h2 id="exercise-color-mixing">Exercise: Color mixing</h2>
+
+<p>Problem: Suppose that vertex A is red (1,0,0) and vertex B is magenta (1,1,0).
+What is the color of the point that is 2/3 of the way from A to B?</p>
+
+<p>–</p><h3 id="solution-1">Solution</h3>
+
+<p>Solution: We can use the same mixture equation that we just used to find
+coordinates:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>P(2/3)</td>
+      <td>= A(1/3) + B(2/3)</td>
+    </tr>
+    <tr>
+      <td>P(2/3)</td>
+      <td>= (1,0,0)(1/3) + (1,1,0)(2/3)</td>
+    </tr>
+    <tr>
+      <td>P(2/3)</td>
+      <td>= (1,2/3,0)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Note</strong> if a problem calls for more than one line, each line gets its own
+parameter, such as r, s, or u. This makes sense because the parameters have
+meaning: t=0 means the initial point of the line, so s=0 would be the initial
+point of the other line.</p>
+
+<hr /><h2 id="exercise-placing-the-steeple-on-the-church">Exercise: Placing the Steeple on the Church</h2>
+
+<ul>
+  <li>Can we use this to place the steeple on top of the barn?</li>
+  <li>Suppose we know that the vertex at the front of the ridge is R = (15, 55, 0) and the “shoulder” of the barn is S = (0, 30, 0).</li>
+  <li>Suppose we want to compute the vertex that is part of the base of the steeple, B,
+    <ul>
+      <li>as a point one-fifth of the way down the roof from R to S.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>How can we do this? Working with a partner, compute the coordinates of B.
+(Don’t assume that the ridge angle is 90 degrees.)</p>
+
+<figure class="image stretch">
+  <img src="img/church-vertices.png" alt="church vertices with R, B, and S" />
+  <figcaption>church vertices with R, B, and S</figcaption>
+</figure>
+
+<p>–</p><h3 id="solution-2">Solution</h3>
+
+<table>
+  <tbody>
+    <tr>
+      <td>B</td>
+      <td>= (4/5)R + (1/5)S</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>= (4/5)<em>(15,55,0) + (1/5)</em>(0,30,0)</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>= (12,44,0) + (0,6,0)</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>= (12,50,0)</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="image stretch">
+  <img src="img/church-vertices.png" alt="church vertices with R, B, and S" />
+  <figcaption>church vertices with R, B, and S</figcaption>
+</figure>
+
+<hr /><h2 id="threejs-support-for-interpolation">Three.js Support for Interpolation</h2>
+
+<ul>
+  <li>Three.js has some useful functions for doing interpolation on <a href="http://threejs.org/docs/#api/math/Vector3"><code class="language-plaintext highlighter-rouge">Vector3</code></a> objects.</li>
+  <li>Suppose <code class="language-plaintext highlighter-rouge">v1</code>, <code class="language-plaintext highlighter-rouge">v2</code>, and <code class="language-plaintext highlighter-rouge">v3</code> are all <code class="language-plaintext highlighter-rouge">Vector3</code> objects:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">v1.add(v2)</code> adds vector <code class="language-plaintext highlighter-rouge">v2</code> to <code class="language-plaintext highlighter-rouge">v1</code></li>
+      <li><code class="language-plaintext highlighter-rouge">v1.addVectors(v2,v3)</code> sets <code class="language-plaintext highlighter-rouge">v1</code> to the sum <code class="language-plaintext highlighter-rouge">v2+v3</code></li>
+      <li><code class="language-plaintext highlighter-rouge">v1.multiplyScalar(s)</code> multiplies <code class="language-plaintext highlighter-rouge">v1</code> by a scalar <code class="language-plaintext highlighter-rouge">s</code></li>
+      <li><code class="language-plaintext highlighter-rouge">v1.sub(v2)</code> subtracts vector <code class="language-plaintext highlighter-rouge">v2</code> from <code class="language-plaintext highlighter-rouge">v1</code></li>
+      <li><code class="language-plaintext highlighter-rouge">v1.subVectors(v2,v3)</code> sets <code class="language-plaintext highlighter-rouge">v1</code> to the difference <code class="language-plaintext highlighter-rouge">v2-v3</code></li>
+      <li><code class="language-plaintext highlighter-rouge">v1.lerp(v2,theta)</code> moves <code class="language-plaintext highlighter-rouge">v1</code> towards <code class="language-plaintext highlighter-rouge">v2</code>, by a fraction θ, using linear interpolation</li>
+    </ul>
+  </li>
+  <li>Warning, these methods all modify the object
+    <ul>
+      <li>so if you want to compute a new vertex, it’s best to <code class="language-plaintext highlighter-rouge">.clone()</code> the vertex first.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="computing-with-threejs-interpolation">Computing with Three.js interpolation</h3>
+
+<ul>
+  <li>Here’s an example of computing a new point B, given a point A and a vector V,</li>
+  <li>and then computing the midpoint of the line segment from A to B</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">A</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">V</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">30</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">B</span> <span class="o">=</span> <span class="nx">A</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">B</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">V</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">B is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">B</span><span class="p">));</span>
+    <span class="kd">var</span> <span class="nx">Mid1</span> <span class="o">=</span> <span class="nx">A</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">Mid1</span><span class="p">.</span><span class="nf">lerp</span><span class="p">(</span><span class="nx">B</span><span class="p">,</span><span class="mf">0.5</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">midpoint is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">Mid1</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="computing-with-threejs-interpolation-1">Computing with Three.js interpolation</h3>
+
+<ul>
+  <li>Here’s another way to do the same thing</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">A</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">5</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">V</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">30</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">B</span> <span class="o">=</span> <span class="nx">A</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="kd">var</span> <span class="nx">Mid2</span> <span class="o">=</span> <span class="nx">A</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="kd">var</span> <span class="nx">Vhalf</span> <span class="o">=</span> <span class="nx">V</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">Vhalf</span><span class="p">.</span><span class="nf">multiplyScalar</span><span class="p">(</span><span class="mf">0.5</span><span class="p">);</span>
+    <span class="nx">Mid2</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">Vhalf</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">midpoint is also </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">Mid2</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="interpolating-the-steeple-coordinate-using-threejs">Interpolating the steeple coordinate using Three.js</h3>
+
+<ul>
+  <li>The code below carries out our earlier computation of the coordinates of the point B for the steeple, given the vertices R and S.</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">R</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="mi">55</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">S</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">30</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">Ans1</span> <span class="o">=</span> <span class="nx">S</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">Ans1</span><span class="p">.</span><span class="nf">lerp</span><span class="p">(</span><span class="nx">R</span><span class="p">,</span><span class="mf">0.8</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">Ans1 is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">Ans1</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="interpolating-the-steeple-coordinate-using-threejs-1">Interpolating the steeple coordinate using Three.js</h3>
+
+<ul>
+  <li>And another way</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">R</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="mi">55</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">S</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">30</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">V</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">();</span>
+    <span class="nx">V</span><span class="p">.</span><span class="nf">subVectors</span><span class="p">(</span><span class="nx">S</span><span class="p">,</span><span class="nx">R</span><span class="p">);</span>   <span class="c1">// vector down the roof</span>
+    <span class="nx">V</span><span class="p">.</span><span class="nf">multiplyScalar</span><span class="p">(</span><span class="mf">0.2</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">Ans2</span> <span class="o">=</span> <span class="nx">R</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">Ans2</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">V</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">Ans2 is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">Ans2</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="colors-interpolation-and-rgb">Colors, Interpolation and RGB</h3>
+
+<ul>
+  <li>RGB color is a three-dimensional system just like our 3D spatial coordinates.</li>
+  <li>Color interpolation works pretty much the same way as spatial interpolation.</li>
+  <li>Assuming the vertex S is cyan and R is red, what color is B?</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">cyan</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">red</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">mix</span> <span class="o">=</span> <span class="nx">cyan</span><span class="p">.</span><span class="nf">clone</span><span class="p">();</span>
+    <span class="nx">mix</span><span class="p">.</span><span class="nf">lerp</span><span class="p">(</span><span class="nx">red</span><span class="p">,</span><span class="mf">0.8</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">mix is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">mix</span><span class="p">));</span>
+</code></pre></div></div>
+
+<hr /><h2 id="parametric-equation-for-a-triangle">Parametric Equation for a Triangle</h2>
+
+<ul>
+  <li>Since a triangle is a 2D thing, the parametric equation for a triangle will have <em>two</em> parameters. One way to think about them is</li>
+  <li>the first parameter, say t, moves you along one side of the triangle, from vertex A to vertex B.
+    <ul>
+      <li>Let P(t) be that point along the AB edge of the triangle.</li>
+    </ul>
+  </li>
+  <li>The second parameter, say s, is the parameter of a line from vertex C to P(t).
+    <ul>
+      <li>That is, the endpoint of the second line is a moving target.</li>
+    </ul>
+  </li>
+  <li>The point Q(s,t) is a point in the triangle, on a line between C and P(t).</li>
+</ul>
+
+<p>–</p><h3 id="parametric-equation-for-a-triangle-1">Parametric equation for a triangle</h3>
+
+<table>
+  <tbody>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= C + (P(t) -C)s</td>
+    </tr>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= C + (P(t)s - Cs)</td>
+    </tr>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= [A(1-t) + B(t)]s + C(1-s)</td>
+    </tr>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= A(1-t)s + Bts + C(1-s)</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="image stretch">
+  <img src="../readings/images/param-triangle.png" alt="Lines to set up parametric equation of a triangle" />
+  <figcaption>Lines to set up parametric equation of a triangle</figcaption>
+</figure>
+
+<p>–</p><h3 id="choices">Choices</h3>
+
+<p>Notice that we have several choices:</p>
+
+<ul>
+  <li>The line from A to B could instead go from B to A.</li>
+  <li>Similarly, the line from C to P(t) could go from P(t) to C.</li>
+  <li>These yield equivalent equations
+    <ul>
+      <li>just as the equation of a line from A to B is equivalent to the equation of a line from B to A.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="parametric-triangle-as-a-weighted-sum">Parametric triangle as a weighted sum</h3>
+
+<blockquote>
+  <p>Q(s,t) = A(1-t)s + Bts + C(1-s)</p>
+</blockquote>
+
+<ul>
+  <li>This is a three-way mixture of the vertices.</li>
+  <li>Meaning a triangle is all points in the <em>convex sum</em> of the vertices.</li>
+  <li>A <em>convex sum</em> is a weighted sum of N things, where the weights all add up to 1.0:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>S</td>
+      <td>=  w1 A + w2 B + w3 C</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>= w1+w2+w3</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="parametric-triangle-as-weighted-sum">Parametric triangle as weighted sum</h3>
+
+<ul>
+  <li>Do the weights sum to 1 for</li>
+</ul>
+
+<blockquote>
+  <p>Q(s,t) = A(1-t)s + Bts + C(1-s)</p>
+</blockquote>
+
+<ul>
+  <li>Let’s see</li>
+</ul>
+
+<blockquote>
+  <p>(1-t)s+ts+(1-s)=1</p>
+</blockquote>
+
+<ul>
+  <li>Incidentally, the center of the triangle is where all the weights are equal: one-third.</li>
+</ul>
+
+<hr /><h2 id="example-equation-of-a-triangle-from-three-points">Example: Equation of a Triangle from Three Points</h2>
+
+<p>Suppose we have a triangle ABC whose vertices are:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>= (1,2,3)</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>= (2,4,1)</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>= (3,1,5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>We could write down the following equation for the triangle:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= A(1-t)s + B(t)s + C(1-s)</td>
+    </tr>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= (1,2,3)(1-t)s + (2,4,1)ts + (3,1,5)(1-s)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="example-equation-of-a-triangle-from-three-points-1">Example: Equation of a Triangle from Three Points</h3>
+
+<p>We could write down the following equation for the triangle:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= A(1-t)s + B(t)s + C(1-s)</td>
+    </tr>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= (1,2,3)(1-t)s + (2,4,1)ts + (3,1,5)(1-s)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Each coordinate separately is:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>x(s,t)</td>
+      <td>= (1-t)s + 2ts + 3(1-s)</td>
+    </tr>
+    <tr>
+      <td>y(s,t)</td>
+      <td>= 2(1-t)s + 4ts + (1-s)</td>
+    </tr>
+    <tr>
+      <td>z(s,t)</td>
+      <td>= 3(1-t)s + ts + 5(1-s)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="example-equation-of-a-triangle-from-three-points-2">Example: Equation of a Triangle from Three Points</h3>
+
+<p>We can simplify this algebraically to</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td>x(s,t)</td>
+      <td>= (1-t)s + 2ts + 3(1-s)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= s-ts+2ts+3-3s</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= ts-2s+3</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr>
+      <td>y(s,t)</td>
+      <td>= 2(1-t)s + 4ts + (1-s)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= 2s -2ts + 4ts + 1-s</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= 2ts + s + 1</td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr>
+      <td>z(s,t)</td>
+      <td>= 3(1-t)s + ts + 5(1-s)</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= 3s -3ts + ts + 5 - 5s</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>= -2ts -2s + 5</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="example-equation-of-a-triangle-from-three-points-3">Example: Equation of a Triangle from Three Points</h3>
+
+<ul>
+  <li>Suppose we have a point whose parameters with respect to that triangle are (0.5,0.5).</li>
+  <li>What does that mean?</li>
+  <li>It means that the point is halfway between C and the midpoint of AB.</li>
+  <li>The coordinates are:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>x(0.5,0.5)</td>
+      <td>= (0.5)(0.5)-2(0.5)+3 = 2.25</td>
+    </tr>
+    <tr>
+      <td>y(0.5,0.5)</td>
+      <td>= 2(1-0.5)0.5 + 4(0.5)(0.5) + (1-0.5) = 2</td>
+    </tr>
+    <tr>
+      <td>z(0.5,0.5)</td>
+      <td>= 3(1-0.5)0.5 + (0.5)(0.5) + 5(1-0.5) = 3.25</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>So the coordinates of Q(0.5,0.5) are (2.25,2,3.25).</li>
+</ul>
+
+<p>–</p><h3 id="equivalent-solution">Equivalent solution</h3>
+
+<ul>
+  <li>We can also think of computing Q(s,t) as a weighted sum of the triangles’ vertices:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>Q(s,t)</td>
+      <td>= A(1-t)s + B(t)s + C(1-s)</td>
+    </tr>
+    <tr>
+      <td>Q(0.5,0.5)</td>
+      <td>= A(1-0.5)(0.5) + B(0.5)(0.5) + C(1-0.5)</td>
+    </tr>
+    <tr>
+      <td>Q(0.5,0.5)</td>
+      <td>= A(0.25) + B(0.25) + C(0.5)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Then, to find the coordinates of Q(0.5,0.5), we just substitute the coordinates of ABC and calculate the weighted sum.</li>
+</ul>
+
+<hr /><h2 id="color-interpolation-in-a-triangle">Color Interpolation in a Triangle</h2>
+
+<ul>
+  <li>If the colors of the vertices are different, OpenGL interpolates them
+    <ul>
+      <li>using the same equations that we used for calculating coordinates.</li>
+    </ul>
+  </li>
+  <li>Suppose A is red (1,0,0), B is magenta (1,0,1), and C is yellow (1,1,0).</li>
+  <li>We can compute the color of the middle point, Q(0.5,0.5), as:</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>Q(0.5,0.5)</td>
+      <td>= A(0.25) + B(0.25) + C(0.5)</td>
+    </tr>
+    <tr>
+      <td>Q(0.5,0.5)</td>
+      <td>= (1,0,0)(0.25) + (1,0,1)(0.25) + (1,1,0)(0.5)</td>
+    </tr>
+    <tr>
+      <td>Q(0.5,0.5)</td>
+      <td>= (1,0.5,0.75)</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>The triangle as a whole looks like this:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/colorInterpolation.png" alt="A triangle with smooth interpolation" />
+  <figcaption>A triangle with smooth interpolation</figcaption>
+</figure>
+
+<p>–</p><h3 id="color-interpolation-in-threejs">Color Interpolation in Three.js</h3>
+
+<ol>
+  <li>The <code class="language-plaintext highlighter-rouge">THREE.Geometry()</code> object has a <code class="language-plaintext highlighter-rouge">vertexColors</code> property that is an <em>array</em> of colors.</li>
+  <li>Each <code class="language-plaintext highlighter-rouge">THREE.Face3()</code> object (an array of these is in the Geometry object) has a three-element array of colors, each of which is the color of the corresponding vertex of the face.</li>
+  <li>Using <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code>, we set the <code class="language-plaintext highlighter-rouge">vertexColors</code> property to <code class="language-plaintext highlighter-rouge">THREE.VertexColors</code>. The value of this property alerts Three.js that the vertices of a face (a triangle) could have different colors.</li>
+</ol>
+
+<p>–</p><h3 id="color-interpolation-rgb-triangle">Color interpolation RGB triangle</h3>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Triangle interpolation" src="https://codepen.io/asterix77/embed/jOPmVbR?height=600&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/jOPmVbR">Triangle interpolation</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="color-interpolation-two-triangles">Color interpolation two triangles</h3>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Triangle interpolation on a square" src="https://codepen.io/asterix77/embed/RwPVoaQ?height=600&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/RwPVoaQ">Triangle interpolation on a square</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="inconsistent-color-interpolation">Inconsistent color interpolation</h3>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Inconsistent triangle interpolation on a square" src="https://codepen.io/asterix77/embed/jOPmVro?height=600&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/jOPmVro">Inconsistent triangle interpolation on a square</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="inconsistent-color-interpolation-1">Inconsistent color interpolation</h3>
+
+<ul>
+  <li>Notice that at the lower right we have:
+    <ul>
+      <li>vertex B, coordinates (1,0,0), color THREE.ColorKeywords.lime</li>
+      <li>vertex B2, coordinates (1,0,0), color THREE.ColorKeywords.blue</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="exercise-colorful-stars">Exercise: Colorful Stars</h2>
+
+<ul>
+  <li>This <a href="https://codepen.io/asterix77/pen/poJWOMp?editors=1010">stars-start</a> pen contains a function <code class="language-plaintext highlighter-rouge">starGeometry()</code>
+    <ul>
+      <li>that creates and returns a <code class="language-plaintext highlighter-rouge">Three.Geometry</code> object for a three-pointed star.</li>
+    </ul>
+  </li>
+  <li>Let’s take a minute to understand that geometry.</li>
+</ul>
+
+<p>–</p><h3 id="exercise-colorful-stars-1">Exercise: Colorful Stars</h3>
+
+<ul>
+  <li>Modify this code to create a star that uses <em>color interpolation</em> of the triangular faces</li>
+  <li>and adds it to the scene.</li>
+  <li>Your result might look like this: <a href="https://codepen.io/asterix77/pen/xxGXavM?editors=1010">stars1</a></li>
+</ul>
+
+<p>Some tips:</p>
+
+<ul>
+  <li>The starting code includes an array of <code class="language-plaintext highlighter-rouge">THREE.Color</code> objects named <code class="language-plaintext highlighter-rouge">colors</code>. Feel free to change the colors to whatever you want!</li>
+  <li>When creating the material for the star using <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code>, add a second property to the input object (in addition to the <code class="language-plaintext highlighter-rouge">vertexColors</code> property) that tells Three.js to render both sides of the triangular faces: <code class="language-plaintext highlighter-rouge">side: THREE.DoubleSide</code></li>
+</ul>
+
+<p>–</p><h3 id="exercise-add-stars-to-the-scene">Exercise: Add stars to the scene</h3>
+
+<ul>
+  <li>Add six additional stars to the scene that each have a uniform color</li>
+  <li>and which are placed around the central star</li>
+  <li>Something like this: <a href="https://codepen.io/asterix77/pen/OJVxBPb?editors=1010">stars</a>.</li>
+</ul>
+
+<p>Some tips for this part:</p>
+
+<ul>
+  <li>Think about how this can be done with a loop</li>
+  <li>Use the same array of colors that you used for the central star</li>
+  <li>Recall that <code class="language-plaintext highlighter-rouge">position.set()</code> can be used to place a mesh at a desired location</li>
+  <li>Remember to adjust the bounding box supplied to <code class="language-plaintext highlighter-rouge">TW.cameraSetup()</code> to see the additional stars</li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

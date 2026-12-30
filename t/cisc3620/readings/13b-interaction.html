@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Interaction, part 2</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+  <link rel="stylesheet" href="../css/3620.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/t/cisc3620/readings/13b-interaction.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+  <script type="text/javascript" src="/js/feeds.js"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="interaction-part-2">Interaction, part 2</h1>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<h2 id="unit-camera-movement">Unit Camera Movement</h2>
+
+<p>Suppose that we are using the mouse and keyboard callbacks (we’ll combine the
+two soon). When the mouse is in the left half of the window, a key press or
+mouse click means “move to the left,” and similarly if the mouse is in the
+right half of the window. (In the gaming community, this sort of movement is
+known as <a href="https://en.wikipedia.org/wiki/Strafing_\(gaming\)">strafing</a>.) Also,
+if the mouse is in the upper half of the window, a key press or mouse click
+means “move up,” and similarly an action in the lower half means “move down.”
+Assuming (for the sake of simplicity), that the camera is facing down the $-Z$
+axis, how can we implement this sort of movement?</p>
+
+<p>First, we need to know how big the window is, so that we can know where the
+middle is. Let’s set up global variables to record this. These could be
+constants, but if we want to allow the user to reshape the window, we would
+set up a <em>reshape</em> event handler (another DOM event; we’ll leave that aside
+for now) that would modify these values if the window changes size.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">winWidth</span> <span class="o">=</span> <span class="mi">400</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">winHeight</span> <span class="o">=</span> <span class="mi">200</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Assume that the camera is set up using <code class="language-plaintext highlighter-rouge">at</code> and <code class="language-plaintext highlighter-rouge">eye</code> points, as we did back
+when we learned that API.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">eye</span> <span class="o">=</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(...);</span>
+    <span class="kd">var</span> <span class="nx">at</span>  <span class="o">=</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(...);</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>The callback code below uses a coding trick that some of you may not know.
+It’s the sometimes despised <a href="http://www.codeacademy.com/glossary/javascript/ternary-operator">ternary
+operator</a>.
+It’s a shorthand for a longer <code class="language-plaintext highlighter-rouge">if ... then .. else</code> block, and it returns a
+value. When used like this, it can replace 7-8 lines of code with just one.
+Here, the expression</p>
+</blockquote>
+
+<blockquote>
+  <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>x &gt; 0 ? +1 : -1
+</code></pre></div>  </div>
+</blockquote>
+
+<blockquote>
+  <p>means “if x is greater than zero, use +1 as the value, otherwise -1”</p>
+</blockquote>
+
+<p>Our callback function can then operate as shown below. Note how this enforces
+our assumption that the camera is always facing parallel to $-Z$.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">onMouseClick</span> <span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+        <span class="p">...</span> <span class="c1">// compute (cx,cy)</span>
+        <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="nx">cx</span> <span class="o">-</span> <span class="nx">winWidth</span><span class="o">/</span><span class="mi">2</span>
+        <span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="nx">winHeight</span><span class="o">/</span><span class="mi">2</span> <span class="o">-</span> <span class="nx">cy</span><span class="p">;</span>
+        <span class="nf">moveX</span><span class="p">(</span> <span class="nx">x</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">?</span> <span class="o">+</span><span class="mi">1</span> <span class="p">:</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+        <span class="nf">moveY</span><span class="p">(</span> <span class="nx">y</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="p">?</span> <span class="o">+</span><span class="mi">1</span> <span class="p">:</span> <span class="o">-</span> <span class="mi">1</span><span class="p">);</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+    <span class="p">}</span>
+    
+    <span class="kd">function</span> <span class="nf">moveX</span> <span class="p">(</span><span class="nx">amount</span><span class="p">)</span> <span class="p">{</span>
+         <span class="nx">eye</span><span class="p">.</span><span class="nf">translateX</span><span class="p">(</span><span class="nx">amount</span><span class="p">);</span>
+         <span class="nx">at</span><span class="p">.</span><span class="nf">translateX</span><span class="p">(</span><span class="nx">amount</span><span class="p">);</span>
+    <span class="p">}</span>
+        
+    <span class="kd">function</span> <span class="nf">moveZ</span> <span class="p">(</span><span class="nx">amount</span><span class="p">)</span> <span class="p">{</span>
+         <span class="nx">eye</span><span class="p">.</span><span class="nf">translateZ</span><span class="p">(</span><span class="nx">amount</span><span class="p">);</span>
+         <span class="nx">at</span><span class="p">.</span><span class="nf">translateZ</span><span class="p">(</span><span class="nx">amount</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Let’s focus on the first two lines of the callback function. Essentially what
+we’re doing is mapping to a coordinate system where (0,0) is in the center of
+the window, $x$ increases to the right and $y$ increases up (whew!). This
+easily divides the window into the four signed quadrants that we’re used to.
+See this figure:</p>
+
+<figure class="image ">
+  <img src="images/mouse-coords-center.png" alt="Moues coordinates with (0,0) in the center" />
+  <figcaption>Moues coordinates with (0,0) in the center</figcaption>
+</figure>
+
+<p>We can map the mouse coordinates to a coordinate system where the center is
+(0,0) and the $x$ coordinate can range from negative half the window width
+(-WW/2) to positive half the window width (WW/2), and similarly the $y$
+coordinate ranges from negative half the window height (-WH/2) to positive
+half the window height (WH/2).</p>
+
+<p>The rest of the callback is straightforward.</p>
+
+<h2 id="proportional-camera-movement">Proportional Camera Movement</h2>
+
+<p>In the previous section, we’re throwing away a lot of information when we just
+use the <em>sign</em> of the mouse coordinates. Why not move the camera a lot if the
+mouse click is far from the center, but only a little if it is close to the
+center? That is, we could make the amount of movement <em>proportional</em> to the
+distance from the center. Now our mouse is becoming useful. Building on the
+ideas from the previous section, our coding is fairly straightforward.</p>
+
+<p>Recall that the maximum absolute value of the mouse coordinates is half the
+window width or height. If someone clicks at the extreme edge and we want that
+to result in, say, the camera moving by <code class="language-plaintext highlighter-rouge">maxX</code> or <code class="language-plaintext highlighter-rouge">maxY</code> units, we can arrange
+for that with a straightforward mathematical mapping. We first map the $x$ and
+$y$ coordinates onto the range [-1,1] by dividing by their maximum value.
+Then, multiply that by the largest amount we would want to move. (Call that
+the <code class="language-plaintext highlighter-rouge">xSpeed</code> and <code class="language-plaintext highlighter-rouge">ySpeed</code>.)</p>
+
+<p>The JavaScript code is as follows:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">xSpeed</span> <span class="o">=</span> <span class="mf">3.0</span><span class="p">;</span>   <span class="c1">// just an example</span>
+    <span class="kd">var</span> <span class="nx">ySpeed</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">;</span>   <span class="c1">// just an example</span>
+    
+    <span class="kd">function</span> <span class="nf">onMouseClick</span> <span class="p">(</span><span class="nx">event</span><span class="p">)</span> <span class="p">{</span>
+        <span class="p">...</span> <span class="c1">// compute (cx,cy)</span>
+        <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="nx">cx</span> <span class="o">-</span> <span class="nx">winWidth</span><span class="o">/</span><span class="mi">2</span>
+        <span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="nx">winHeight</span><span class="o">/</span><span class="mi">2</span> <span class="o">-</span> <span class="nx">cy</span><span class="p">;</span>
+    
+        <span class="nf">moveX</span><span class="p">(</span><span class="nx">xSpeed</span> <span class="o">*</span> <span class="nx">x</span><span class="o">/</span><span class="p">(</span><span class="nx">winWidth</span><span class="o">/</span><span class="mi">2</span><span class="p">));</span>
+        <span class="nf">moveY</span><span class="p">(</span><span class="nx">ySpeed</span> <span class="o">*</span> <span class="nx">y</span><span class="o">/</span><span class="p">(</span><span class="nx">winHeight</span><span class="o">/</span><span class="mi">2</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>Oh, that’s so much better! We even avoid the ternary operator.</p>
+
+<p>Thus, if the user clicks in the middle of the lower right quadrant (the $+-$
+quadrant), $x$ will have a value of $+0.5$ and $y$ will have a value of
+$-0.5$, and so <code class="language-plaintext highlighter-rouge">moveX</code> will be invoked with 1.5 and <code class="language-plaintext highlighter-rouge">moveY</code> with -2.0.</p>
+
+<p>Of course, we’re not limited to a linear proportionality function. If, for
+example, we used a quadratic function of the distance, mouse clicks near the
+center could result in slow, fine movements, while clicks far from the center
+could result in quick, big movements. This could be useful in some
+applications.</p>
+
+<h2 id="picking-and-projection">Picking and Projection</h2>
+
+<p>So far, our interaction has been only to move the camera, but suppose we want
+to interact with the objects in the scene. For example, we want to click on a
+vertex and operate on it (move, delete, inspect, or copy it, or whatever). The
+notion of “clicking” on a vertex is the crucial part, and is technically known
+as <em>picking</em> , because we must pick one vertex out of the many vertices in our
+scene. Once a vertex is picked, we can then operate on it. We can also imagine
+picking line segments, polygons, whole objects or whatever. For now, let’s
+imagine we want to pick a vertex.</p>
+
+<p>Picking is hard because the mouse location is given in window coordinates,
+which are in a 2D coordinate system, no matter how we translate and scale the
+coordinate system. The objects we want to pick are in our scene, in world
+coordinates. What connects these two coordinate systems? <em>Projection</em>. The 3D
+scene is projected to 2D window coordinates when it is rendered.</p>
+
+<p>Actually, the projection is first to <em>normalized device coordinates</em> or NDC.
+NDC has the x, y, and z coordinates range over [-1,1].</p>
+
+<p>You might wonder about the existence of the z coordinate. Since we’ve
+projected from 3D to 2D, aren’t all the z values the same? Actually, the
+projection process retains the information about how far the point is by
+retaining the z coordinate. The view plane (the <em>near</em> plane) corresponds to
+an NDC z coordinate of -1, and the <em>far</em> plane to an NDC z coordinate of +1.</p>
+
+<p>The NDC coordinates are important because OpenGL will allow us to <em>unproject</em>
+a location. To <em>unproject</em> is the reverse of the <em>projection</em> operation. Since
+projecting takes a point in 3D and determines the 2D point (on the image
+plane) it projects to, the <em>unproject</em> operation goes from 2D to 3D, finding a
+point in the view volume that projects to that 2D point.</p>
+
+<p>Obviously, unprojecting an (x,y) location (say, the location of a mouse click)
+is an under-determined problem, since every point along a whole line from the
+<em>near</em> plane to the <em>far</em> plane projects to that point. However, we can
+unproject an (x,y,z) location on the image plane to a point in the view
+volume. That z value is one we can specify in our code, rather than derive it
+from the mouse click location.</p>
+
+<p>Suppose we take our mouse click, (mx,my), and unproject two points, one using
+z=0, corresponding to the <em>near</em> plane, and one using z=1, corresponding to
+the <em>far</em> plane. (At some point, the API changed from NDC to something similar
+but with z in [0,1].)</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">projector</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Projector</span><span class="p">();</span>
+    <span class="kd">var</span> <span class="nx">camera</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PerspectiveCamera</span><span class="p">(...);</span>
+    
+    <span class="kd">function</span> <span class="nf">pick</span> <span class="p">(</span><span class="nx">mx</span><span class="p">,</span><span class="nx">my</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">clickPositionNear</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span> <span class="nx">mx</span><span class="p">,</span> <span class="nx">my</span><span class="p">,</span> <span class="mi">0</span> <span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">clickPositionFar</span>  <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span> <span class="nx">mx</span><span class="p">,</span> <span class="nx">my</span><span class="p">,</span> <span class="mi">1</span> <span class="p">);</span>
+        <span class="nx">projector</span><span class="p">.</span><span class="nf">unprojectVector</span><span class="p">(</span><span class="nx">clickPositionNear</span><span class="p">,</span> <span class="nx">camera</span><span class="p">);</span>
+        <span class="nx">projector</span><span class="p">.</span><span class="nf">unprojectVector</span><span class="p">(</span><span class="nx">clickPositionFar</span><span class="p">,</span> <span class="nx">camera</span><span class="p">);</span>
+        <span class="p">...</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>What this does is take the mouse click location, (mx,my), and find one point
+on the near plane and another on the far plane. The Three.js <code class="language-plaintext highlighter-rouge">Projector</code>
+object’s <code class="language-plaintext highlighter-rouge">unprojectVector()</code> method <em>modifies</em> the first argument to unproject
+it using the given camera.</p>
+
+<p>Thought question: If we drew a line between those two unprojected points, what
+would we see? Here’s a demo that does exactly that:</p>
+
+<p><a href="../demos/Interaction/click.html">click</a></p>
+
+<h2 id="ray-intersection">Ray Intersection</h2>
+
+<p>Our next step in picking is to take the line between those two points, and
+<em>intersect</em> that line with all the objects in the scene. The Three.js library
+has a <code class="language-plaintext highlighter-rouge">Raycaster</code> object that has a method that will take a point and a vector
+and intersect it with a set of objects. It returns a list of all the objects
+that the ray intersects, sorted in order of distance from the given point, so
+the first element of the returned list is, presumably, the object we want to
+pick.</p>
+
+<p>The Three.js library comes with an example that demonstrates this very nicely:</p>
+
+<p><a href="https://threejs.org/examples/webgl_interactive_cubes.html">Three.js Interactive Cubes</a></p>
+
+<p>You’re encouraged to look at the code for that example.</p>
+
+<p>The example that allows you to click to create points and click-and-drag to
+move them employs all of these techniques:</p>
+
+<p><a href="../demos/Interaction/drawMoveablePoints-v2.html">draw moveable points with shift+click</a></p>
+
+<h2 id="event-bubbling">Event Bubbling</h2>
+
+<p>In this reading, we’ve always bound the listeners to the <code class="language-plaintext highlighter-rouge">document</code>, but if
+your graphics application is running in a canvas on a larger page that has
+other things going on, you might bind the listener to some parent of the
+canvas instead. An issue that can arise is that the other applications may
+also bind the <code class="language-plaintext highlighter-rouge">document</code> and then <em>both</em> event handlers might get invoked.
+This is called <em>event bubbling</em>. If you want to learn more, you might start
+with the <a href="http://www.quirksmode.org/js/events_order.html">Quirk Mode page on Event
+Bubbling</a>. There are, of
+course, other explanations on the web as well.</p>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/interaction-2.html">https://cs.wellesley.edu/~cs307/readings/interaction-2.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

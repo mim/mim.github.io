@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>The Instance Transform</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="//code.jquery.com/jquery-3.0.0.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/dat.gui.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/three.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/tw.js"></script>
+                
+                <script type="text/javascript" src="../libs/OrbitControls.js"></script>
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+                <script type="text/javascript" src="../js/google-code-prettify/prettify.js"></script>
+                
+                <script type="text/javascript" src="../js/custom.js"></script>
+                
+                <script type="text/javascript" src="../js/307.js"></script>
+                
+                <script type="text/javascript" src="../js/activities.js"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="the-instance-transform">The Instance Transform</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/04-instance-transform.html">this CS 307 reading</a> and <a href="https://cs.wellesley.edu/~cs307/lectures/04.html">this CS 307 lecture</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>The Instance Transform</li>
+  <li>Built-in Three.js Objects, Polygonal Approximation</li>
+  <li>Bounding Boxes, Reference Points: Scene</li>
+  <li>Placing Instances: Barn instance transforms</li>
+  <li>Demo: Positioning/Translation, Rotation, Scaling</li>
+  <li>Absolute versus Relative</li>
+  <li>Coordinate Systems</li>
+  <li>Exercises: Building a Town, With tree, With snowman,</li>
+  <li>Exercise: Building Our Own Luxo Lamp</li>
+</ul>
+
+<hr /><h2 id="overview">Overview</h2>
+
+<ul>
+  <li>Three.js built-in objects are convenient, use them when possible
+    <ul>
+      <li>But use enough polygons to approximate smooth curves</li>
+    </ul>
+  </li>
+  <li>Every object has a reference point: its origin</li>
+  <li>There are three instance transformations:
+    <ul>
+      <li>scaling, rotation, translation</li>
+    </ul>
+  </li>
+  <li>These transformations change the object’s coordinates relative to the global coordinates</li>
+  <li>There are relative versions of instance transformations as well</li>
+</ul>
+
+<hr /><h2 id="the-instance-transform-1">The Instance Transform</h2>
+
+<ul>
+  <li>So far, we’ve been building objects out of vertices and triangles.
+    <ul>
+      <li>Effective, but slow and painful.</li>
+    </ul>
+  </li>
+  <li>Today we’ll learn about the instance transform, which will make it much easier to work with higher-level objects, from teapots to teddy bears.</li>
+</ul>
+
+<hr /><h2 id="built-in-threejs-objects">Built-in Three.js Objects</h2>
+
+<ul>
+  <li>Three.js has many classes to create different kinds of Geometry objects.</li>
+  <li>See the geometry section of the <a href="http://threejs.org/docs">documentation</a></li>
+  <li>We’ll be working a lot with:
+    <ul>
+      <li><a href="http://threejs.org/docs/#api/geometries/BoxGeometry">BoxGeometry</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/SphereGeometry">SphereGeometry</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/PlaneGeometry">PlaneGeometry</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/CylinderGeometry">CylinderGeometry</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/ConeGeometry">ConeGeometry</a></li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="demo-plane-box-and-sphere">Demo: Plane, Box, and Sphere</h3>
+
+<iframe height="598" style="width: 100%;" scrolling="no" title="Plane, box, sphere" src="https://codepen.io/asterix77/embed/rNVMqpv?height=598&amp;theme-id=default&amp;default-tab=html,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/rNVMqpv">Plane, box, sphere</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="demo-plane-box-and-sphere-1">Demo: Plane, Box, and Sphere</h3>
+
+<ul>
+  <li>The arguments to <code class="language-plaintext highlighter-rouge">THREE.BoxGeometry()</code> are width, height and depth.</li>
+  <li>The arguments to <code class="language-plaintext highlighter-rouge">THREE.PlaneGeometry()</code> are the width and height</li>
+  <li>The argument to <code class="language-plaintext highlighter-rouge">THREE.SphereGeometry()</code> is the radius</li>
+  <li>Where is the origin and how are the axes arranged?</li>
+</ul>
+
+<hr /><h2 id="demo-polygonal-approximation">Demo: Polygonal Approximation</h2>
+
+<ul>
+  <li>Spheres have two more arguments (and then some) called <code class="language-plaintext highlighter-rouge">widthSegments</code> and
+<code class="language-plaintext highlighter-rouge">heightSegments</code></li>
+  <li>We need them because these curved surfaces are rendered with <strong>polygonal approximations</strong>.</li>
+  <li>Consider a circle. How would you approximate a circle with a 360-sided polygon? 36-sided? 4-sided?</li>
+</ul>
+
+<p>–</p><h3 id="demo-polygonal-approximation-1">Demo: Polygonal Approximation</h3>
+
+<iframe height="598" style="width: 100%;" scrolling="no" title="Polygonal sphere" src="https://codepen.io/asterix77/embed/rNVMqJK?height=598&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/rNVMqJK">Polygonal sphere</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="demo-polygonal-approximation-2">Demo: Polygonal Approximation</h3>
+
+<ul>
+  <li>The demo starts with 8 <code class="language-plaintext highlighter-rouge">widthSegments</code>, i.e., segments around the poles, like <em>longitude</em></li>
+  <li>It has 3 <code class="language-plaintext highlighter-rouge">heightSegments</code>, like <em>latitude</em></li>
+  <li>Polygonal approximations work pretty well, especially for interiors
+    <ul>
+      <li>less well for silhouettes</li>
+    </ul>
+  </li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../readings/images/sphere-from-z.png" alt="sphere from +Z" /></td>
+      <td><img src="../readings/images/sphere-from-x.png" alt="sphere from +X" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr /><h2 id="bounding-boxes-reference-points-scene">Bounding Boxes, Reference Points: Scene</h2>
+
+<p>We learned this earlier, but just to re-cap:</p>
+
+<ul>
+  <li>The <code class="language-plaintext highlighter-rouge">TW.cameraSetup()</code> function tells TW the information it needs to set up a camera.</li>
+  <li>Its third argument is an object with six properties:
+    <ul>
+      <li>the minimum and maximum x, y and z coordinates, for the <em>entire scene</em>:</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">scene_bounding_box</span> <span class="o">=</span> <span class="p">{</span> <span class="na">minx</span><span class="p">:</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="na">maxx</span><span class="p">:</span> <span class="o">+</span><span class="mi">100</span><span class="p">,</span>
+                           <span class="na">miny</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="na">maxy</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span>
+                           <span class="na">minz</span><span class="p">:</span> <span class="o">-</span><span class="mi">25</span><span class="p">,</span> <span class="na">maxz</span><span class="p">:</span> <span class="mi">100</span> <span class="p">};</span>
+
+<span class="nx">TW</span><span class="p">.</span><span class="nf">cameraSetup</span><span class="p">(</span><span class="nx">renderer</span><span class="p">,</span> <span class="nx">scene</span><span class="p">,</span> <span class="nx">scene_bounding_box</span><span class="p">);</span>
+</code></pre></div></div>
+<ul>
+  <li>TW sets up the camera so the whole bounding box is visible</li>
+  <li>Press the “b” key to show the bounding box in our demos</li>
+</ul>
+
+<p>–</p><h3 id="reference-points-objects">Reference Points: Objects</h3>
+
+<ul>
+  <li>Where is each of these objects, exactly?</li>
+  <li>An object occupies a collection of points
+    <ul>
+      <li>but we want to have a <strong>single point</strong> as the location of the object.</li>
+    </ul>
+  </li>
+  <li>We will call that the <strong>reference point</strong> of the object
+    <ul>
+      <li>or the object’s <strong>origin</strong>.</li>
+    </ul>
+  </li>
+  <li>For example, the origin for the barn is its lower left front corner
+    <ul>
+      <li>For the <code class="language-plaintext highlighter-rouge">THREE.BoxGeometry</code> object, the handle is the center of the box</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="bounding-boxes-objects">Bounding Boxes: Objects</h3>
+
+<ul>
+  <li>How big is each object, exactly?
+    <ul>
+      <li>if you want to stack two on top of each other, or place them next to each other</li>
+    </ul>
+  </li>
+  <li>We can use bounding boxes for objects too (not just scenes)</li>
+  <li>Defined the same as the scene bounding box, but used for different <em>purposes</em></li>
+</ul>
+
+<p>–</p><h3 id="bounding-boxes-objects-1">Bounding Boxes: Objects</h3>
+
+<ul>
+  <li>Let’s look again at our example of the <a href="https://codepen.io/asterix77/pen/jOPNaVZ">Three.js box</a></li>
+  <li>Where is the box? What is its bounding box?
+    <ul>
+      <li>Use the “a” and “b” keys to figure it out</li>
+    </ul>
+  </li>
+</ul>
+
+<iframe height="501" style="width: 100%;" scrolling="no" title="Box Demo" src="https://codepen.io/asterix77/embed/jOPNaVZ?height=501&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/jOPNaVZ">Box Demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="placing-instances-barn-instance-transforms">Placing Instances: Barn instance transforms</h2>
+
+<iframe height="601" style="width: 100%;" scrolling="no" title="Barn instance transforms" src="https://codepen.io/asterix77/embed/qBdaJKw?height=601&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/qBdaJKw">Barn instance transforms</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="barn-instance-transforms">Barn instance transforms</h3>
+
+<p>The barn instance has three kinds of state:</p>
+
+<ul>
+  <li><em>Position</em> : <code class="language-plaintext highlighter-rouge">THREE.Vector3</code> object with x, y, and z components
+    <ul>
+      <li>Place the <em>origin</em> of the barn at that location in the scene.</li>
+    </ul>
+  </li>
+  <li><em>Rotation</em> : <code class="language-plaintext highlighter-rouge">THREE.Euler</code> object
+    <ul>
+      <li>first rotates the object by some angle about <em>its</em> X axis,</li>
+      <li>then by some angle about <em>its</em> Y axis,</li>
+      <li>then by some angle about <em>its</em> Z axis.</li>
+      <li>(You can also change the order of the rotations if you wish; I’ve rarely found that necessary.)</li>
+    </ul>
+  </li>
+  <li><em>Scale</em> : <code class="language-plaintext highlighter-rouge">THREE.Vector3</code> object that indicates the scaling of the barn along its X, Y, and Z axes.</li>
+</ul>
+
+<p>–</p><h3 id="order-of-operations">Order of operations</h3>
+
+<ul>
+  <li>Let’s think about the <em>order</em> of these operations</li>
+  <li>Does the scaling happen in the object’s local coordinates or the global scene coordinates?
+    <ul>
+      <li>The rotation?</li>
+      <li>The positioning?</li>
+    </ul>
+  </li>
+  <li>How can we figure this out?
+    <ul>
+      <li>What would be different if we scaled and then positioned vs positioned and then scaled?</li>
+      <li>What would be different for scaling and rotation?</li>
+      <li>What would be different for rotation and positioning?</li>
+    </ul>
+  </li>
+  <li>What order do we want them to happen in?</li>
+</ul>
+
+<p>–</p><h3 id="order-of-rotations-example">Order of rotations example</h3>
+
+<p><a href="https://www.researchgate.net/publication/280044416_Neural_encoding_of_large-scale_three-dimensional_space-properties_and_constraints">Jeffery, et al (2015)</a></p>
+
+<figure class="image stretch">
+  <img src="https://www.researchgate.net/profile/Jonathan_Wilson14/publication/280044416/figure/fig2/AS:267399035355138@1440764306843/Non-commutativity-of-rotations-in-three-dimensions-showing-that-the-same-set-of_W640.jpg" alt="Different final orientations of an object after the same three rotations are applied in different orders. Note that these rotations are relative to the object's local frame of reference. The same effect holds for rotations about fixed global axes." />
+  <figcaption>Different final orientations of an object after the same three rotations are applied in different orders. Note that these rotations are relative to the object's local frame of reference. The same effect holds for rotations about fixed global axes.</figcaption>
+</figure>
+
+<hr /><h2 id="demo-positioningtranslation">Demo: Positioning/Translation</h2>
+
+<ul>
+  <li>Positioning an instance as drawing it in a coordinate system where the <em>origin</em> has moved
+    <ul>
+      <li>relative to the scene origin.</li>
+    </ul>
+  </li>
+  <li>None of the vertices needs to be changed, they are just <em>transformed</em>.</li>
+  <li>We’ll look more at the mathematics of this in a future lecture</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/blocks2_new.png" alt="two blocks, the green translated relative to the red" />
+  <figcaption>two blocks, the green translated relative to the red</figcaption>
+</figure>
+
+<p>–</p><h3 id="demo-positioningtranslation-1">Demo: Positioning/Translation</h3>
+
+<ul>
+  <li>In this demo we have two barns and position one of them</li>
+  <li>We view the scene from above (along the y-axis)</li>
+</ul>
+
+<iframe height="498" style="width: 100%;" scrolling="no" title="Translation demo" src="https://codepen.io/asterix77/embed/OJVRaVm?height=498&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/OJVRaVm">Translation demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="demo-positioningtranslation-2">Demo: Positioning/Translation</h3>
+
+<ul>
+  <li>The red barn is drawn at the origin;
+    <ul>
+      <li>its origin coincides with the scene origin</li>
+    </ul>
+  </li>
+  <li>The green barn is drawn such that its origin (its front left corner) is at the specified position.</li>
+</ul>
+
+<hr /><h2 id="demo-rotation">Demo: Rotation</h2>
+
+<ul>
+  <li>Rotation works similarly to positioning
+    <ul>
+      <li>except that you set the three angles that you want to rotate the object by.</li>
+    </ul>
+  </li>
+  <li>In this demo, the green barn is drawn in a coordinate system that is
+rotated by 30 degrees around the Y axis of the barn</li>
+  <li>The result, in wireframe from above, looks like</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/blocks3_new.png" alt="two blocks, the green translated and rotated" />
+  <figcaption>two blocks, the green translated and rotated</figcaption>
+</figure>
+
+<p>–</p><h3 id="demo-rotation-1">Demo: Rotation</h3>
+
+<p>Here is a demo</p>
+
+<iframe height="504" style="width: 100%;" scrolling="no" title="Rotation demo" src="https://codepen.io/asterix77/embed/OJVRayg?height=504&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/OJVRayg">Rotation demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="rotation-details">Rotation details</h3>
+
+<ul>
+  <li>Note that the rotations are in <em>radians</em>.</li>
+  <li>So, if you want to rotate something by a quarter turn around the x axis, use one of the following:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">obj.rotation.x = Math.PI/2</code></li>
+      <li><code class="language-plaintext highlighter-rouge">obj.rotation.x = THREE.Math.degToRad(90)</code></li>
+      <li><code class="language-plaintext highlighter-rouge">obj.rotation.x = TW.degrees2radians(90)</code></li>
+    </ul>
+  </li>
+  <li>Also, the direction of rotations is crucial, use the right hand rule again
+    <ul>
+      <li>If your right thumb points along the axis of rotation</li>
+      <li>Positive angles go in the direction of your fingers</li>
+      <li>Which way is a positive angle for rotation about the (positive) z-axis? x-axis?</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="demo-scaling">Demo: Scaling</h2>
+
+<ul>
+  <li>Finally, we can scale the geometry system</li>
+  <li>Typically, this is just a positive multiple
+    <ul>
+      <li>but by multiplying by a negative value, you can flip an object around</li>
+    </ul>
+  </li>
+  <li>Here, we translate, rotate, and then double the size of the green barn:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/blocks4_new.png" alt="two blocks, the green translated, rotated, and scaled" />
+  <figcaption>two blocks, the green translated, rotated, and scaled</figcaption>
+</figure>
+
+<p>–</p><h3 id="demo-scaling-1">Demo: Scaling</h3>
+
+<iframe height="501" style="width: 100%;" scrolling="no" title="Scaling demo" src="https://codepen.io/asterix77/embed/XWbjymG?height=501&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/XWbjymG">Scaling demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="demo-blocks-many-consistent-instance-transforms">Demo: Blocks (many consistent instance transforms)</h2>
+
+<iframe height="601" style="width: 100%;" scrolling="no" title="Blocks" src="https://codepen.io/asterix77/embed/MWwjzKP?height=601&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/MWwjzKP">Blocks</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="absolute-versus-relative">Absolute versus Relative</h2>
+
+<ul>
+  <li>The three properties we’ve been looking at so far are “absolute”
+    <ul>
+      <li>We specify the value we want, regardless of the current value</li>
+    </ul>
+  </li>
+  <li>Suppose we wanted to “modify” the current value.
+    <ul>
+      <li>For example, to move a block over by a bit, we could do the following:
+        <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nx">box</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nx">x</span> <span class="o">+=</span> <span class="mi">2</span><span class="p">;</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+  <li>The <code class="language-plaintext highlighter-rouge">position</code> property is a <code class="language-plaintext highlighter-rouge">THREE.Vector3</code>, which has properties x, y, and z
+    <ul>
+      <li>that we can look at and modify</li>
+    </ul>
+  </li>
+  <li>There are convenience methods to do this for us:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>  <span class="nx">box</span><span class="p">.</span><span class="nf">translateX</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>–</p><h3 id="relative-translation">Relative translation</h3>
+
+<ul>
+  <li>There is an even more general method:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">dir</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">);</span>
+<span class="nx">dir</span><span class="p">.</span><span class="nf">normalize</span><span class="p">();</span>
+<span class="nx">box</span><span class="p">.</span><span class="nf">translateOnAxis</span><span class="p">(</span><span class="nx">dir</span><span class="p">,</span><span class="nx">dist</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>This moves the box by some distance in the specified direction.
+    <ul>
+      <li>This can be very useful when animating a scene.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="rotation-about-an-arbitrary-axis">Rotation about an arbitrary axis</h3>
+
+<ul>
+  <li>Similarly, you can change the rotation of an object:
+    <div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">axis</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">);</span>
+<span class="nx">axis</span><span class="p">.</span><span class="nf">normalize</span><span class="p">();</span>
+<span class="nx">box</span><span class="p">.</span><span class="nf">rotateOnAxis</span><span class="p">(</span><span class="nx">axis</span><span class="p">,</span><span class="nx">radians</span><span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+  <li>This rotates the object around the given axis by some number of radians.</li>
+  <li>Again, this can be very useful for animations
+    <ul>
+      <li>where you want to rotate the box by some amount every frame</li>
+      <li>say because it’s tumbling as it falls.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="coordinate-systems">Coordinate Systems</h2>
+
+<ul>
+  <li>Remember: the initial coordinate system has the z-axis coming out of the screen
+    <ul>
+      <li>You can modify this by setting the position, rotation, and scaling of the <code class="language-plaintext highlighter-rouge">Scene</code> object.</li>
+    </ul>
+  </li>
+  <li>When you translate, rotate, or scale an object
+    <ul>
+      <li>You change the coordinate system for all subsequent operations within that object</li>
+      <li>E.g., the vertex (2,3,4) means something different as a result.</li>
+    </ul>
+  </li>
+  <li>We haven’t looked at <em>nested</em> objects yet, but will soon.
+    <ul>
+      <li>Keep this in mind.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="coordinate-systems-1">Coordinate Systems</h3>
+
+<ul>
+  <li><em>However,</em> translation, rotation and scale are <strong>affine</strong> transformations</li>
+  <li>Which means that lines stay lines and planes stay planes.</li>
+  <li>Therefore, to transform a line, you transform the endpoints and draw the line between the transformed endpoints.</li>
+  <li>Which means that you can define your object in a coordinate system that is <em>convenient,</em> then use
+affine transformations to place it in the scene.</li>
+  <li>In simple cases, we can usually place the object we want by setting the
+<code class="language-plaintext highlighter-rouge">position</code>, <code class="language-plaintext highlighter-rouge">rotation</code> and <code class="language-plaintext highlighter-rouge">scale</code>.</li>
+</ul>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>Three.js built-in objects are convenient, use them when possible
+    <ul>
+      <li>But use enough polygons to approximate smooth curves</li>
+    </ul>
+  </li>
+  <li>Every object has a reference point: its origin</li>
+  <li>There are three instance transformations:
+    <ul>
+      <li>scaling, rotation, translation</li>
+    </ul>
+  </li>
+  <li>These transformations change the object’s coordinates relative to the global coordinates</li>
+  <li>There are relative versions of instance transformations as well</li>
+</ul>
+
+<hr /><h2 id="exercise-building-a-town">Exercise: Building a Town</h2>
+
+<p>Build a “town” consisting of just three houses. Here’s the layout of the town:</p>
+
+<figure class="image stretch">
+  <img src="img/town1.png" alt="town with three houses around central area" />
+  <figcaption>town with three houses around central area</figcaption>
+</figure>
+
+<p>–</p><h3 id="exercise-building-a-town-1">Exercise: Building a Town</h3>
+
+<p>Here’s an initial <a href="https://codepen.io/asterix77/pen/WNvGyYE?editors=1010">town0</a> to get you started</p>
+
+<ol>
+  <li>Figure out your scene’s bounding box</li>
+  <li>Place the first house. Remember the following functions used in the <a href="../demos/Early/barn-ex.html">barn example</a>: 
+    * <code class="language-plaintext highlighter-rouge">TW.createBarn(w,h,d)</code>
+    * <code class="language-plaintext highlighter-rouge">TW.createMesh(geom)</code></li>
+  <li>Place two more houses</li>
+</ol>
+
+<p>Your finished town might look like <a href="https://codepen.io/asterix77/pen/rNVMKoq?editors=1010">town1</a></p>
+
+<hr /><h2 id="exercise-town-with-tree">Exercise: Town with tree</h2>
+
+<p>Add a tree to the scene.</p>
+
+<ul>
+  <li>A tree can just be a green cone coming up from the ground.</li>
+  <li>You can use the <a href="https://threejs.org/docs/#api/geometries/ConeGeometry"><code class="language-plaintext highlighter-rouge">THREE.ConeGeometry</code></a>
+to create a cone.
+    <ul>
+      <li>The trick is to get the dimensions and positioning right.</li>
+    </ul>
+  </li>
+  <li>Also recall that <a href="https://threejs.org/docs/#api/objects/Mesh"><code class="language-plaintext highlighter-rouge">THREE.Mesh</code></a> and <a href="https://threejs.org/docs/#api/materials/MeshBasicMaterial"><code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code></a> can be used to set up the color of the tree.</li>
+</ul>
+
+<p>Your finished town might look like <a href="https://codepen.io/asterix77/pen/eYNdKxL?editors=1010">town2</a></p>
+
+<figure class="image stretch">
+  <img src="img/town-w-tree.png" alt="town with tree" />
+  <figcaption>town with tree</figcaption>
+</figure>
+
+<hr /><h2 id="exercise-town-with-tree-and-snowman">Exercise: Town with tree and snowman</h2>
+
+<p>Add a snowman to the scene.</p>
+
+<ul>
+  <li>A snowman is just a stack of three spheres.</li>
+  <li>The trick with this is to get the distances right.
+    <ul>
+      <li>What radii do you want to use for the snowman?</li>
+      <li>What, then, are the locations of the spheres?</li>
+    </ul>
+  </li>
+  <li>Your finished town might look like <a href="https://codepen.io/asterix77/pen/QWbKxoO?editors=1010">town3</a></li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/town-w-tree-n-snowman.png" alt="town with tree and snowman" />
+  <figcaption>town with tree and snowman</figcaption>
+</figure>
+
+<hr /><h2 id="exercise-building-our-own-luxo-lamp">Exercise: Building Our Own Luxo Lamp</h2>
+
+<ul>
+  <li>Starting with <a href="https://codepen.io/asterix77/pen/GRJjGLq?editors=1010">luxo-start</a>, add code to create a basic Luxo lamp using the built-in Three.js geometries and the instance transform.</li>
+  <li>The starting code creates an array of <code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code> objects to use for the colors of the lamp.</li>
+  <li>Your result might look something like this <a href="https://codepen.io/asterix77/pen/yLNaEWE?editors=1010">luxo</a>.
+    <ul>
+      <li>Rotate the camera to see the light bulb inside the lamp.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="luxo-lamp-tips">Luxo Lamp tips</h3>
+
+<ul>
+  <li>Check the Three.js documentation for the <a href="http://threejs.org/docs/#api/geometries/ConeGeometry">THREE.ConeGeometry</a> class to see how you can render the cone for the lamp so that its base is “open”</li>
+  <li>Choose a convenient “origin” for the object in the scene coordinate frame. It’s ok to estimate the size and position of subparts of the lamp, and use numbers in your code (it may take some trial-and-error to get things right!)</li>
+</ul>
+
+<script>
+addScriptElements();
+addExecuteButtons();    // has to be done before pretty-printing
+handle_code_jsfunction(); // also before pretty-printing
+handle_codefrom();
+handle_codeurl();
+// ready for pretty-printing
+checkPreElements();
+trimPreElements();
+addPrettyPrintClass();
+addPreExamples();
+prettyPrint();
+hideFromStudent();
+// do we still want this?
+// sh_highlightDocument();
+</script>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>
