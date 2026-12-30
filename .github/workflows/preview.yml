@@ -1,0 +1,61 @@
+name: Deploy PR preview
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+concurrency: preview-${{ github.ref }}
+permissions:
+  contents: write
+  pull-requests: write
+  statuses: write
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event.action != 'closed'
+      - uses: ruby/setup-ruby@v1
+        if: github.event.action != 'closed'
+        with: { ruby-version: "3.3" }
+      - name: Bootstrap production root on gh-pages if missing
+        if: github.event.action != 'closed'
+        id: bootstrap
+        run: |
+          if git ls-remote --exit-code origin gh-pages >/dev/null 2>&1 && \
+             git fetch --depth=1 origin gh-pages && \
+             git cat-file -e FETCH_HEAD:index.html 2>/dev/null; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: github.event.action != 'closed' && steps.bootstrap.outputs.needed == 'true'
+        with:
+          ref: master
+          path: prod-src
+      - name: Build production (master) for bootstrap
+        if: github.event.action != 'closed' && steps.bootstrap.outputs.needed == 'true'
+        run: |
+          gem install jekyll -v "~> 4.3" --no-document
+          cd prod-src && jekyll build --trace --destination ../_site_prod
+          echo "mr-pc.org" > ../_site_prod/CNAME
+          touch ../_site_prod/.nojekyll
+      - name: Deploy production root (bootstrap only)
+        if: github.event.action != 'closed' && steps.bootstrap.outputs.needed == 'true'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site_prod
+          branch: gh-pages
+          clean-exclude: pr-preview
+      - name: Build preview
+        if: github.event.action != 'closed'
+        run: |
+          gem list -i jekyll >/dev/null || gem install jekyll -v "~> 4.3" --no-document
+          jekyll build --trace --baseurl "/pr-preview/pr-${{ github.event.number }}"
+          grep -q "activity-feed" _site/index.html && echo "feed rendered OK"
+      - name: Deploy preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./_site/
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          pages-base-url: mr-pc.org

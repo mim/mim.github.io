@@ -1,0 +1,27 @@
+name: Deploy production site
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+concurrency: production-deploy
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.3" }
+      - name: Build site
+        run: |
+          gem install jekyll -v "~> 4.3" --no-document
+          jekyll build --trace
+          echo "mr-pc.org" > _site/CNAME
+          touch _site/.nojekyll
+      - name: Deploy to gh-pages (preserving PR previews)
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          clean-exclude: pr-preview
