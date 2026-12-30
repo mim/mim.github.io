@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>JavaScript crash course</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-6/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-6/t/cisc3620/readings/01-javaScriptCrashCourse.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="javascript-crash-course">JavaScript Crash Course</h1>
+
+<h2 id="overview">Overview</h2>
+
+<p>This reading is not a tutorial on programming. Instead, it’s a quick
+introduction to JavaScript intended for someone who understands at least one
+programming language (preferably with a syntax like C or Java, since
+JavaScript shares their syntax) and the associated concepts of variables,
+functions, conditionals, loops, and data structures like arrays and hash
+tables. In addition, JavaScript supports Object-Oriented Programming, so
+familiarity with the concepts of objects, classes, and methods is helpful,
+though this reading does not cover implementing your own objects, classes and
+methods.</p>
+
+<h2 id="about-javascript">About JavaScript</h2>
+
+<p>JavaScript is a dynamic language that is widely supported by modern web
+browsers. It is similar syntactically to Java, but semantically resembles Lisp
+and Python, in that it is weakly typed, and has anonymous functions and
+closures, among other differences. Do not be confused by the fact that its
+name starts with “Java”: it has no connection to the Java language other than
+those four letters.</p>
+
+<h2 id="learning-javascript">Learning JavaScript</h2>
+
+<p>If you would like a more thorough introduction to JavaScript, you could
+consult some of the references listed below. This page also lists some <a href="https://www.whoishostingthis.com/resources/javascript/">
+resources to learn
+JavaScript</a>.</p>
+
+<ul>
+  <li>Mozilla’s <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript"> A Re-Introduction to JavaScript (JS Tutorial)</a> is written for people who already know how to program and just need to learn a new language. It’s very good. The material through “Functions” is most relevant for this course.</li>
+  <li><a href="http://www.w3schools.com/js/default.asp">JavaScript Tutorial</a></li>
+  <li>The Douglas Crockford book, <a href="http://shop.oreilly.com/product/9780596517748.do"> JavaScript: The Good Parts</a> is delightful, but is extremely concise and gets into some deep theoretical issues. It’s not an easy read. I haven’t viewed the Crockford videos, but would expect them to be good.</li>
+  <li>The <a href="http://www.eloquentjavascript.net">Eloquent JavaScript</a> online book may be the way to go if you decide that Crockford is not for you.</li>
+  <li>David Sawyer MacFarland’s <a href="http://shop.oreilly.com/product/0636920032663.do"> JavaScript and jQuery: The Missing Manual</a> is also good. You will not need the jQuery part for this course.</li>
+  <li>Here’s a <a href="http://www.tutorialspoint.com/javascript/javascript_quick_guide.htm"> JavaScript Quick Guide</a>, just 13 intense pages in a printer-friendly format.</li>
+</ul>
+
+<p>In the following sections, I’ll review some aspects of JavaScript that are
+most essential for this course, but this is <em>not</em> complete, and you should
+refer to some of the resources above if you need more background.</p>
+
+<h2 id="the-script-tag">The SCRIPT tag</h2>
+
+<p>When creating a web page, you switch from HTML to JavaScript (JS) using the
+<code class="language-plaintext highlighter-rouge">script</code> tag. If you use the <code class="language-plaintext highlighter-rouge">src</code> attribute, you can load JS code  from
+another file or URL, but then the body of the <code class="language-plaintext highlighter-rouge">script</code> element is ignored. The
+following bare-bones skeleton of a web page illustrates the use of the
+<code class="language-plaintext highlighter-rouge">script</code> tag in the <code class="language-plaintext highlighter-rouge">head</code> and <code class="language-plaintext highlighter-rouge">body</code> of the code file:</p>
+
+<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nt">&lt;html&gt;</span>
+      <span class="nt">&lt;head&gt;</span>
+        ...
+        <span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"yourcode.js"</span><span class="nt">&gt;&lt;/script&gt;</span>
+        ...
+      <span class="nt">&lt;/head&gt;</span>
+      <span class="nt">&lt;body&gt;</span>
+        <span class="nt">&lt;script&gt;</span>
+           <span class="kd">var</span> <span class="nx">num</span> <span class="o">=</span> <span class="mi">27</span><span class="p">;</span>
+           <span class="p">...</span>
+        <span class="nt">&lt;/script&gt;</span>
+      <span class="nt">&lt;/body&gt;</span>
+    <span class="nt">&lt;/html&gt;</span>
+</code></pre></div></div>
+
+<h2 id="basic-syntax">Basic Syntax</h2>
+
+<p>JS uses syntax like Java, so both <code class="language-plaintext highlighter-rouge">// comment</code> and <code class="language-plaintext highlighter-rouge">/* comment */</code> work as
+comments. Statements look like Java, ending in semi-colons. (JS has a
+misfeature that allows semi-colons to be optional by allowing the parser to
+guess where they should be; don’t use this misfeature, because an incorrect
+guess is hard to debug.)</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="cm">/* omit this dumb code
+      var x = 3;  // magic number is 3
+      var y = 7;  // another mystical number
+    */</span>
+</code></pre></div></div>
+
+<p>Major control structures (<code class="language-plaintext highlighter-rouge">if</code> statements and <code class="language-plaintext highlighter-rouge">for</code> and <code class="language-plaintext highlighter-rouge">while</code> loops) look
+just like Java. The following nested loops with conditionals print the prime
+numbers from 2 to <code class="language-plaintext highlighter-rouge">max</code>.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">max</span> <span class="o">=</span> <span class="mi">50</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="p">;</span>
+    <span class="k">for </span><span class="p">(</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">2</span> <span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">max</span> <span class="p">;</span> <span class="nx">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// loop over possible factors up to sqrt of i</span>
+        <span class="nx">j</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+        <span class="kd">var</span> <span class="nx">prime</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+        <span class="k">while </span><span class="p">(</span> <span class="nx">prime</span> <span class="o">&amp;&amp;</span> <span class="nx">j</span><span class="o">*</span><span class="nx">j</span> <span class="o">&lt;=</span> <span class="nx">i</span> <span class="p">)</span> <span class="p">{</span>
+           <span class="k">if </span><span class="p">(</span> <span class="p">(</span><span class="nx">i</span> <span class="o">%</span> <span class="nx">j</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="p">)</span> <span class="p">{</span>
+               <span class="c1">// console.log(j + " evenly divides " + i);</span>
+               <span class="nx">prime</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+           <span class="p">}</span>
+           <span class="nx">j</span><span class="o">++</span><span class="p">;</span>
+       <span class="p">}</span>
+       <span class="k">if </span><span class="p">(</span> <span class="nx">prime</span> <span class="p">)</span> <span class="p">{</span>
+           <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">prime: </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">i</span><span class="p">);</span>
+       <span class="p">}</span>                        
+    <span class="p">}</span>               
+</code></pre></div></div>
+
+<p>Useful tools for debugging are built-in functions <code class="language-plaintext highlighter-rouge">alert</code> (which halts the
+program and pops up a window that must be acknowledged) and <code class="language-plaintext highlighter-rouge">console.log</code>
+which writes its argument to a hidden window that you can find if you poke
+around in your browser. Do a Google search for “browser javascript console”
+for the command to view this window for your browser.</p>
+
+<p>As of this writing:</p>
+
+<ul>
+  <li>In Google Chrome on a Mac, Command-option-j opens the JavaScript Console.</li>
+  <li>In Firefox on a Mac, Command-option-k opens the Web Developer Console.</li>
+  <li>In Safari on a Mac, Command-option-c opens the Error Console.</li>
+</ul>
+
+<p>Go ahead and open up your JavaScript console using one of these commands. You
+can then copy/paste the above JavaScript code into your console to see what it
+does, or click the <code class="language-plaintext highlighter-rouge">EXECUTE IT</code> button below it. (Clicking the button executes
+the code in a slightly different environment, so the x and y variables will
+not be available in your console, but the console.log function works
+correctly.) Then execute the following code:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">sum</span> <span class="o">=</span> <span class="nx">x</span> <span class="o">+</span> <span class="nx">y</span><span class="p">;</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the values are </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">x</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> and </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">y</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the sum is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">sum</span><span class="p">);</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">they add up to </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">sum</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Notice the difference between <code class="language-plaintext highlighter-rouge">alert()</code> and <code class="language-plaintext highlighter-rouge">console.log()</code>. Note also that
+<code class="language-plaintext highlighter-rouge">alert()</code> stops the browser, so the second call to <code class="language-plaintext highlighter-rouge">console.log()</code> doesn’t
+happen until you click <code class="language-plaintext highlighter-rouge">OK</code> in the alert window.</p>
+
+<h2 id="datatypes">Datatypes</h2>
+
+<p>JavaScript has a few scalar datatypes:</p>
+
+<ul>
+  <li>strings (delimited by either single or double quotes)</li>
+  <li>numbers, notated in the usual way</li>
+  <li>booleans, notated by the bare words <code class="language-plaintext highlighter-rouge">true</code> and <code class="language-plaintext highlighter-rouge">false</code>.</li>
+</ul>
+
+<p>Like Java, the string concatenation operator is <code class="language-plaintext highlighter-rouge">+</code> (the plus sign). Unlike
+Java, the <code class="language-plaintext highlighter-rouge">+</code> operator can be either <em>add</em> (if both operands are numbers) or
+string concatenation (if either operand is a string), and this isn’t known
+until run-time, since JavaScript is dynamically typed. This is an ugly facet
+of the language, causing innumerable mistakes, so be careful about the type of
+data stored in your variables. If you’re not <em>sure</em> whether the variables will
+contain numbers or strings, you will have no way to know what the result will
+be.</p>
+
+<p>This illustrates an easy mistake to make:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">y</span> <span class="o">=</span> <span class="mi">4</span><span class="p">;</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the sum is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">x</span> <span class="o">+</span> <span class="nx">y</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="compound-datatypes">Compound Datatypes</h3>
+
+<p>JavaScript has two beautiful compound datatypes, arrays (also called <em>lists</em> )
+and objects. Both have a simple and convenient literal syntax. Here is the
+array type in action:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// an array of some primes</span>
+    <span class="kd">var</span> <span class="nx">primes</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">13</span><span class="p">];</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">we currently have </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">primes</span><span class="p">.</span><span class="nx">length</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> primes.</span><span class="dl">"</span><span class="p">);</span>
+    <span class="nx">primes</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="mi">17</span><span class="p">;</span>   <span class="c1">// add another</span>
+    <span class="nx">primes</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="mi">19</span><span class="p">);</span>  <span class="c1">// and another</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nx">primes</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>(Remember that if you want to play around with the <code class="language-plaintext highlighter-rouge">primes</code> variable, you
+should copy/paste that code into the JavaScript console, rather than using the
+button.)</p>
+
+<p>As you would expect, arrays are zero-based and indexed by integers. They
+support a number of <a href="http://www.w3schools.com/js/js_array_methods.asp">useful array
+methods</a> as well.</p>
+
+<p>In JavaScript, an “object” is a data structure of name-value pairs, what other
+languages call hashtables (Lisp, Java), associative arrays (PHP), dictionaries
+(Smalltalk, Python), hashes (Perl), and so forth. Here’s an example:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// an object representing a movie</span>
+    <span class="kd">var</span> <span class="nx">movie1</span> <span class="o">=</span> <span class="p">{</span> <span class="na">title</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Dr. Zhivago</span><span class="dl">"</span><span class="p">,</span>
+                   <span class="na">director</span><span class="p">:</span> <span class="dl">"</span><span class="s2">David Lean</span><span class="dl">"</span><span class="p">,</span>
+                   <span class="na">starring</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">Omar Sharif</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Julie Christie</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">Geraldine Chaplin</span><span class="dl">"</span><span class="p">],</span>
+                   <span class="na">release</span><span class="p">:</span> <span class="mi">1965</span> <span class="p">}</span>
+    <span class="nx">movie1</span><span class="p">.</span><span class="nx">running_time</span> <span class="o">=</span> <span class="mi">197</span><span class="p">;</span> <span class="c1">// in minutes</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The title is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">title</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Note that values of the properties can be scalar or compound; above we have an
+array literal of strings for the stars of the movie.</p>
+
+<p>This object literal syntax is so compact and useful that it is now one of the
+more common representations of data on the web, called <a href="http://json.org">JSON</a>
+or JavaScript Object Notation.</p>
+
+<p>You can convert a JavaScript data structure of strings, numbers, booleans,
+arrays and objects into a string (suitable for printing or sending/receiving
+over the web) using the function <code class="language-plaintext highlighter-rouge">JSON.stringify()</code>. You can convert such a
+string back into the data structure using the function <code class="language-plaintext highlighter-rouge">JSON.parse()</code>.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">movie1</span> <span class="o">=</span> <span class="p">{</span> <span class="na">title</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Dr. Zhivago</span><span class="dl">"</span><span class="p">,</span>
+                   <span class="na">director</span><span class="p">:</span> <span class="dl">"</span><span class="s2">David Lean</span><span class="dl">"</span><span class="p">};</span>
+    <span class="kd">var</span> <span class="nx">movie_string</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">movie1</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">movie_copy</span> <span class="o">=</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">parse</span><span class="p">(</span><span class="nx">movie_string</span><span class="p">);</span>
+    <span class="k">if</span><span class="p">(</span> <span class="nx">movie1</span> <span class="o">!=</span> <span class="nx">movie_copy</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The copy is a different object from the original</span><span class="dl">"</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="k">if</span><span class="p">(</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">title</span> <span class="o">==</span> <span class="nx">movie_copy</span><span class="p">.</span><span class="nx">title</span> <span class="o">&amp;&amp;</span> <span class="nx">movie1</span><span class="p">.</span><span class="nx">director</span> <span class="o">==</span> <span class="nx">movie_copy</span><span class="p">.</span><span class="nx">director</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">But they have the same title and director</span><span class="dl">"</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>An important note on terminology: this concept of turning a data structure
+into a string, suitable for writing to a file or transmitting across a
+network, and then reversing the operation to re-create the data structure is a
+common one in computer science, not reserved just for JavaScript. One standard
+term for it is <a href="http://en.wikipedia.org/wiki/Serialization"><em>Serialization</em></a>.</p>
+
+<h2 id="variables-and-scope">Variables and Scope</h2>
+
+<p>In JS, variables don’t have types; data does. So a variable can store any type
+of data, and you don’t have to declare the datatype. The following is fine:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">five</span><span class="dl">"</span><span class="p">;</span> <span class="c1">// a string</span>
+    <span class="nx">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>     <span class="c1">// a number</span>
+    <span class="nx">x</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>  <span class="c1">// a boolean</span>
+    <span class="nx">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">];</span> <span class="c1">// an array</span>
+    <span class="nx">x</span> <span class="o">=</span> <span class="p">{</span><span class="na">a</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">b</span><span class="p">:</span> <span class="mi">3</span><span class="p">};</span>  <span class="c1">// an object</span>
+</code></pre></div></div>
+
+<p>In <em>practice</em> , the code above is awful, because you or anyone reading your
+code will not have any idea what kind of data is stored in <code class="language-plaintext highlighter-rouge">x</code> at any time.
+For another example, what kind of data is stored in the following variable?</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">students</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Given an ambiguous name like that, any of the following might be reasonable:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">students</span> <span class="o">=</span> <span class="mi">3</span><span class="p">;</span>   <span class="c1">// maybe numStudents is better?</span>
+    <span class="nx">students</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">alice</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">bob</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">charlie</span><span class="dl">"</span> <span class="p">];</span>  <span class="c1">// maybe studentList?</span>
+    <span class="nx">students</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">alice, bob, and charlie</span><span class="dl">"</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Since the datatype isn’t there to help clarify, you’ll need to be more clear
+in the naming of your variables and their documentation.</p>
+
+<p>When creating a variable, you can declare it using <code class="language-plaintext highlighter-rouge">var</code>. That is optional,
+but you should do it anyway. Do <em>not</em> use <code class="language-plaintext highlighter-rouge">var</code> if you are re-assigning to an
+existing variable.</p>
+
+<h2 id="functions">Functions</h2>
+
+<p>Functions in JS have a very simple syntax, since there’s no need to declare
+types of arguments or return values. The following code creates a function
+named <code class="language-plaintext highlighter-rouge">add5</code> and invokes it on <code class="language-plaintext highlighter-rouge">2</code>:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">add5</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">5</span><span class="p">;</span>
+    <span class="p">}</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the result is </span><span class="dl">"</span> <span class="o">+</span> <span class="nf">add5</span><span class="p">(</span><span class="mi">2</span><span class="p">));</span>  
+</code></pre></div></div>
+
+<p>As you can infer, the syntax is:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">nameOfFunction</span><span class="p">(</span><span class="nx">arg1</span><span class="p">,</span> <span class="nx">arg2</span><span class="p">,</span> <span class="nx">arg3</span><span class="p">,</span> <span class="nx">arg4</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// body</span>
+        <span class="k">return</span> <span class="nx">ans</span><span class="p">;</span>   <span class="c1">// optional</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>JavaScript does not check that a function is invoked with the right number of
+arguments: you can pass in too many or too few. This allows for some fancy
+features, like optional arguments, but is also an easy way to make a mistake.
+Fair warning.</p>
+
+<p>A function does not have to return a value. If it wants to, it uses the
+<code class="language-plaintext highlighter-rouge">return</code> keyword.</p>
+
+<h2 id="local-variables">Local Variables</h2>
+
+<p>If a function needs a local variable, you can, of course, create them in
+JavaScript, but you have to be careful to use the <code class="language-plaintext highlighter-rouge">var</code> keyword (which is,
+unfortunately, optional, so there’s no error message if you make a mistake).</p>
+
+<p>A variable is essentially either <em>global</em> (declared and used outside any
+function and shared by all of them) or <em>local</em> (declared inside a function and
+available only to that function). The distinction is the critical use of the
+<code class="language-plaintext highlighter-rouge">var</code> keyword. In the following code, we create a global <code class="language-plaintext highlighter-rouge">x</code>, then two
+functions, one of which adds to the global and the other creates and adds to a
+<em>local</em> variable with the same name. Read the code to understand the details:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>  <span class="c1">// global named x</span>
+    
+    <span class="kd">function</span> <span class="nf">addToGlobalx</span><span class="p">(</span><span class="nx">y</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">x</span><span class="o">++</span><span class="p">;</span>           <span class="c1">// increments global x</span>
+        <span class="k">return</span> <span class="nx">y</span> <span class="o">+</span> <span class="nx">x</span><span class="p">;</span>  <span class="c1">// refers to global x</span>
+    <span class="p">}</span>
+    
+    <span class="kd">function</span> <span class="nf">addToLocalx</span><span class="p">(</span><span class="nx">y</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">x</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>     <span class="c1">// new local named x</span>
+        <span class="nx">x</span><span class="o">++</span><span class="p">;</span>           <span class="c1">// increments local x</span>
+        <span class="k">return</span> <span class="nx">y</span> <span class="o">+</span> <span class="nx">x</span><span class="p">;</span>  <span class="c1">// refers to local X</span>
+    <span class="p">}</span>
+    
+    <span class="c1">// global x keeps increasing</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToGlobalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  <span class="c1">// 9</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToGlobalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  <span class="c1">// 10</span>
+    <span class="c1">// but local x is always 2</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToLocalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>   <span class="c1">// 6</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">addToLocalx</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>   <span class="c1">// 6</span>
+</code></pre></div></div>
+
+<p>(There are other scopes, such as closures, but we will not make much use of
+them for now.)</p>
+
+<h2 id="anonymous-functions">Anonymous Functions</h2>
+
+<p>You can also have an <em>anonymous</em> function. The following creates an anonymous
+function that adds four to its argument. The anonymous function is stored in a
+variable called <code class="language-plaintext highlighter-rouge">add4</code>. The last line invokes the function on <code class="language-plaintext highlighter-rouge">3</code>:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">add4</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">4</span><span class="p">;</span> <span class="p">};</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">the result is </span><span class="dl">"</span> <span class="o">+</span> <span class="nf">add4</span><span class="p">(</span><span class="mi">3</span><span class="p">));</span>  
+</code></pre></div></div>
+
+<p>Functions and variables share the same <em>namespace</em> , so the preceding way to
+create a function is (nearly) the same as the first way we saw, namely:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">add5</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">x</span> <span class="o">+</span> <span class="mi">5</span><span class="p">;</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>(The only differences are in minor ways such as error messages, where an error
+message from a named function can say what the name of the function is.)</p>
+
+<p>In the examples above, is <code class="language-plaintext highlighter-rouge">add5</code> a function or a variable? It’s both: <code class="language-plaintext highlighter-rouge">add5</code>
+is a variable whose value is a function named <code class="language-plaintext highlighter-rouge">add5</code>. What about <code class="language-plaintext highlighter-rouge">add4</code>? Is
+<code class="language-plaintext highlighter-rouge">add4</code> a function or a variable? It’s both, because it’s a variable that
+contains an anonymous function, but since the variable name can be used
+anywhere that a function name is used, including when invoking the function,
+<code class="language-plaintext highlighter-rouge">add4</code> is a function.</p>
+
+<p>Anonymous functions are used <em>a lot</em> by jQuery programmers. The
+<a href="../libs/tw.js">TW</a> software package uses them, so it’s good to know they
+exist, but you will probably not need to write your own anonymous functions in
+this class.</p>
+
+<h2 id="local-functions">Local Functions</h2>
+
+<p>Local variables and functions as values give us a nice way to have <em>local
+functions</em>. Local functions allow us to define a function that is useful as a
+helper to a global function, but which you may not want to define globally.
+Here are some simple examples:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">isPythagoreanTriple</span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="nx">b</span><span class="p">,</span><span class="nx">c</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">square</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="nx">x</span> <span class="o">*</span> <span class="nx">x</span><span class="p">;</span> <span class="p">};</span>
+        <span class="k">return</span> <span class="nf">square</span><span class="p">(</span><span class="nx">a</span><span class="p">)</span> <span class="o">+</span> <span class="nf">square</span><span class="p">(</span><span class="nx">b</span><span class="p">)</span> <span class="o">==</span> <span class="nf">square</span><span class="p">(</span><span class="nx">c</span><span class="p">);</span>
+    <span class="p">}</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">isPythagoreanTriple</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">5</span><span class="p">));</span> <span class="c1">// true</span>
+</code></pre></div></div>
+
+<p>A common use of helper functions is in recursion, particularly tail-recursion.
+Here’s a classic example, where the main function should have only one
+argument, but the recursive helper function needs two. However, that helper
+function can be local.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// tail recursively compute factorial</span>
+    <span class="kd">function</span> <span class="nf">factorialTail</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">function</span> <span class="nf">helper</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span><span class="nx">result</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">if </span><span class="p">(</span><span class="nx">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="nx">result</span><span class="p">;</span>
+            <span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+                <span class="k">return</span> <span class="nf">helper</span><span class="p">(</span><span class="nx">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nx">result</span><span class="o">*</span><span class="nx">n</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">};</span>
+        <span class="k">return</span> <span class="nf">helper</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+    <span class="p">}</span>
+    
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span> <span class="nf">factorialTail</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="p">);</span>  <span class="c1">// 24</span>
+</code></pre></div></div>
+
+<h2 id="functions-as-first-class-objects">Functions as First Class Objects</h2>
+
+<p>JavaScript, like many civilized languages but not all, has functions as “first
+class objects”. That means that:</p>
+
+<ul>
+  <li>A function can be stored in a variable. (We saw that with <code class="language-plaintext highlighter-rouge">add4</code>.)</li>
+  <li>A function can be passed as an argument to a function or method.</li>
+  <li>A stored function can later be invoked, when desired.</li>
+</ul>
+
+<p>As a silly example, consider the following, which first defines a function
+that returns the number 5, assigned to the variable <code class="language-plaintext highlighter-rouge">five</code>. It then defines
+another function, assigned to the variable <code class="language-plaintext highlighter-rouge">next</code>, which takes a number-
+returning function as an argument and returns one more than that. The second
+function is then invoked with a function as input:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">five</span> <span class="o">=</span> <span class="nf">function </span><span class="p">()</span> <span class="p">{</span> <span class="k">return</span> <span class="mi">5</span><span class="p">;</span> <span class="p">};</span>
+    <span class="kd">var</span> <span class="nx">next</span> <span class="o">=</span> <span class="nf">function </span><span class="p">(</span><span class="nx">curr</span><span class="p">)</span> <span class="p">{</span> <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="nf">curr</span><span class="p">();</span> <span class="p">};</span>
+    <span class="kd">var</span> <span class="nx">ans</span> <span class="o">=</span> <span class="nf">next</span><span class="p">(</span><span class="nx">five</span><span class="p">);</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">"</span><span class="s2">the answer is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">ans</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Notice that when we pass <code class="language-plaintext highlighter-rouge">five</code> as an argument, we want to pass the function
+itself, not the result of invoking it, so we just give the variable that
+contains the function, without the <code class="language-plaintext highlighter-rouge">()</code> after it. The parenthesess, which you
+see when the <code class="language-plaintext highlighter-rouge">next</code> function invokes <code class="language-plaintext highlighter-rouge">curr</code>, is what invokes a function stored
+someplace.</p>
+
+<h2 id="functions-with-keyword-arguments">Functions with Keyword Arguments</h2>
+
+<p>If a function takes a great many arguments, it can be inconvenient to use, and
+the invocation can be hard to read. Unless you’ve memorized the order of the
+arguments in the following realistic example, you’re likely to find the
+function call a bit confusing:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nf">glFrustum</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">10</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>(<code class="language-plaintext highlighter-rouge">glFrustum</code> is related to setting up a synthetic camera in computer
+graphics.)</p>
+
+<p>Some languages, such as Python, address this by having <em>keyword</em> arguments:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nf">glFrustum</span><span class="p">(</span><span class="nx">left</span> <span class="o">=</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="nx">right</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span> <span class="nx">top</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">bottom</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="nx">near</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">far</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>This is a bit more typing for the caller of the function, but the meaning of
+each argument is clear. Also, the arguments can be written in any order.</p>
+
+<p>If there are good default values for many of these arguments, the function
+call becomes even easier, because you can just give the ones you need and let
+the others default.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nf">glFrustum</span><span class="p">(</span><span class="nx">far</span> <span class="o">=</span> <span class="mi">10</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>JavaScript doesn’t have special support for keyword arguments in the language,
+but the object literal syntax is so easy that programmers use it for keyword
+arguments.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="cm">/* returns the volume of a box with the given dimensions, 'width,'
+       'height,' and 'depth.' */</span>
+    
+    <span class="kd">function</span> <span class="nf">boxVolume</span><span class="p">(</span><span class="nx">dims</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">width</span> <span class="o">*</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">height</span> <span class="o">*</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">depth</span><span class="p">;</span>
+    <span class="p">}</span>
+    
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">boxVolume</span><span class="p">(</span> <span class="p">{</span><span class="na">width</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="na">height</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="na">depth</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span> <span class="p">));</span>
+</code></pre></div></div>
+
+<p>Note the curly braces around the object literal, and the whole literal is the
+<code class="language-plaintext highlighter-rouge">dims</code> parameter of the function.</p>
+
+<p>If you want to have default values, you can do that in the code very easily,
+using the <code class="language-plaintext highlighter-rouge">||</code> (logical OR) operator, which will use the second value if the
+first is false, and an undefined property counts as false:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="cm">/* returns the volume of a box with the given dimensions, 'width,'
+      'height,' and 'depth.' Dimensions default to 1. */</span>
+    
+    <span class="kd">function</span> <span class="nf">boxVolumeDefaults</span><span class="p">(</span><span class="nx">dims</span><span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">w</span> <span class="o">=</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">width</span> <span class="o">||</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="kd">var</span> <span class="nx">h</span> <span class="o">=</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">height</span> <span class="o">||</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="kd">var</span> <span class="nx">d</span> <span class="o">=</span> <span class="nx">dims</span><span class="p">.</span><span class="nx">depth</span> <span class="o">||</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="k">return</span> <span class="nx">w</span> <span class="o">*</span> <span class="nx">h</span> <span class="o">*</span> <span class="nx">d</span><span class="p">;</span>
+    <span class="p">}</span>
+    
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="nf">boxVolumeDefaults</span><span class="p">(</span> <span class="p">{</span><span class="na">height</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="na">depth</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span> <span class="p">));</span>
+</code></pre></div></div>
+
+<p>You’ll note that I was extremely terse with the variables I used in the
+previous example. This is justified by the fact that (1) the meaning of each
+is completely clear from its initialization, and (2) they are never used far
+from their initialization, so there is no advantage to a longer, more
+descriptive name.</p>
+
+<h2 id="naming-and-style">Naming and Style</h2>
+
+<p>The naming style advocated by Google (and some other tech companies) is to use
+<a href="https://en.wikipedia.org/wiki/CamelCase">camelCase</a> for function names, as
+I’ve done here. You can read the entire <a href="https://google.github.io/styleguide/javascriptguide.xml">Google JavaScript Style
+Guide</a> though some of
+it is well outside the scope of this course.</p>
+
+<h2 id="the-date-object">The Date Object</h2>
+
+<p>JavaScript has a reasonably nice and convenient <code class="language-plaintext highlighter-rouge">Date</code> object. The <code class="language-plaintext highlighter-rouge">Date</code>
+function returns an object that captures the current date and time (from the
+system clock) and has methods to return those values. (Note that the month
+numbering is zero-based, so we add one here.)</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">d</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">();</span>
+    <span class="kd">var</span> <span class="nx">mon</span> <span class="o">=</span> <span class="nx">d</span><span class="p">.</span><span class="nf">getMonth</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The date is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">mon</span> <span class="o">+</span> <span class="dl">"</span><span class="s2">/</span><span class="dl">"</span> <span class="o">+</span> <span class="nx">d</span><span class="p">.</span><span class="nf">getDate</span><span class="p">());</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">The time is </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">d</span><span class="p">.</span><span class="nf">getHours</span><span class="p">()</span> <span class="o">+</span> <span class="dl">"</span><span class="s2">:</span><span class="dl">"</span> <span class="o">+</span> <span class="nx">d</span><span class="p">.</span><span class="nf">getMinutes</span><span class="p">());</span>
+</code></pre></div></div>
+
+<h2 id="using-objects">Using Objects</h2>
+
+<p>The previous section raises the question of how to use objects in JavaScript.
+Like pretty much all modern languages, JavaScript supports Object-Oriented
+Programming (OOP), but with some significant differences. In a nutshell:</p>
+
+<ul>
+  <li>It doesn’t really have <em>classes</em> the way that Java and C++ do</li>
+  <li>However, the functionality of classes can be implemented in the JavaScript language and is often done so by packages like Three.js.</li>
+</ul>
+
+<p>If you’re interested, you can read this optional document on how to <a href="JS-
+objects.html">
+implement your own classes, objects and methods in JavaScript</a>. For now, we’ll only look at how the OOP features of JavaScript
+can be used.</p>
+
+<h2 id="the-new-operator">The NEW Operator</h2>
+
+<p>One of the fundamental things you do in OOP is to create instances of a class.
+In JS, as in Java and C++, this is done with the <code class="language-plaintext highlighter-rouge">new</code> operator/keyword. We
+saw this above with the Date object. Here’s another example:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">d1</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">();</span>
+    <span class="nf">alert</span><span class="p">(</span><span class="dl">'</span><span class="s1">How fast can you click "ok"?</span><span class="dl">'</span><span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">d2</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">();</span>
+    <span class="kd">var</span> <span class="nx">diff</span> <span class="o">=</span> <span class="nx">d2</span><span class="p">.</span><span class="nf">getTime</span><span class="p">()</span> <span class="o">-</span> <span class="nx">d1</span><span class="p">.</span><span class="nf">getTime</span><span class="p">();</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">It took you </span><span class="dl">'</span> <span class="o">+</span> <span class="nx">diff</span> <span class="o">+</span> <span class="dl">'</span><span class="s1"> milliseconds to do so</span><span class="dl">'</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Note that as a <em>convention</em> , any function with an initial capital letter is a
+constructor whose invocation is intended to be preceded by the <code class="language-plaintext highlighter-rouge">new</code> keyword.
+We see that with the Date objects above.</p>
+
+<p>In this class, we will often create instances of Three.js stuff, like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      <span class="kd">var</span> <span class="nx">box</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="nx">w</span><span class="p">,</span><span class="nx">h</span><span class="p">,</span><span class="nx">d</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="invoking-methods">Invoking Methods</h2>
+
+<p>As we’ve also seen, to invoke a method on an object, you do this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">objvar</span><span class="p">.</span><span class="nf">method</span><span class="p">(</span><span class="nx">arg1</span><span class="p">,</span><span class="nx">arg2</span><span class="p">,...);</span>
+</code></pre></div></div>
+
+<p>That is, you give a variable containing the object (like <code class="language-plaintext highlighter-rouge">objvar</code>), a dot, the
+name of the method, and then any arguments, in parentheses.</p>
+
+<p>More generally, you can replace the variable with any expression returning an
+object, though the resulting code can sometimes be hard to read. For example,
+using the <code class="language-plaintext highlighter-rouge">getTime()</code> method on dates:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">'</span><span class="s1">Since the epoch, it has been </span><span class="dl">'</span> <span class="o">+</span> <span class="p">(</span><span class="k">new</span> <span class="nc">Date</span><span class="p">()).</span><span class="nf">getTime</span><span class="p">()</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> milliseconds.</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Or, using the <code class="language-plaintext highlighter-rouge">substring()</code> and <code class="language-plaintext highlighter-rouge">toUpperCase()</code> methods on <a href="http://www.w3schools.com/jsref/jsref_obj_string.asp">
+strings</a>.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">list1</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">sat</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">sit</span><span class="dl">"</span><span class="p">];</span>
+    <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">word ends are </span><span class="dl">"</span>
+        <span class="o">+</span> <span class="p">(</span><span class="nx">list1</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nf">substring</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nf">toUpperCase</span><span class="p">())</span> <span class="o">+</span> <span class="dl">"</span><span class="s2"> and </span><span class="dl">"</span>
+        <span class="o">+</span> <span class="p">(</span><span class="nx">list1</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="nf">substring</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="nf">toUpperCase</span><span class="p">()));</span>
+</code></pre></div></div>
+
+<p>In this class, we can invoke methods on Three.js stuff like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">box</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="nx">w</span><span class="p">,</span><span class="nx">h</span><span class="p">,</span><span class="nx">d</span><span class="p">);</span>
+    <span class="nx">box</span><span class="p">.</span><span class="nf">translateX</span><span class="p">(</span><span class="nx">dist</span><span class="p">);</span> <span class="c1">// move it to the right</span>
+</code></pre></div></div>
+
+<p>How can you find out what methods an object supports? Beyond reading the
+documentation, you can also use the JavaScript debugger. Given a variable
+containing an object, typing the variable name and a dot into the debugger
+will typically give you a menu of methods and properties.</p>
+
+<p>Try it! Find out the methods on strings, dates and lists using the following
+example, copy/pasting them into your JavaScript console and then typing the
+variable name and a dot:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">a_string</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">JavaScript is fun</span><span class="dl">"</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">a_list</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">and</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">also</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">useful</span><span class="dl">"</span><span class="p">];</span>
+    <span class="kd">var</span> <span class="nx">a_date</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Date</span><span class="p">();</span>
+</code></pre></div></div>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/JavaScript-crash-course.html">https://cs.wellesley.edu/~cs307/readings/JavaScript-crash-course.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

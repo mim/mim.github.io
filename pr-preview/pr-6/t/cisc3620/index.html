@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CISC 3620 &ndash; Computer Graphics</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-6/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-6/t/cisc3620/">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <section id="generalInfo">
+<div class="page-header">
+<h1>CISC 3620: Computer Graphics, Spring 2020</h1>
+</div>
+<p>This is the course material for CISC 3620: Computer Graphics at Brooklyn College, as taught by Michael Mandel in Spring 2020.  It heavily utilizes materials from Scott D. Anderson's course <a href="https://cs.wellesley.edu/~cs307/index.html"> CS 307 at Wellesley College</a>, which are released under a creative commons license.</p>
+
+<h2>See <a href="#announcements">course announcements</a> below</h2>
+</section>
+
+<section id="schedule">
+<h1>Topics
+  <small>(<a href="http://m.mr-pc.org/t/cisc3620/2020sp/syllabus.pdf">syllabus</a>)</small></h1>
+
+<p>Note that this schedule might change, so check back frequently!<p>
+
+<table class="table table-striped table-responsive" id="weeks">
+
+<tr>
+    <th>Date</th>
+    <th>Room</th>
+    <th>Content</th>
+    <th>Assignments Due</th>
+    <th>Links</th>
+</tr>
+
+<tr>
+    <td>01/28/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/01-intro.html">Course overview</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>01/30/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/02a-javascript.html">JavaScript and canvas drawing</a></td>
+    <td><a href="readings/01-javaScriptCrashCourse.html">Read JavaScript Tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/04/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/02a-canvas.html">Canvas drawing</a></td>
+    <td><a href="readings/02a-canvas.html">Read Canvas Tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/06/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/02b-openGlBarn.html">WebGL Three.js and the Barn</a></td>
+    <td><a href="readings/02-openGlBarn.html">Read Three.js tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/11/20</td>
+    <td>IA-432</td>
+    <td><a href="labs/02b-introToThreejs.html">Lab: WebGL Three.js and the Barn</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/13/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/03a-controls.html">User controls</a></td>
+    <td><a href="readings/03a-controls.html">Read user controls tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/18/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/03a-color.html">Color models</a></td>
+    <td><a href="readings/03a-color.html">Read Color and Parametric Line tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/20/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/04a-instanceTransform.html">Instance transforms</a></td>
+    <td><ul class="list-inline"><li><a href="homework/hw1.html">HW1 Obelisk Due</a>,</li> <li><a href="readings/04a-instanceTransform.html">Read instance transform tutorial</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/25/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/04b-nestedTransforms.html">Nested transforms</a></td>
+    <td><a href="readings/04b-nestedTransforms.html">Read composite objects tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>02/27/20</td>
+    <td>IA-432</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">Geometry and transformations</a></td>
+    <td><a href="https://threejsfundamentals.org/threejs/lessons/threejs-scenegraph.html">Read threejsfundamentals scene graph</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/03/20</td>
+    <td>IA-432</td>
+    <td><a href="http://m.mr-pc.org/t/cisc3620/2020sp/lectureGeometry.pdf">Geometry and transformations</a></td>
+    <td><ul class="list-inline"><li><a href="readings/03b-color.html">Read Color and Parametric Triangle tutorial</a>,</li> <li><a href="readings/03a-color.html">Re-read color and parametric line tutorial</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/05/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/05b-parametric.html">Parametric lines and triangle interpolation</a></td>
+    <td><ul class="list-inline"><li><a href="readings/03b-color.html">Read Color and Parametric Triangle tutorial</a>,</li> <li><a href="readings/03a-color.html">Re-read color and parametric line tutorial</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/10/20</td>
+    <td>IA-432</td>
+    <td><a href="lectures/06-camera.html">Cameras 1</a></td>
+    <td><ul class="list-inline"><li><a href="homework/hw2.html">HW2 Clown Due</a>,</li> <li><a href="readings/06-camera.html">Read camera tutorial</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/12/20</td>
+    <td></td>
+    <td>[Instructional recess]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/17/20</td>
+    <td></td>
+    <td>[Instructional recess]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/19/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/07-review.html">Midterm review</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/24/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/07-review.html">Midterm review</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/26/20</td>
+    <td>BB</td>
+    <td><em>Midterm exam</em></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>03/31/20</td>
+    <td></td>
+    <td>[Recalibration period]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/02/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/08-materials.html">Materials and lighting 1</a></td>
+    <td><a href="readings/09a-lighting.html">Read materials and lighting tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/07/20</td>
+    <td></td>
+    <td>[Wednesday schedule]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/09/20</td>
+    <td></td>
+    <td>[Spring break]</td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/14/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/08b-materials.html">Materials and lighting 2</a></td>
+    <td><a href="homework/hw3.html">HW3 Camera Angles Due</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/16/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/08b-materials.html#/7">Material and lighting labs</a></td>
+    <td><a href="readings/10a-textureMapping.html">Read texture mapping tutorial 1</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/21/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/10a-textureMapping.html">Texture mapping 1</a></td>
+    <td><a href="readings/10b-textureMapping.html">Read texture mapping tutorial 2</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/23/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/10b-textureMapping.html">Texture mapping 2</a></td>
+    <td><ul class="list-inline"><li><a href="homework/hw4.html">HW4 Lit Scene Due</a>,</li> <li><a href="readings/10c-textureMapping.html">Read texture mapping tutorial 3</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/28/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/10c-textureMapping.html">Texture mapping 3</a></td>
+    <td></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>04/30/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/12a-animation.html">Animation 1</a></td>
+    <td><a href="readings/12a-animation.html">Read animation tutorial 1</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>05/05/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/12b-animation.html">Animation 2</a></td>
+    <td><ul class="list-inline"><li><a href="homework/hw5.html">HW5 Textured Barn Due</a>,</li> <li><a href="readings/12b-animation.html">Read animation tutorial 2</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>05/07/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/14-shadows.html">Shadows and anti-aliasing</a></td>
+    <td><a href="readings/14-shadows.html">Read shadows and anti-aliasing tutorial</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>05/12/20</td>
+    <td>BB Collab</td>
+    <td><a href="lectures/15-review.html">Final review</a></td>
+    <td><ul class="list-inline"><li><a href="readings/13a-interaction.html">Optional interaction tutorial 1</a>,</li> <li><a href="readings/13b-interaction.html">Optional interaction tutorial 2</a></li></ul></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>05/14/20</td>
+    <td>BB Collab</td>
+    <td><a href="homework/hw6.html">Project presentations</a></td>
+    <td><a href="homework/hw6.html">HW6 Creative Scene Due</a></td>
+    <td></td>
+</tr>
+
+<tr>
+    <td>05/21/20</td>
+    <td>BB</td>
+    <td><em>Final Exam 1-3pm</em></td>
+    <td></td>
+    <td></td>
+</tr>
+
+</table>
+
+    
+</section>
+
+
+<section id="textbooks" name="textbooks">
+  <h1>Textbooks <small>(<a href="https://brooklyn.textbookx.com/institutional/?action=browse#books/2240931/">buy</a>)</small></h1>
+  <dl class="dl-horizontal">
+    <dt id="D" name="D">Dirksen</dt>
+    <dd>J. Dirksen. <em>Learn Three.js: Programming 3D Animations And Visualizations For The Web With HTML5 And WebGL</em>, 3rd Edition. Packt Publishing, 2018. ISBN: 978-1788833288. (Required)</dd>
+    <dt id="AS" name="AS">Angel &amp; Shreiner</dt>
+    <dd>E. Angel and D. Shreiner. <em>Interactive Computer Graphics With WebGL</em>, 8th Edition.  Pearson, 2019. ISBN: 978-0135258262. (Optional)</dd>
+    <dt id="SM" name="SM">Shirley &amp; Marschner</dt>
+    <dd>P. Shirley and S. Marschner.  <em>Fundamentals of Computer Graphics</em>, 3rd Edition. CRC Press, 2009. (Optional)</dd>
+    <dt id="DP" name="DP">Dunn &amp; Parberry</dt>
+    <dd>F. Dunn and I. Parberry.  <em>3D Math Primer for Graphics and Game Development, 2nd Edition</em>. CRC Press, 2011. (Optional)</dd>
+  </dl>  
+</section>
+
+
+<section id="announcements" name="announcements">
+  <h1>Announcements</h1>
+  <dl class="dl-horizontal">
+    <dt>2020/02/11</dt>
+    <dd>Sign up for a meeting at my office hours on <a href="http://bit.ly/mim_appointment"> this calendar</a> in increments of 10 minutes.</dd>
+    <dt>2020/01/28</dt>
+    <dd>The <a href="https://www.packtpub.com/web-development/learn-threejs-third-edition">Dirksen Textbook</a> is on sale for $5.</dd>
+    <dt>2019/11/22</dt>
+    <dd>Welcome to class, the course website has not quite been updated for this
+      semester yet. </dd>
+  </dl>
+  
+</section>
+
+
+<section id="resources" name="resources">
+  <h1>Resources</h1>
+  <ul>
+    <li>This course is heavily based on Scott D. Anderson's course <a href="https://cs.wellesley.edu/~cs307/index.html"> CS 307 at Wellesley College</a></li>
+    <li>Textbook author's <a href="https://github.com/josdirksen/learning-threejs-third"> example code for third edition of book</a></li>
+    <li>Textbook author's <a href="https://github.com/josdirksen/learning-threejs"> example code for second edition of book</a></li>
+    <li><a href="https://web.archive.org/web/20180624211158/http://learningwebgl.com/blog/?page_id=1217"> Learning WebGL</a> (via the Wayback Machine), the <a href="https://github.com/gpjt/webgl-lessons"> code is still up on github</a></li>
+    <li><a href="https://webglfundamentals.org/webgl/lessons/"> WebGL Fundamentals</a> in particular starting with <a href="https://webglfundamentals.org/webgl/lessons/webgl-fundamentals.html"> the basics</a></li>
+    <li><a href="https://www.khronos.org/registry/OpenGL-Refpages/es2.0/"> WebGL API reference</a></li>
+    <li><a href="http://www.opengl-tutorial.org/beginners-tutorials/tutorial-3-matrices/"> Matrix tutorial</a></li>
+    <li>Angel and Schreiner's <a href="http://www.cs.unm.edu/~angel/WebGL/7E/"> page with examples</a></li>
+  </ul>
+  
+</section>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

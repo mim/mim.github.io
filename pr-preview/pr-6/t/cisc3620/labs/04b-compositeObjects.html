@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Building Composite Objects</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-6/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-6/t/cisc3620/labs/04b-compositeObjects.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="building-composite-objects">Building Composite Objects</h1>
+
+<h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Recap affine transformations and review exercise on “Building a Town”</li>
+  <li>Composite objects in Three.js</li>
+  <li>Exercise: Luxo mom and junior</li>
+  <li>Nested frames: Explore the cone, fence, and leg demos (<a href="Lecture7.pdf">slide</a>)</li>
+  <li>Exercise: Build a tree as a composite object</li>
+  <li>Next time: Affine math, <a href="../demos/BasicModeling/TeddyBear.shtml">TeddyBear</a> demo</li>
+</ul>
+
+<h2 id="recap-of-affine-transformations">Recap of Affine Transformations</h2>
+
+<p>We can use the following operations (affine transformations) to place things
+in our scenes:</p>
+
+<ul>
+  <li>
+    <p>translation:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>obj.position.set(px,py,pz);
+obj.position.x = px;
+obj.position.y = py;
+obj.position.z = pz;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>rotation:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>obj.rotation.set(rx,ry,rz);
+obj.rotation.x = Math.PI/2;
+obj.rotation.y = Math.PI/3;
+obj.rotation.z = Math.PI/4;
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>scale:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>obj.scale.set(sx,sy,sz);
+obj.scale.x = sx;
+obj.scale.y = sy;
+obj.scale.z = sz;
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<p>Today, we’ll learn how to use these same methods, plus some new ones, to place
+objects inside other objects, nested as deeply as we want.</p>
+
+<h2 id="exercise-building-a-town">Exercise: Building a Town</h2>
+
+<p>In this exercise, we’ll work together to fill in some details to create a town
+with three houses, a tree, and a snowman. The diagram and figure below show
+the final layout of the objects as seen from above, and two views of the
+scene. The view on the right shows the scene coordinate frame.</p>
+
+<p><img src="img/townPlot.png" alt="town plot" /></p>
+
+<p><img src="img/town3views.png" alt="town views" /></p>
+
+<p>The final code might look like this <a href="04b-exercises/town-new.html">town-new.html</a></p>
+
+<h2 id="composite-objects">Composite Objects</h2>
+
+<p>We can build a composite object using the <code class="language-plaintext highlighter-rouge">THREE.Object3D</code> class and <code class="language-plaintext highlighter-rouge">.add()</code>
+method,</p>
+
+<ul>
+  <li>in its own frame (coordinate system and origin)</li>
+  <li>that you can place independently of other composite objects</li>
+  <li>that you can rotate around different points</li>
+</ul>
+
+<h2 id="exercise-luxo-mom-and-junior">Exercise: Luxo Mom and Junior</h2>
+
+<p>This exercise highlights the idea of creating an instance of the
+<code class="language-plaintext highlighter-rouge">THREE.Object3D</code> class to store a set of <code class="language-plaintext highlighter-rouge">THREE.Mesh</code> objects that represent
+the parts of a composite object. The <code class="language-plaintext highlighter-rouge">THREE.Object3D</code> container object can
+then be placed anywhere in a scene using the affine transformations listed
+above.</p>
+
+<p>To begin, open a copy of the <a href="04b-exercises/luxo-start.html">luxo-start.html</a>
+code file in an editor. The file contains a function named <code class="language-plaintext highlighter-rouge">luxo()</code> that
+creates a simple luxo lamp and adds it to a scene. A green rug is also added
+to the scene.</p>
+
+<p>Modify the code to do the following:</p>
+
+<ol>
+  <li>Modify the <code class="language-plaintext highlighter-rouge">luxo()</code> function to
+    <ul>
+      <li>create an instance of a <code class="language-plaintext highlighter-rouge">THREE.Object3D</code> to serve as a container object</li>
+      <li>add all the meshes to this container object (instead of the scene)</li>
+      <li>return the container object</li>
+    </ul>
+  </li>
+  <li>Replace the single call to the <code class="language-plaintext highlighter-rouge">luxo()</code> function with code to create two luxo lamps, mom and junior, where
+    <ul>
+      <li>mom is placed at location <code class="language-plaintext highlighter-rouge">(60,0,60)</code> in the scene’s coordinate frame</li>
+      <li>junior is half the size of mom, placed at scene location <code class="language-plaintext highlighter-rouge">(160,0,60)</code>, and rotated so that he is facing mom</li>
+    </ul>
+  </li>
+</ol>
+
+<p>Your final solution should look something like this: <a href="04b-exercises/luxo-family.html">luxo-
+family.html</a></p>
+
+<h2 id="explore-the-cone-rotation-example">Explore the Cone Rotation Example</h2>
+
+<p>You looked at this for the reading. Now let’s look at it carefully together.
+Here’s a picture:  <img src="img/cylinder-rotation.png" alt="" /> A cone in a <em>frame</em>
+inside another <em>frame</em> , offset by a distance <code class="language-plaintext highlighter-rouge">positionOffset</code>. Initially, the
+offset is zero. We can rotate the cone around the origin of <em>either</em> frame.</p>
+
+<p>Here it is in action. It demonstrates rotating around a point other than the
+origin of the geometry.</p>
+
+<p><a href="../demos/BasicModeling/ConeRotation.shtml">Cone Rotation</a></p>
+
+<h2 id="fence-examples">Fence Examples</h2>
+
+<p>The fence examples demonstrate cloning and repeated transformations. These
+accumulated transformations will get represented by the product of a bunch of
+matrix multiplications, one for each transformation (rotation and translation
+in this case).</p>
+
+<ul>
+  <li><a href="../demos/BasicModeling/Fence.shtml">Fence</a></li>
+  <li><a href="../demos/BasicModeling/Fence-curved.shtml">Curved Fence</a></li>
+</ul>
+
+<h2 id="the-leg-example">The Leg Example</h2>
+
+<p>The leg demo shows deeply nested frames, but each nesting is <em>just like the
+Cone demo</em>. First, here are two pictures from the reading:
+<img src="img/leg-graph.svg" alt="" /> The leg scene contains objects nested within
+objects. The instances of <code class="language-plaintext highlighter-rouge">Mesh</code> are in brown, the instances of <code class="language-plaintext highlighter-rouge">Object3D</code> are
+in green <img src="img/leg-annotated.png" alt="" /> A screenshot of the leg demo, with
+the frames outlined.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">leg</code> and <code class="language-plaintext highlighter-rouge">lowerleg</code> objects each contain a mesh and a sub-object. In each
+case:</p>
+
+<ul>
+  <li>the mesh is a cylinder of some length L</li>
+  <li>the mesh is placed at y = -L/2</li>
+  <li>the sub-object is placed at y = -L (the far end of the mesh)</li>
+  <li>the origin for the object is at the near end of the mesh</li>
+</ul>
+
+<p>The creation of the <code class="language-plaintext highlighter-rouge">foot</code> object is a slight variation on the above
+structure.</p>
+
+<p>Here’s the final demo: <a href="../demos/BasicModeling/Leg1.shtml">Leg</a></p>
+
+<h2 id="exercise-build-a-tree-as-a-composite-object">Exercise: Build a Tree as a Composite Object</h2>
+
+<p>Let’s create a better tree (green cone with a brown cylindrical trunk) as a
+composite object and place two of them in the scene.</p>
+
+<ol>
+  <li>Start with this <a href="04b-exercises/town-forest-start.html">town-forest-start.html</a> code file (enter ‘g’ to see the ground plane for the scene)</li>
+  <li>Complete the function <code class="language-plaintext highlighter-rouge">createTree()</code> to create and return an instance of a tree, which should be a <code class="language-plaintext highlighter-rouge">THREE.Object3D</code> object</li>
+  <li>The following Three.js classes will be helpful here:
+    <ul>
+      <li><a href="http://threejs.org/docs/#api/objects/Mesh">Mesh (geometry, material)</a></li>
+      <li><a href="http://threejs.org/docs/#api/materials/MeshBasicMaterial">MeshBasicMaterial ( {color: color} )</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/ConeGeometry">ConeGeometry (radius, height)</a></li>
+      <li><a href="http://threejs.org/docs/#api/geometries/CylinderGeometry">CylinderGeometry (radiusTop, radiusBottom, height)</a></li>
+    </ul>
+  </li>
+  <li>Complete the code to position two trees of different size in the scene</li>
+</ol>
+
+<p>Your finished scene might look like <a href="04b-exercises/town-forest.html">town forest</a></p>
+
+<h2 id="summary">Summary</h2>
+
+<ul>
+  <li>Graphical items can be a <em>hierarchy</em> (graph) of meshes and sub-items.</li>
+  <li>Each sub-item can have its own local coordinate system for placing sub-parts.</li>
+  <li>Affine tranformations (translate, rotate and scale) are our tools to place and arrange parts.</li>
+</ul>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/lectures/05.html">https://cs.wellesley.edu/~cs307/lectures/05.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

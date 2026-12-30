@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Animation, Part 1</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-6/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+  <link rel="stylesheet" href="../css/3620.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-6/t/cisc3620/readings/12a-animation.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="animation-part-1">Animation, Part 1</h1>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<p>With animation, we change the scene dynamically, so instead of a still scene
+(even if the user moves the camera), the scene changes over time.</p>
+
+<h2 id="animation-basics">Animation Basics</h2>
+
+<p>Animation of simple motion is fairly straightforward. Instead of producing one
+frame, we produce several. The way this is usually done in a modern web
+browser is with</p>
+
+<blockquote>
+  <p><a href="https://developer.mozilla.org/en-
+US/docs/Web/API/window.requestAnimationFrame"> <code class="language-plaintext highlighter-rouge">requestAnimationFrame(func)</code> </a></p>
+</blockquote>
+
+<p>(This feature is fairly new; older browsers may not support it.)</p>
+
+<p>This function asks the browser “when you have time, please invoke this
+function”. This is a kind of <em>idle callback</em>. This is similar to other
+callbacks: we register it and the browser calls it. This callback, however, is
+called when the graphics system has nothing better to do  – it’s <em>idle</em> (and
+the browser window or tab is exposed, and so forth)  – the browser will be
+smart about not invoking your function when it’s unnecessary.</p>
+
+<p>If the idle callback does the following:</p>
+
+<ul>
+  <li>adjusts some global variables or other parameters of the graphics program,</li>
+  <li>re-renders the scene, and</li>
+  <li>requests another animation frame</li>
+</ul>
+
+<p>then the effect will be to continually adjust the variables and redisplay your
+scene, thereby producing an animation. If you think back to the <em>camera</em>
+homework, that program adjusted the camera parameters and redrew the scene;
+that could easily be turned into an animation.</p>
+
+<p>Examples:</p>
+
+<p>Dirksen’s examples from Chapter 1:</p>
+
+<ul>
+  <li><a href="http://mr-pc.org/learning-threejs-third/src/chapter-01/04-materials-light-animation.html">Dirksen materials, light, and animation</a></li>
+  <li><a href="http://mr-pc.org/learning-threejs-third/src/chapter-01/05-control-gui.html">Dirksen animation with a GUI</a></li>
+</ul>
+
+<p>Bouncing Ball:</p>
+
+<ul>
+  <li><a href="../demos/Animation/bouncingBall0.html">simple bouncing ball</a></li>
+  <li><a href="../demos/Animation/bouncingBall-controls.html">bouncing ball with controls</a></li>
+</ul>
+
+<p>But you didn’t think it was that easy, did you? It’s not. The hard part is
+always in modeling the physics of the situation. We’ll look at some hard cases
+later.</p>
+
+<h2 id="organizing-your-code">Organizing your Code</h2>
+
+<p>Animations can sometimes be hard to debug, because the state of variables is
+changing so quickly, often 60 times per second. Consequently, I strongly
+suggest setting up your code to make it easy to</p>
+
+<ul>
+  <li>reset the animation to the initial state</li>
+  <li>advance the animation by one step</li>
+  <li>start the animation going (continuously “looping”)</li>
+  <li>stop the animation (freezing it at the current state).</li>
+</ul>
+
+<p>We can see all of these in the following demo:</p>
+
+<p><a href="../demos/Animation/bouncingBall-controls.html">bouncing ball with controls</a></p>
+
+<p>But before we take on the bouncing ball, let’s look at a demo that is a lot
+easier:</p>
+
+<p><a href="../demos/Animation/spinningCube.html">spinning cube with controls</a></p>
+
+<p>Here’s the complete code. Read over it a bit, figuring out what you can, then
+we’ll pick it apart one piece at a time.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Parameters of the scene and animation:</span>
+<span class="kd">var</span> <span class="nx">guiParams</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="na">vx</span><span class="p">:</span> <span class="mf">0.01</span><span class="p">,</span>
+    <span class="na">vy</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
+    <span class="na">vz</span><span class="p">:</span> <span class="mf">0.04</span><span class="p">,</span>
+    <span class="na">lastparam</span><span class="p">:</span> <span class="kc">null</span>
+<span class="p">};</span>
+ 
+<span class="c1">// State variables of the animation</span>
+<span class="kd">var</span> <span class="nx">animationState</span><span class="p">;</span>
+ 
+<span class="c1">// sets the animationState to its initial setting</span>
+ 
+<span class="kd">function</span> <span class="nf">resetAnimationState</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nx">animationState</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="na">time</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="c1">// rotation angles</span>
+        <span class="na">rx</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="na">ry</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="na">rz</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+        <span class="na">lastParam</span><span class="p">:</span> <span class="kc">null</span>
+    <span class="p">};</span>
+<span class="p">}</span>
+ 
+<span class="nf">resetAnimationState</span><span class="p">();</span>
+ 
+<span class="kd">var</span> <span class="nx">renderer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">WebGLRenderer</span><span class="p">();</span>
+<span class="kd">var</span> <span class="nx">scene</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Scene</span><span class="p">();</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">mainInit</span><span class="p">(</span><span class="nx">renderer</span><span class="p">,</span><span class="nx">scene</span><span class="p">);</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">cameraSetup</span><span class="p">(</span><span class="nx">renderer</span><span class="p">,</span>
+               <span class="nx">scene</span><span class="p">,</span> 
+               <span class="p">{</span><span class="na">minx</span><span class="p">:</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="na">maxx</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+                <span class="na">miny</span><span class="p">:</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="na">maxy</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+                <span class="na">minz</span><span class="p">:</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="na">maxz</span><span class="p">:</span> <span class="mi">5</span><span class="p">});</span>
+ 
+<span class="c1">// needs to be a global so we can update its position</span>
+<span class="kd">var</span> <span class="nx">cube</span><span class="p">;</span>
+ 
+<span class="kd">function</span> <span class="nf">makeScene</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nx">scene</span><span class="p">.</span><span class="nf">remove</span><span class="p">(</span><span class="nx">cube</span><span class="p">);</span>
+    <span class="nx">cube</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">CubeGeometry</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+                          <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshNormalMaterial</span><span class="p">());</span>
+    <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">cube</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="nf">makeScene</span><span class="p">();</span>
+                
+<span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nx">animationState</span><span class="p">.</span><span class="nx">time</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+    <span class="c1">// increase the total rotations by the user-specified velocity</span>
+    <span class="nx">animationState</span><span class="p">.</span><span class="nx">rx</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vx</span><span class="p">;</span>
+    <span class="nx">animationState</span><span class="p">.</span><span class="nx">ry</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vy</span><span class="p">;</span>
+    <span class="nx">animationState</span><span class="p">.</span><span class="nx">rz</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vz</span><span class="p">;</span>
+    <span class="c1">// transfer the state info to the cube</span>
+    <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">x</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">rx</span><span class="p">;</span>
+    <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">y</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">ry</span><span class="p">;</span>
+    <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">z</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">rz</span><span class="p">;</span>
+<span class="p">}</span>
+ 
+<span class="kd">function</span> <span class="nf">firstState</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">resetAnimationState</span><span class="p">();</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+<span class="p">}</span>
+ 
+                
+<span class="kd">function</span> <span class="nf">oneStep</span><span class="p">()</span> <span class="p">{</span>
+    <span class="nf">updateState</span><span class="p">();</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+<span class="p">}</span>
+    
+<span class="c1">// Stored so that we can cancel the animation if we want</span>
+<span class="kd">var</span> <span class="nx">animationId</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>                
+ 
+<span class="kd">function</span> <span class="nf">animate</span><span class="p">(</span><span class="nx">timestamp</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nf">oneStep</span><span class="p">();</span>
+    <span class="nx">animationId</span> <span class="o">=</span> <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">animate</span><span class="p">);</span>
+<span class="p">}</span>
+ 
+<span class="kd">function</span> <span class="nf">stopAnimation</span><span class="p">()</span> <span class="p">{</span>
+    <span class="k">if</span><span class="p">(</span> <span class="nx">animationId</span> <span class="o">!=</span> <span class="kc">null</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="nf">cancelAnimationFrame</span><span class="p">(</span><span class="nx">animationId</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">Cancelled animation using </span><span class="dl">"</span><span class="o">+</span><span class="nx">animationId</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+ 
+<span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">0</span><span class="dl">"</span><span class="p">,</span><span class="nx">firstState</span><span class="p">,</span><span class="dl">"</span><span class="s2">reset animation</span><span class="dl">"</span><span class="p">);</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">1</span><span class="dl">"</span><span class="p">,</span><span class="nx">oneStep</span><span class="p">,</span><span class="dl">"</span><span class="s2">advance by one step</span><span class="dl">"</span><span class="p">);</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">g</span><span class="dl">"</span><span class="p">,</span><span class="nx">animate</span><span class="p">,</span><span class="dl">"</span><span class="s2">go:  start animation</span><span class="dl">"</span><span class="p">);</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2"> </span><span class="dl">"</span><span class="p">,</span><span class="nx">stopAnimation</span><span class="p">,</span><span class="dl">"</span><span class="s2">stop animation</span><span class="dl">"</span><span class="p">);</span>
+ 
+<span class="kd">var</span> <span class="nx">gui</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">dat</span><span class="p">.</span><span class="nc">GUI</span><span class="p">();</span>
+<span class="nx">gui</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">guiParams</span><span class="p">,</span><span class="dl">"</span><span class="s2">vx</span><span class="dl">"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="nx">gui</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">guiParams</span><span class="p">,</span><span class="dl">"</span><span class="s2">vy</span><span class="dl">"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.5</span><span class="p">);</span>
+<span class="nx">gui</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">guiParams</span><span class="p">,</span><span class="dl">"</span><span class="s2">vz</span><span class="dl">"</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.5</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>We see several functions here. The first is resetting the state of the
+animation to the initial state. We will keep the collection of values that
+comprises the state of the animation in a JS object. Here it doesn’t have a
+lot in it, but for more complicated animations, it would have a lot more.
+We’ll have one property for each value that changes with time, plus, of
+course, <code class="language-plaintext highlighter-rouge">time</code> itself.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// State variables of the animation</span>
+    <span class="kd">var</span> <span class="nx">animationState</span><span class="p">;</span>
+    
+    <span class="c1">// sets the animationState to its initial setting</span>
+    
+    <span class="kd">function</span> <span class="nf">resetAnimationState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">animationState</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="na">time</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="c1">// rotation angles</span>
+            <span class="na">rx</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="na">ry</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="na">rz</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="na">lastParam</span><span class="p">:</span> <span class="kc">null</span>
+        <span class="p">};</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>When we want to reset the animation, we need to invoke this function, update
+objects that depend on it, and re-draw the scene. That’s what this does:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">firstState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nf">resetAnimationState</span><span class="p">();</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Next, we need to look at how to advance the simulation by one step. We’ll
+advance time, set the cube’s rotation around all the axes, and redraw. Note,
+below, that we’ve separated the updating from the rendering.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">animationState</span><span class="p">.</span><span class="nx">time</span> <span class="o">+=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="c1">// increase the total rotations by the user-specified velocity</span>
+        <span class="nx">animationState</span><span class="p">.</span><span class="nx">rx</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vx</span><span class="p">;</span>
+        <span class="nx">animationState</span><span class="p">.</span><span class="nx">ry</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vy</span><span class="p">;</span>
+        <span class="nx">animationState</span><span class="p">.</span><span class="nx">rz</span> <span class="o">+=</span> <span class="nx">guiParams</span><span class="p">.</span><span class="nx">vz</span><span class="p">;</span>
+        <span class="c1">// transfer the state info to the cube</span>
+        <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">x</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">rx</span><span class="p">;</span>
+        <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">y</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">ry</span><span class="p">;</span>
+        <span class="nx">cube</span><span class="p">.</span><span class="nx">rotation</span><span class="p">.</span><span class="nx">z</span> <span class="o">=</span> <span class="nx">animationState</span><span class="p">.</span><span class="nx">rz</span><span class="p">;</span>
+    <span class="p">}</span>
+                    
+    <span class="kd">function</span> <span class="nf">oneStep</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nf">updateState</span><span class="p">();</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Next, let’s look at how to start the animation. Given the building blocks
+above, this code probably doesn’t have too many surprises:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// Stored so that we can cancel the animation if we want</span>
+    <span class="kd">var</span> <span class="nx">animationId</span> <span class="o">=</span> <span class="kc">null</span><span class="p">;</span>                
+    
+    <span class="kd">function</span> <span class="nf">animate</span><span class="p">(</span><span class="nx">timestamp</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nf">oneStep</span><span class="p">();</span>
+        <span class="nx">animationId</span> <span class="o">=</span> <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">animate</span><span class="p">);</span>
+        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">Starting animation using </span><span class="dl">"</span> <span class="o">+</span> <span class="nx">animationId</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Finally, we need to be able to stop the animation. The
+<code class="language-plaintext highlighter-rouge">requestAnimationFrame()</code> function (defined by the browser, not by Three.js or
+even by WebGL; you can use it with 2D canvas drawing) returns an integer that
+is meaningless by itself, but can be given as an argument to
+<code class="language-plaintext highlighter-rouge">cancelAnimationFrame()</code> to cancel the request:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">stopAnimation</span><span class="p">()</span> <span class="p">{</span>
+        <span class="k">if</span><span class="p">(</span> <span class="nx">animationId</span> <span class="o">!=</span> <span class="kc">null</span> <span class="p">)</span> <span class="p">{</span>
+            <span class="nf">cancelAnimationFrame</span><span class="p">(</span><span class="nx">animationId</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>It’s good to bind each of these to keys, so that we can control the animation
+from the keyboard, without cluttering the visual interface:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">0</span><span class="dl">"</span><span class="p">,</span> <span class="nx">firstState</span><span class="p">,</span> <span class="dl">"</span><span class="s2">reset animation</span><span class="dl">"</span><span class="p">);</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">1</span><span class="dl">"</span><span class="p">,</span> <span class="nx">oneStep</span><span class="p">,</span> <span class="dl">"</span><span class="s2">advance by one step</span><span class="dl">"</span><span class="p">);</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2">g</span><span class="dl">"</span><span class="p">,</span> <span class="nx">animate</span><span class="p">,</span> <span class="dl">"</span><span class="s2">go:  start animation</span><span class="dl">"</span><span class="p">);</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">setKeyboardCallback</span><span class="p">(</span><span class="dl">"</span><span class="s2"> </span><span class="dl">"</span><span class="p">,</span> <span class="nx">stopAnimation</span><span class="p">,</span> <span class="dl">"</span><span class="s2">stop animation</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h2 id="animation-techniques">Animation Techniques</h2>
+
+<p>We can break animation techniques down into two broad categories, roughly:</p>
+
+<ul>
+  <li>derivative: how does the scene change from frame to frame?</li>
+  <li>positional: where are things supposed to be at a given time?</li>
+</ul>
+
+<p>(Drawing on a concept from calculus, you can see that the first technique gets
+its name because it is the derivative of the position function.) The rest of
+this reading describes derivative techniques; the next reading will describe
+positional techniques.</p>
+
+<h2 id="derivative-techniques">Derivative Techniques</h2>
+
+<p>Often the simplest technique is just to adjust the scene in some
+straightforward way, ignoring time. That’s what we did with the spinning cube.</p>
+
+<p>Essentially, all our idle callback computations are based on something like:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="c1">// both of these are globals</span>
+        <span class="nx">position</span> <span class="o">+=</span> <span class="nx">velocity</span><span class="p">;</span>
+        <span class="nf">updateScene</span><span class="p">();</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+        <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">updateState</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>We named the variable on the right <code class="language-plaintext highlighter-rouge">velocity</code> because by definition, velocity
+is the change in position. If the velocity is large, there will be a big
+change in position; if the velocity is small, there will be a small change.
+Note also that velocity can be either positive or negative, so position can
+increase or decrease. (In practice, these variables would probably live in an
+object, as we did earlier, but we’ve omitted those details here.)</p>
+
+<p>You’ll notice that time does not appear in the computation above. Essentially,
+each frame of our animation is one time step, which means we can think of the
+above computation as the following:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">deltaT</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+        <span class="nx">position</span> <span class="o">+=</span> <span class="nx">velocity</span> <span class="o">*</span> <span class="nx">deltaT</span><span class="p">;</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+        <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">updateState</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>where <code class="language-plaintext highlighter-rouge">deltaT</code> is our time step, and it has the value 1 by the way we are
+building the animation. As you probably remember from high-school physics, if
+an object is moving at 10 meters per second, and deltaT is 5 seconds, the
+object moves 50 meters. That’s exactly what we’re doing above.</p>
+
+<p>If your model is based on real-world objects with real-world positions and
+speeds (say, meters and meters per second), you need to understand that each
+frame of the animation is one time unit (say, one second).</p>
+
+<p>The time unit and speeds are also crucial for determining the <em>smoothness</em> of
+your animation. If your object jumps by a whole bunch from one frame to the
+next, the animation may look jerky. To fix this, you’d need to reduce your
+<code class="language-plaintext highlighter-rouge">deltaT</code>, say from one second to half a second, or even a tenth of a second.
+Thus, your computations become:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">deltaT</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">;</span>
+        <span class="nx">position</span> <span class="o">+=</span> <span class="nx">velocity</span> <span class="o">*</span> <span class="nx">deltaT</span><span class="p">;</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+        <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">updateState</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>For a slightly more complex motion, still based on the derivative approach,
+consider the <a href="../demos/Animation/mass-spring.html">mass spring</a> demo.
+This is a classic example from physics, where the mass moves due to a force
+exerted on it by the spring. The spring exerts a force that depends on the
+amount that the spring is stretched and hence on the position of the mass. The
+force yields an acceleration that depends on the mass (more mass, less
+acceleration). Acceleration, of course, results in a changing velocity, and
+velocity results in changing position. Thus, at each time step, the idle
+callback computes:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateState</span><span class="p">()</span> <span class="p">{</span>
+        <span class="c1">// all of these are globals</span>
+        <span class="nx">massA</span> <span class="o">=</span> <span class="o">-</span> <span class="nx">springK</span> <span class="o">/</span> <span class="nx">mass</span> <span class="o">*</span> <span class="nx">massX</span><span class="p">;</span>
+        <span class="nx">massV</span> <span class="o">+=</span> <span class="nx">massA</span> <span class="o">*</span> <span class="nx">DeltaT</span><span class="p">;</span>
+        <span class="nx">massX</span> <span class="o">+=</span> <span class="nx">massV</span> <span class="o">*</span> <span class="nx">DeltaT</span><span class="p">;</span>
+        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+        <span class="nf">requestAnimationFrame</span><span class="p">(</span><span class="nx">updateState</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>The nature of this particular model is such that the velocity is sometimes
+negative and sometimes positive, so the mass moves back and forth, oscillating
+endlessly.</p>
+
+<p>There are variant mass-spring models with damping (friction) that slows the
+mass down based on its velocity. A google search for “mass-spring” yields many
+results, so feel free to investigate if you like.</p>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/12-animation-a.html">https://cs.wellesley.edu/~cs307/readings/12-animation-a.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>
