@@ -3,11 +3,13 @@ Merged activity feed from _data/activity.json (scripts/fetch_activity.py +
 Milo-populated items). Interleaved chronological card grid with source
 filter chips (Michael, 2026-12-30). Dateless books at the end.
 Render cap only; _data/activity.json keeps full history.
+Books: only 2026+ shown (Michael, 2026-12-30); earlier read books stay
+in _data/activity.json but are filtered out here. Currently-reading unaffected.
 {% endcomment %}
 <div class="activity-feed">
   <h4>Recent activity</h4>
-  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | slice: 0, 125 %}
-  {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | slice: 0, 30 %}
+  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | where_exp: "item", "item.source != 'goodreads' or item.date >= '2026-01-01' or item.shelf == 'currently-reading'" | slice: 0, 125 %}
+  {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | where_exp: "item", "item.source != 'goodreads' or item.shelf == 'currently-reading'" | slice: 0, 30 %}
   {% assign items = dated | concat: dateless %}
   {% assign sources = items | map: "source" | uniq %}
   <div class="activity-chips" role="group" aria-label="Filter activity by source">
