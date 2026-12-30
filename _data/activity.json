@@ -55,6 +55,18 @@
    "cover": "https://image.simplecastcdn.com/images/bac1b529-5924-47d7-a26e-2bb1c59c1103/50804245-1abf-4570-8804-7f7d2865055c/3000x3000/ms-20now-20rebrand-with-20-3000x3000.jpg?aid=rss_feed"
   },
   {
+   "source": "movies",
+   "id": "avengers-doomsday-2026-12-29",
+   "title": "Avengers: Doomsday",
+   "date": "2026-12-29",
+   "detail": "Watched · 2026",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "images": [
+    "/assets/movies/avengers-doomsday.jpg"
+   ],
+   "first_seen": "2026-12-30"
+  },
+  {
    "source": "snipd",
    "type": "podcast",
    "date": "2026-12-29",
@@ -85,6 +97,18 @@
    "cover": "https://megaphone-images.spotifycdn.com/podcasts/5fd2e0de-f1e7-11f1-8b1f-9ba3752c9eed/image/0681a5d242c284ec2474ad140f277b60.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   },
   {
+   "source": "movies",
+   "id": "the-princess-bride-2026-12-28",
+   "title": "The Princess Bride",
+   "date": "2026-12-28",
+   "detail": "Watched · 1987",
+   "url": "https://en.wikipedia.org/wiki/The_Princess_Bride",
+   "images": [
+    "/assets/movies/princess-bride.jpg"
+   ],
+   "first_seen": "2026-12-30"
+  },
+  {
    "source": "goodreads",
    "type": "book",
    "shelf": "currently-reading",
@@ -100,6 +124,18 @@
    "id": "9124969814",
    "detail": "Jon Gertner",
    "date_simulated": true
+  },
+  {
+   "source": "movies",
+   "id": "goldfinger-2026-12-27",
+   "title": "Goldfinger",
+   "date": "2026-12-27",
+   "detail": "Watched · 1964",
+   "url": "https://en.wikipedia.org/wiki/Goldfinger_(film)",
+   "images": [
+    "/assets/movies/goldfinger.jpg"
+   ],
+   "first_seen": "2026-12-30"
   },
   {
    "source": "snipd",
