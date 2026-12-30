@@ -5,10 +5,12 @@ filter chips (Michael, 2026-12-30). Dateless books at the end.
 Render cap only; _data/activity.json keeps full history.
 Books: only 2026+ shown (Michael, 2026-12-30); earlier read books stay
 in _data/activity.json but are filtered out here. Currently-reading unaffected.
+2026+ books are exempt from the 125-card render cap so newer dated items
+(articles/runs/podcasts) cannot crowd them out.
 {% endcomment %}
 <div class="activity-feed">
   <h4>Recent activity</h4>
-  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | where_exp: "item", "item.source != 'goodreads' or item.date >= '2026-01-01' or item.shelf == 'currently-reading'" | slice: 0, 125 %}
+  {% assign dated = site.data.activity.items | where_exp: "item", "item.date" | where_exp: "item", "item.source != 'goodreads' or item.date >= '2026-01-01' or item.shelf == 'currently-reading'" %}
   {% assign dateless = site.data.activity.items | where_exp: "item", "item.date == nil" | where_exp: "item", "item.source != 'goodreads' or item.shelf == 'currently-reading'" | slice: 0, 30 %}
   {% assign items = dated | concat: dateless %}
   {% assign sources = items | map: "source" | uniq %}
@@ -23,7 +25,13 @@ in _data/activity.json but are filtered out here. Currently-reading unaffected.
     {% endfor %}
   </div>
   <div class="activity-grid">
+    {% assign shown = 0 %}
     {% for item in items %}
+      {% assign exempt = false %}
+      {% if item.date == nil %}{% assign exempt = true %}{% endif %}
+      {% if item.source == 'goodreads' and item.date >= '2026-01-01' %}{% assign exempt = true %}{% endif %}
+      {% if shown >= 125 and exempt == false %}{% continue %}{% endif %}
+      {% assign shown = shown | plus: 1 %}
       {% case item.source %}
         {% when "snipd" %}{% assign label = "Podcast" %}
         {% when "goodreads" %}{% assign label = "Book" %}
