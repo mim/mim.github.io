@@ -39,8 +39,11 @@ Render cap only; _data/activity.json keeps full history.
           {% for img in item.images limit: 4 %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endfor %}
         </span>
         {% elsif item.cover %}
-        <img src="{{ item.cover }}" alt="" loading="lazy">
-        {% if item.route %}<svg class="route-overlay" viewBox="0 0 100 75" aria-hidden="true"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>{% endif %}
+        <img src="{{ item.cover }}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        {% if item.map %}<svg class="route-overlay" viewBox="0 0 400 300" aria-hidden="true">{% for t in item.map.tiles %}<image href="https://tile.openstreetmap.org/{{ item.map.z }}/{{ t[0] }}/{{ t[1] }}.png" x="{{ t[2] }}" y="{{ t[3] }}" width="256" height="256"/>{% endfor %}<polyline points="{{ item.map.route }}" fill="none" stroke="#fc4c02" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        {% elsif item.route %}<svg class="route-overlay" viewBox="0 0 100 75" aria-hidden="true"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>{% endif %}
+        {% elsif item.map %}
+        <svg class="route-map" viewBox="0 0 400 300" role="img" aria-label="Route map">{% for t in item.map.tiles %}<image href="https://tile.openstreetmap.org/{{ item.map.z }}/{{ t[0] }}/{{ t[1] }}.png" x="{{ t[2] }}" y="{{ t[3] }}" width="256" height="256"/>{% endfor %}<polyline points="{{ item.map.route }}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" opacity=".7"/><polyline points="{{ item.map.route }}" fill="none" stroke="#fc4c02" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
         {% elsif item.route %}
         <svg class="route-map" viewBox="0 0 100 75" role="img" aria-label="Route map"><polyline points="{{ item.route }}" fill="none" stroke="#fc4c02" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
         {% else %}
@@ -58,6 +61,7 @@ Render cap only; _data/activity.json keeps full history.
     </article>
     {% endfor %}
   </div>
+  {% if sources contains "strava" %}<div class="activity-attrib">Maps © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>{% endif %}
 </div>
 <style>
 .activity-feed{margin:1.5em 0}
@@ -79,7 +83,9 @@ Render cap only; _data/activity.json keeps full history.
 .activity-feed .ig-grid-2{grid-template-columns:1fr 1fr}
 .activity-feed .ig-grid-3,.activity-feed .ig-grid-4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
 .route-map{width:100%;height:100%;display:block;background:#faf3ee}
-.route-overlay{position:absolute;right:4px;bottom:4px;width:42%;background:rgba(255,255,255,.85);border-radius:4px}
+.route-overlay{position:absolute;right:4px;bottom:4px;width:52%;aspect-ratio:4/3;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.15);border-radius:4px}
+.activity-attrib{color:#aaa;font-size:.72em;margin-top:.6em}
+.activity-attrib a{color:#999}
 .activity-body{padding:.55em .7em .7em}
 .activity-meta{display:flex;align-items:center;gap:.5em;margin-bottom:.3em}
 .activity-meta time{color:#999;font-size:.78em}
