@@ -53,7 +53,7 @@ Render cap only; _data/activity.json keeps full history.
       <div class="activity-body">
         <div class="activity-meta">
           <span class="activity-badge badge-{{ item.source }}">{{ label }}</span>
-          {% if item.date %}<time datetime="{{ item.date }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
+          {% if item.date and item.date_simulated != true %}<time datetime="{{ item.date }}">{{ item.date | date: "%b %-d, %Y" }}</time>{% endif %}
         </div>
         <div class="activity-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</div>
         {% if item.detail %}<div class="activity-detail">{{ item.detail | escape }}{% if item.shelf == "currently-reading" %} · currently reading{% endif %}{% if item.rating %} · {{ item.rating }}★{% endif %}</div>{% endif %}
