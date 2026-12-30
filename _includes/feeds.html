@@ -16,7 +16,7 @@ in _data/activity.json but are filtered out here. Currently-reading unaffected.
   {% assign sources = items | map: "source" | uniq %}
   <div class="activity-chips" role="group" aria-label="Filter activity by source">
     <button type="button" class="activity-chip is-active" data-filter="all" aria-pressed="true">All</button>
-    {% assign chip_defs = "snipd:Podcasts,goodreads:Books,instagram:Photos,instapaper:Articles,strava:Runs,lastfm:Songs,reviewing:Reviewing" | split: "," %}
+    {% assign chip_defs = "snipd:Podcasts,goodreads:Books,instagram:Photos,instapaper:Articles,strava:Runs,lastfm:Songs,reviewing:Reviewing,duolingo:Languages,movies:Movies" | split: "," %}
     {% for def in chip_defs %}
       {% assign parts = def | split: ":" %}
       {% if sources contains parts[0] %}
@@ -40,10 +40,12 @@ in _data/activity.json but are filtered out here. Currently-reading unaffected.
         {% when "strava" %}{% assign label = "Run" %}
         {% when "lastfm" %}{% assign label = "Song" %}
         {% when "reviewing" %}{% assign label = "Reviewing" %}
+        {% when "duolingo" %}{% assign label = "Duolingo" %}
+        {% when "movies" %}{% assign label = "Movie" %}
         {% else %}{% assign label = item.source | capitalize %}
       {% endcase %}
     <article class="activity-card" data-source="{{ item.source }}">
-      <a class="activity-thumb{% if item.source == 'goodreads' %} is-book{% endif %}" href="{{ item.url }}">
+      <a class="activity-thumb{% if item.source == 'goodreads' or item.source == 'movies' %} is-book{% endif %}" href="{{ item.url }}">
         {% if item.images %}
         <span class="ig-grid ig-grid-{{ item.images | size | at_most: 4 }}">
           {% for img in item.images limit: 4 %}<img src="{{ img | relative_url }}" alt="" loading="lazy">{% endfor %}
@@ -102,7 +104,7 @@ in _data/activity.json but are filtered out here. Currently-reading unaffected.
 .activity-badge{font-size:.68em;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#888;border-radius:3px;padding:.1em .45em}
 .badge-snipd{background:#7b5ea7}.badge-goodreads{background:#8a6d3b}.badge-instagram{background:#c13584}
 .badge-instapaper{background:#444}.badge-strava{background:#fc4c02}.badge-lastfm{background:#d51007}
-.badge-reviewing{background:#337ab7}
+.badge-reviewing{background:#337ab7}.badge-duolingo{background:#58cc02}.badge-movies{background:#b8860b}
 .activity-title{font-size:.92em;line-height:1.35}
 .activity-title a{color:#222;text-decoration:none}
 .activity-title a:hover{text-decoration:underline}

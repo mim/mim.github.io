@@ -2,6 +2,39 @@
  "generated": "2026-12-30",
  "items": [
   {
+   "source": "duolingo",
+   "id": "week-2026-12-28",
+   "title": "Duolingo",
+   "url": "https://www.duolingo.com/profile/MichaelMan91434",
+   "date": "2026-12-30",
+   "detail": "1,181-day streak · 267,189 XP",
+   "cover": "https://d3gq3s1iyyx31w.cloudfront.net/static/render/bg/BackgroundColor-10/Body-1/ClothingColor-1/CostumeArtboard-77/Expression-1/EyeColor-3/FacialHair-0/FacialHairColor-1/Glasses-0/GlassesColor-1/HasCostume-1/Headwear-0/HeadwearColor-1/MainHair-47/MainHairColor-2/Nose%20Piercing-0/Piercings-0/SkinTone-5/Wrinkles-0/large",
+   "snapshot": {
+    "total_xp": 267189,
+    "courses": {
+     "English": 495,
+     "French": 162895,
+     "Spanish": 598,
+     "Korean": 1543
+    },
+    "streak": 1181,
+    "current_course": "CHESS_CH"
+   },
+   "first_seen": "2026-12-30",
+   "week_start": "2026-12-28",
+   "baseline_snapshot": {
+    "total_xp": 267189,
+    "courses": {
+     "English": 495,
+     "French": 162895,
+     "Spanish": 598,
+     "Korean": 1543
+    },
+    "streak": 1181,
+    "current_course": "CHESS_CH"
+   }
+  },
+  {
    "source": "snipd",
    "type": "podcast",
    "date": "2026-12-30",
@@ -20,6 +53,18 @@
    "url": "https://share.snipd.com/episode/d8e2253e-62e4-4649-afaa-0066508daa86",
    "id": "d8e2253e-62e4-4649-afaa-0066508daa86",
    "cover": "https://image.simplecastcdn.com/images/bac1b529-5924-47d7-a26e-2bb1c59c1103/50804245-1abf-4570-8804-7f7d2865055c/3000x3000/ms-20now-20rebrand-with-20-3000x3000.jpg?aid=rss_feed"
+  },
+  {
+   "source": "movies",
+   "id": "avengers-doomsday-2026-12-29",
+   "title": "Avengers: Doomsday",
+   "date": "2026-12-29",
+   "detail": "Watched · 2026",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+   "images": [
+    "/assets/movies/avengers-doomsday.jpg"
+   ],
+   "first_seen": "2026-12-30"
   },
   {
    "source": "snipd",
@@ -52,6 +97,18 @@
    "cover": "https://megaphone-images.spotifycdn.com/podcasts/5fd2e0de-f1e7-11f1-8b1f-9ba3752c9eed/image/0681a5d242c284ec2474ad140f277b60.png?max-w=3000&max-h=3000&fit=crop&auto=format,compress"
   },
   {
+   "source": "movies",
+   "id": "the-princess-bride-2026-12-28",
+   "title": "The Princess Bride",
+   "date": "2026-12-28",
+   "detail": "Watched · 1987",
+   "url": "https://en.wikipedia.org/wiki/The_Princess_Bride",
+   "images": [
+    "/assets/movies/princess-bride.jpg"
+   ],
+   "first_seen": "2026-12-30"
+  },
+  {
    "source": "goodreads",
    "type": "book",
    "shelf": "currently-reading",
@@ -67,6 +124,18 @@
    "id": "9124969814",
    "detail": "Jon Gertner",
    "date_simulated": true
+  },
+  {
+   "source": "movies",
+   "id": "goldfinger-2026-12-27",
+   "title": "Goldfinger",
+   "date": "2026-12-27",
+   "detail": "Watched · 1964",
+   "url": "https://en.wikipedia.org/wiki/Goldfinger_(film)",
+   "images": [
+    "/assets/movies/goldfinger.jpg"
+   ],
+   "first_seen": "2026-12-30"
   },
   {
    "source": "snipd",
