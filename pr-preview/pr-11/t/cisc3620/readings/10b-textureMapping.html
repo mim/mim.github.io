@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Texture mapping, Part 2</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-11/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+  <link rel="stylesheet" href="../css/3620.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-11/t/cisc3620/readings/10b-textureMapping.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="texture-mapping-part-2">Texture mapping, Part 2</h1>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<p>This reading covers several important issues:</p>
+
+<ul>
+  <li>Loading multiple images to create an object</li>
+  <li>Repeating a texture a number of times</li>
+  <li>Modifying texture parameters in a geometry</li>
+  <li>Combining (blending) color and texture. The color might be computed from material and lighting.</li>
+</ul>
+
+<h2 id="texture-parameters">Texture Parameters</h2>
+
+<p>As we know, texture parameters are defined in the <em>geometry</em> , not the
+material. Suppose we have a simple image texture-mapped onto a plane, as we’ve
+seen with
+<a href="../demos/TextureMapping/PlaneBuffyTW.html">PlaneBuffyTW.html</a>, which
+just has two triangular faces. Given this, we can ask how the texture
+parameters are defined for each face. Here’s a figure that shows this:</p>
+
+<figure class="image ">
+  <img src="images/faceVertexUvs.svg" alt="The faceVertexUvs property is an array of an array of face descriptors." />
+  <figcaption>The faceVertexUvs property is an array of an array of face descriptors.</figcaption>
+</figure>
+
+<p>The <code class="language-plaintext highlighter-rouge">faceVertexUvs</code> property is an array of an array of
+“face descriptors”. Each face descriptor is an array of exactly three “face
+texture descriptors”, one for each vertex (a, b, and c). Each face texture
+descriptor is a <code class="language-plaintext highlighter-rouge">THREE.Vector2</code>.</p>
+
+<p>With this knowledge, we can reach into a geometry object to change the default
+texture coordinates. We’ll return to this later in the reading.</p>
+
+<h2 id="box-flag">Box Flag</h2>
+
+<p>Now let’s look at how textures work on a <code class="language-plaintext highlighter-rouge">BoxGeometry</code>.</p>
+
+<p>Take a look at this demo and read the code; it’s only a couple dozen lines of
+code, most of which you already know.</p>
+
+<p><a href="../demos/TextureMapping/BoxFlag.html">Box Flag</a></p>
+
+<p>In fact, the code conceals too much. It will take some work to figure out how
+the texture maps onto each side of the box. Furthermore, Three.js gives us no
+parameters to control how the texture is mapped onto the sides. We’ll learn
+how to do that.</p>
+
+<h2 id="modifying-texture-parameters">Modifying Texture Parameters</h2>
+
+<p>By looking at how the US Flag maps onto the box, we can deduce the texture
+parameters for each side. (What are they?) We can confirm this by looking at
+the source code for <code class="language-plaintext highlighter-rouge">THREE.BoxGeometry</code>.</p>
+
+<p>But, how to modify them? There are at least two basic approaches:</p>
+
+<ul>
+  <li>Figure out exactly the right indices into the face list, use them as indices into <code class="language-plaintext highlighter-rouge">faceVertexUvs</code> and modify the <code class="language-plaintext highlighter-rouge">THREE.Vector2</code> that have the texture parameters. This isn’t too hard for fairly simple geometries like the Plane or even a simple Box, but the indexing becomes much more difficult once you have a box with more than one segment along the width, height, or depth.</li>
+  <li>Determine a way to distinguish the faces we want to modify from the ones we don’t, and also devise a general replacement algorithm to map the old (s,t) to a new pair.</li>
+</ul>
+
+<p>To illustrate the latter approach, let’s take a look at a variation of the Box
+Flag that prints out the geometry of the box:</p>
+
+<p><a href="../demos/TextureMapping/BoxFlag-v2.html">BoxFlag-v2.html</a>: Box Flag
+with French Flag and Geometry display</p>
+
+<p>Suppose we want to modify the front side? Which faces are those? Is there any
+other way to characterize them? How about the faces with a normal vector like
+(0,0,1)? Alternatively, we could use the face with <code class="language-plaintext highlighter-rouge">materialIndex == 5</code>.</p>
+
+<p>Suppose we want to flip both texture parameters? (By “flip”, I mean change 0
+to 1 and 1 to 0, which would have the effect of flipping the direction of the
+texture on this face.) We could compute something like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">UV</span> <span class="o">=</span> <span class="p">...;</span> <span class="c1">// index into structure of coords</span>
+    <span class="nx">UV</span><span class="p">.</span><span class="nx">x</span> <span class="o">=</span> <span class="mi">1</span><span class="o">-</span><span class="nx">UV</span><span class="p">.</span><span class="nx">x</span><span class="p">;</span>
+    <span class="nx">UV</span><span class="p">.</span><span class="nx">y</span> <span class="o">=</span> <span class="mi">1</span><span class="o">-</span><span class="nx">UV</span><span class="p">.</span><span class="nx">y</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Alternatively, if we want to have repetitions on one side, say in a 2x3
+pattern, we could do something like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">UV</span> <span class="o">=</span> <span class="p">...;</span> <span class="c1">// index into structure of coords</span>
+    <span class="nx">UV</span><span class="p">.</span><span class="nx">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="nx">UV</span><span class="p">.</span><span class="nx">x</span><span class="p">;</span>
+    <span class="nx">UV</span><span class="p">.</span><span class="nx">y</span> <span class="o">=</span> <span class="mi">3</span><span class="o">*</span><span class="nx">UV</span><span class="p">.</span><span class="nx">y</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>Notice that if the texture parameter is a zero, multiplying it by 2 or 3
+doesn’t affect it, but if it’s a one, multiplying it by 2 or 3 gets us exactly
+the repetitions we want.</p>
+
+<p>Consequently, we could modify this geometry object, even if it had more
+segments, with code like this:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">geom</span> <span class="o">=</span> <span class="nx">cube</span><span class="p">.</span><span class="nx">geometry</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">faces</span> <span class="o">=</span> <span class="nx">geom</span><span class="p">.</span><span class="nx">faces</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">UVs</span> <span class="o">=</span> <span class="nx">geom</span><span class="p">.</span><span class="nx">faceVertexUvs</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+    <span class="k">for</span><span class="p">(</span> <span class="kd">var</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">faces</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">face</span> <span class="o">=</span> <span class="nx">faces</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+        <span class="c1">// modify (s,t) parameters to give 2x3 pattern on front face (4)</span>
+        <span class="k">if</span><span class="p">(</span> <span class="nx">face</span><span class="p">.</span><span class="nx">materialIndex</span> <span class="o">==</span> <span class="mi">4</span> <span class="p">)</span> <span class="p">{</span>
+            <span class="kd">var</span> <span class="nx">faceUV</span> <span class="o">=</span> <span class="nx">UVs</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+            <span class="c1">// for all three vertices</span>
+            <span class="k">for</span><span class="p">(</span> <span class="nx">j</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">j</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">;</span> <span class="nx">j</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+                <span class="kd">var</span> <span class="nx">UV</span> <span class="o">=</span> <span class="nx">faceUV</span><span class="p">[</span><span class="nx">j</span><span class="p">];</span>
+                <span class="nx">UV</span><span class="p">.</span><span class="nx">x</span> <span class="o">=</span> <span class="mi">2</span><span class="o">*</span><span class="nx">UV</span><span class="p">.</span><span class="nx">x</span><span class="p">;</span>
+                <span class="nx">UV</span><span class="p">.</span><span class="nx">y</span> <span class="o">=</span> <span class="mi">3</span><span class="o">*</span><span class="nx">UV</span><span class="p">.</span><span class="nx">y</span><span class="p">;</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>See it in action here:
+<a href="../demos/TextureMapping/BoxFlag-v3.html">BoxFlag-v3.html</a>, only we’ve
+switched to the US flag, since that makes repetitions more obvious, and we’ve
+used the <code class="language-plaintext highlighter-rouge">(1-UV.y)</code> trick to flip the texture vertically.</p>
+
+<h2 id="using-multiple-textures">Using Multiple Textures</h2>
+
+<p>First, take a look at this demo that Kelsey Reiman built for us a few years
+ago (rotate the cube with your mouse to see all 6 sides):</p>
+
+<p><a href="../demos/TextureMapping/mikeycube/threejsCube_multiTex.html">Mikey
+Cube</a></p>
+
+<p>Now, take a look at the source code that builds the cube:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">TW</span><span class="p">.</span><span class="nf">loadTextures</span><span class="p">(</span>
+        <span class="p">[</span> <span class="dl">'</span><span class="s1">mikeypics/mikey1.jpg</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mikeypics/mikey2.jpg</span><span class="dl">'</span><span class="p">,</span> 
+          <span class="dl">'</span><span class="s1">mikeypics/mikey3.jpg</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mikeypics/mikey4.jpg</span><span class="dl">'</span><span class="p">,</span>        
+          <span class="dl">'</span><span class="s1">mikeypics/mikey5.jpg</span><span class="dl">'</span><span class="p">,</span> <span class="dl">'</span><span class="s1">mikeypics/mikey6.jpg</span><span class="dl">'</span> <span class="p">],</span>
+        <span class="nf">function </span><span class="p">(</span><span class="nx">textures</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// create an array of materials from these textures</span>
+            <span class="kd">var</span> <span class="nx">mats</span> <span class="o">=</span> <span class="p">[];</span>
+            <span class="k">for</span><span class="p">(</span> <span class="kd">var</span> <span class="nx">i</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="nx">textures</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span> <span class="p">)</span> <span class="p">{</span>
+                <span class="nx">mats</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshBasicMaterial</span><span class="p">(</span> <span class="p">{</span><span class="na">map</span><span class="p">:</span> <span class="nx">textures</span><span class="p">[</span><span class="nx">i</span><span class="p">]}</span> <span class="p">));</span>
+            <span class="p">}</span>
+            <span class="c1">// create a cube using MeshFaceMaterial, one material for each face</span>
+            <span class="kd">var</span> <span class="nx">cube</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+                                       <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshFaceMaterial</span><span class="p">(</span> <span class="nx">mats</span> <span class="p">)</span> <span class="p">);</span>
+            <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">cube</span><span class="p">);</span>
+            <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+        <span class="p">});</span>
+</code></pre></div></div>
+
+<p>The <code class="language-plaintext highlighter-rouge">TW.loadTextures()</code> function loads an array of images and invokes the
+callback once all of them have been loaded.</p>
+
+<p>So, it’s pretty easy to put a different material on each side of a cube.</p>
+
+<p>Of course, as we discovered earlier, this is powerful, but only if you want to
+do what it makes easy. In particular, you have no control over the texture
+coordinates for each side. Suppose we want to put repetitions of some image on
+some side? We’d have to change all the texture parameters that are 1 to a 2,
+but just for that face. We’ll have to dig in to do that.</p>
+
+<h2 id="face-materials-and-texture-parameters">Face Materials and Texture Parameters</h2>
+
+<p>You probably won’t be surprised that with <code class="language-plaintext highlighter-rouge">THREE.MeshFaceMaterial</code>, each face
+has a <em>materialIndex</em> that indexes into the array of materials, and each
+material has its own texture.</p>
+
+<p>Thus, if we wanted to have a 2x3 pattern of Mikey on the front side
+<code class="language-plaintext highlighter-rouge">(materialIndex == 4)</code> of the cube, we could use code from above. That’s
+actually implemented in the <a href="../demos/TextureMapping/mikeycube/threejsCube_multiTex.html">Mikey
+Cube</a>
+example, bound to the ‘p’ key. Try it!</p>
+
+<h2 id="an-alternative-to-modifying-texture-parameters">An Alternative to Modifying Texture Parameters</h2>
+
+<p>The code above isn’t horrible, once we get the basic pattern, but it’s not
+trivial, either. You can see how it might be easier just to launch your
+favorite graphics editor (PhotoShop or whatever) and create a version of the
+image for the front of the cube that contains the repetitions you want.
+There’s certainly nothing wrong or disreputable about that approach.
+Sometimes, it’s clearly the only approach, if the modification you want is not
+something that can be done by setting texture parameters.</p>
+
+<p>For this course, I’d prefer you to try to program when you can, and photoshop
+when you must, but talk to me if you think that a graphics editor is the
+better way.</p>
+
+<h2 id="lighting-and-textures">Lighting and Textures</h2>
+
+<p>So far, we’ve just mapped textures onto plain white surfaces. In fact, the
+texture is <em>multiplied</em> by the color of the surface (depending on the shader).
+Consider the following demo:</p>
+
+<p><a href="../demos/TextureMapping/PlaneBuffyColored.html"> Buffy on a Colored
+Plane</a></p>
+
+<p>Now, if the color of the face isn’t direct color (<code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code>),
+but is a function of the material (<code class="language-plaintext highlighter-rouge">THREE.MeshPhongMaterial</code>) and lighting of
+the scene, you can easily see how we can combine this lighting information
+with a texture.</p>
+
+<p>One question, though, is what <em>color</em> the material should be. You can see that
+if the material has any <em>hue</em> , it might interact in odd-looking ways with the
+colors of the texture. Thus, it makes sense for the material to be <em>gray</em>. It
+will probably be a fairly light shade of gray, maybe even white, since
+lighting works by multiplying the material by a value less than one, so
+typically the result is darker than the original. However, it also depends on
+how many lights are in the scene, since the contributions of all the lights
+are added up, so colors can also get brighter, even over-driven. So, there’s
+still some artistic judgment involved.</p>
+
+<p>Consider one last demo:</p>
+
+<p><a href="../demos/TextureMapping/PlaneBuffySpotlit.html"> Buffy on a Spotlit
+Plane</a></p>
+
+<p>The trick here is to create a Phong material and then to set the <code class="language-plaintext highlighter-rouge">.map</code>
+property:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">mat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PhongMaterial</span><span class="p">();</span>  <span class="c1">// default is white</span>
+    <span class="nx">mat</span><span class="p">.</span><span class="nx">map</span> <span class="o">=</span> <span class="nx">texture</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="computing-lit-textures">Computing Lit Textures</h2>
+
+<p>Now that we know how to combine material and lighting with texture-mapping,
+consider what the graphics card is doing. For each pixel, it’s computing the
+entire Phong Model to yield values for RGB (which will often be all the same,
+if we have grayscale materials), then multiplying each component by the same
+component of the texture to yield the color of the pixel.</p>
+
+<p>Food for thought: When might you use colored material and grayscale textures?</p>
+
+<h2 id="coming-up">Coming Up</h2>
+
+<p>In the remaining reading and final lecture on texture-mapping, we’ll discuss:</p>
+
+<ul>
+  <li>Texture-mapping on objects other than planes and cubes</li>
+  <li>Looking at using <em>nearest</em> versus <em>interpolated</em> texture values</li>
+  <li>The representation of textures as arrays, and the representation of images in RGB, including the concept of accessing an array in row major order.</li>
+  <li>Bump mappings and environment mappings</li>
+</ul>
+
+<h2 id="loading-images-part-2-optional">Loading Images, Part 2 (Optional)</h2>
+
+<p>The last reading included a demo of Buffy texture-mapped onto a plane. Here’s
+a virtually identical demo showing an image file being loaded and texture-
+mapped onto the same plane we used before:</p>
+
+<p><a href="../demos/TextureMapping/PlaneHarry.html">Plane Harry Potter</a></p>
+
+<p>However, there’s a hitch with this version that we didn’t have with Buffy,
+namely the <a href="http://en.wikipedia.org/wiki/Same-
+origin_policy">Same-Origin Policy</a>, a security policy in web browsers. That policy covers
+XMLHttpRequests (Ajax requests) as well, which is where JavaScript code issues
+the request for the resource. So, even though the browser can request the
+image from the Harry Potter Wikia, our JavaScript code <em>can’t</em>.</p>
+
+<p>I tried the demo above on all three browsers I have handy on my Mac, and
+here’s what I get:</p>
+
+<p>Google Chrome (38.0.2125.104)</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> Uncaught SecurityError: Failed to execute 'texImage2D' on 'WebGLRenderingContext': the cross-origin image at [url] may not be loaded.  Firefox (33.0)
+
+ Error: WebGL: It is forbidden to load a WebGL texture from a cross-domain element that has not been validated with CORS. See https://developer.mozilla.org/en/WebGL/Cross-Domain_Textures   SecurityError: The operation is insecure.
+</code></pre></div></div>
+
+<p>Safari 6.0.5 (8536.30.1)</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code> Security_ERR: DOM Exception 18: An attempt was made to break through the security policy of the user agent. 
+</code></pre></div></div>
+
+<p>A solution could be CORS:</p>
+
+<ul>
+  <li><a href="http://enzolutions.com/articles/2014/05/31/what-is-cross-origin-resource-sharing-cors/">what is CORS</a>, which is short and readable</li>
+  <li><a href="http://en.wikipedia.org/wiki/Cross-origin_resource_sharing">CORS, Cross-origin resource sharing</a></li>
+  <li><a href="https://developer.mozilla.org/en/WebGL/Cross-Domain_Textures">Mozilla: Cross-Domain Textures</a></li>
+</ul>
+
+<p>If the site we are loading an image from allows CORS, we should be able to do
+so by adding an extra header to the request, using the following:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">THREE</span><span class="p">.</span><span class="nx">ImageUtils</span><span class="p">.</span><span class="nx">crossOrigin</span> <span class="o">=</span> <span class="dl">"</span><span class="s2">anonymous</span><span class="dl">"</span><span class="p">;</span>  <span class="c1">// or</span>
+    <span class="nx">THREE</span><span class="p">.</span><span class="nx">ImageUtils</span><span class="p">.</span><span class="nx">crossOrigin</span> <span class="o">=</span> <span class="dl">""</span><span class="p">;</span>           <span class="c1">// the default</span>
+</code></pre></div></div>
+
+<p>However, Scott has not yet been able get this to work, so for now, just keep
+the following in mind:</p>
+
+<blockquote>
+  <p>Your images have to be on the same computer as your JavaScript program.</p>
+</blockquote>
+
+<h2 id="working-locally-optional">Working Locally (Optional)</h2>
+
+<p>The Three.js people are aware of the issue with this Same-Origin Policy, and
+they also know how nice it is to work locally, as we do on the lab Macs or on
+our own laptops. In their online documentation, they wrote this nice
+explanation of <a href="https://threejs.org/docs/#manual/introduction/How-to-run-thing-locally"> how to run things locally.
+</a></p>
+
+<p>We will use the “Run a local server” option, using Python.  We did this in
+class, and the essentials are:</p>
+
+<ul>
+  <li>Start a terminal window</li>
+  <li><code class="language-plaintext highlighter-rouge">cd</code> to the directory that has your downloaded HTML file in it, such as <code class="language-plaintext highlighter-rouge">cd ~/Desktop</code>.</li>
+  <li>
+    <p>Start a web server on port 8000 (by default) using Python:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      python -m SimpleHTTPServer
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>Go back to your web browser and try the following URL, substituting your HTML filename for the <code class="language-plaintext highlighter-rouge">foo.html</code></p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      http://localhost:8000/foo.html
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h2 id="summary">Summary</h2>
+
+<p>Here’s what we learned</p>
+
+<ul>
+  <li>When loading images other than from our domain, we will probably run into a problem, violating the Same Origin Policy.</li>
+  <li>When loading images from the local machine, we can start up a web server using Python’s <code class="language-plaintext highlighter-rouge">SimpleHTTPServer</code> module.</li>
+  <li>We learned how a single image is mapped onto a <code class="language-plaintext highlighter-rouge">THREE.BoxGeometry</code> and a strategy for modifying the textures by iterating over all the faces, determining which ones we want to modify, and modifying each in a generic way.</li>
+  <li>We learned how to use <code class="language-plaintext highlighter-rouge">THREE.FaceMaterials</code> to map several images onto a single Box. We also learned how we might modify the texture parameters on particular faces by using <code class="language-plaintext highlighter-rouge">materialIndex</code>.</li>
+  <li>Finally, we looked at combining material and lighting with texture mapping. We’ll typically use gray materials with gray lights and colored textures.</li>
+</ul>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/10-texture-mapping-b.html">https://cs.wellesley.edu/~cs307/readings/10-texture-mapping-b.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>
