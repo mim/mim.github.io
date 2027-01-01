@@ -119,11 +119,13 @@ def instapaper():
     out, todo = [], []
     for b in rows:
         ts = b.get("time") or b.get("created_at") or b.get("timestamp")
-        d = None
+        d = dt = None
         if isinstance(ts, (int, float)):
-            d = datetime.fromtimestamp(ts, timezone.utc).date().isoformat()
+            when = datetime.fromtimestamp(ts, timezone.utc)
+            d, dt = when.date().isoformat(), when.isoformat()
         elif isinstance(ts, str):
             d = ts[:10]
+            dt = ts if "T" in ts else None
         bid = str(b.get("bookmark_id") or b.get("id") or b.get("url"))
         old = EXISTING.get(("instapaper", bid), {})
         # Cover cached in activity.json; cover_checked stops daily
@@ -133,7 +135,7 @@ def instapaper():
         it = item("instapaper", bid, b.get("title") or b.get("url"),
                   b.get("url"), d, type="article",
                   detail=urllib.parse.urlsplit(b.get("url") or "").netloc or None,
-                  cover=cover, cover_checked=checked)
+                  cover=cover, cover_checked=checked, datetime=dt)
         out.append(it)
         if not cover and not checked and b.get("url"):
             todo.append(it)
@@ -163,7 +165,8 @@ def lastfm():
         out.append(item("lastfm", f"{uts}-{t.get('name','')}",
                         f"{artist} – {t.get('name','')}", t.get("url"),
                         datetime.fromtimestamp(int(uts), timezone.utc).date().isoformat(),
-                        detail=t.get("album", {}).get("#text") or None, type="song"))
+                        detail=t.get("album", {}).get("#text") or None, type="song",
+                        datetime=datetime.fromtimestamp(int(uts), timezone.utc).isoformat()))
     return out
 
 def decode_polyline(encoded):
@@ -290,7 +293,8 @@ def strava():
                         f"https://www.strava.com/activities/{a['id']}",
                         (a.get("start_date_local") or "")[:10] or None,
                         detail=f"{a.get('type','')} · {km:.1f} km" if km else a.get("type"),
-                        type="activity", route=route, map=rmap, cover=photo))
+                        type="activity", route=route, map=rmap, cover=photo,
+                        datetime=a.get("start_date")))
     return out
 
 def instagram():
@@ -329,7 +333,8 @@ def instagram():
         caption = (m.get("caption") or "").strip()
         out.append(item("instagram", short, caption.split("\n")[0] or "Instagram post",
                         permalink, (m.get("timestamp") or "")[:10] or None,
-                        type="carousel", caption=caption, images=images))
+                        type="carousel", caption=caption, images=images,
+                        datetime=m.get("timestamp")))
     return out
 
 def duolingo():
@@ -427,14 +432,35 @@ def main():
             if not i.get("date") and old.get("date") and not (
                     i.get("shelf") == "read" and old.get("date_simulated")):
                 i["date"] = old["date"]
+            if not i.get("datetime") and old.get("datetime"):
+                i["datetime"] = old["datetime"]
             merged[key_of(i)] = {**old, **i}
             if i.get("shelf") == "read":
                 merged[key_of(i)].pop("date_simulated", None)
         print(f"{name}: {len(got)} items")
     # Dated items first (newest first); dateless (Goodreads) after, by rank.
+    # Sort by full datetime where the source provides one (Strava,
+    # Instapaper, Last.fm, Instagram; Milo-populated items may set
+    # "datetime" too) so same-day items interleave instead of clumping
+    # by source. Date-only items (books, movies, Snipd, Duolingo) sort
+    # at noon UTC on their date -- middle of the day's timed items,
+    # rather than all sinking below / floating above them. The
+    # template still displays only the date.
     def sort_key(i):
         if i.get("date"):
-            return (0, -date.fromisoformat(i["date"][:10]).toordinal(), i.get("rank", 0))
+            when = None
+            raw = i.get("datetime")
+            if raw:
+                try:
+                    when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+                except ValueError:
+                    when = None
+            if when is None:
+                d = date.fromisoformat(i["date"][:10])
+                when = datetime(d.year, d.month, d.day, 12, tzinfo=timezone.utc)
+            elif when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            return (0, -when.timestamp(), i.get("rank", 0))
         return (1, i.get("rank", 0), 0)
     items = sorted(merged.values(), key=sort_key)
     os.makedirs(os.path.dirname(DATA), exist_ok=True)

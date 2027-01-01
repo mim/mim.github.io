@@ -3,6 +3,10 @@ on:
   push:
     branches: [master]
   workflow_dispatch:
+  # Called by activity.yml after it commits new feed data: pushes made
+  # with GITHUB_TOKEN do not trigger the push workflow above, so the
+  # daily fetch would otherwise land in the repo but never deploy.
+  workflow_call:
 concurrency: production-deploy
 permissions:
   contents: write
@@ -10,7 +14,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
+      # ref: master (not the triggering SHA) so a workflow_call from
+      # activity.yml builds the commit it just pushed, not the older
+      # commit that started the scheduled run.
       - uses: actions/checkout@v4
+        with:
+          ref: master
       - uses: ruby/setup-ruby@v1
         with: { ruby-version: "3.3" }
       - name: Build site
