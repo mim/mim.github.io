@@ -2,6 +2,18 @@
  "generated": "2026-12-31",
  "items": [
   {
+   "source": "movies",
+   "id": "the-greatest-showman-2026-12-31",
+   "title": "The Greatest Showman",
+   "date": "2026-12-31",
+   "detail": "Watched · 2017",
+   "url": "https://en.wikipedia.org/wiki/The_Greatest_Showman",
+   "images": [
+    "/assets/movies/greatest-showman.jpg"
+   ],
+   "first_seen": "2026-12-31"
+  },
+  {
    "source": "duolingo",
    "id": "week-2026-12-28",
    "title": "Chess",
