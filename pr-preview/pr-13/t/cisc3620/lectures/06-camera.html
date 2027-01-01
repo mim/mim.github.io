@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Cameras</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="cameras">Cameras</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/06-camera.html">this CS 307 reading</a> and <a href="https://cs.wellesley.edu/~cs307/lectures/06.html">this CS 307 lecture</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<p style="display:none">
+\(
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>The pinhole camera and projections</li>
+  <li>The synthetic camera</li>
+  <li>Perspective matrices and perspective division</li>
+  <li>Perspective cameras in three.js</li>
+  <li>Exercises: projection math, setting up a camera</li>
+</ul>
+
+<hr /><h2 id="the-pinhole-camera">The pinhole camera</h2>
+
+<figure class="image stretch">
+  <img src="../lectures/img/pinholeCamera.jpg" alt="Pinhole camera" />
+  <figcaption>Pinhole camera</figcaption>
+</figure>
+
+<p>–</p><h3 id="the-camera-obscura">The camera obscura</h3>
+
+<figure class="image stretch">
+  <img src="../lectures/img/cameraObscura.jpg" alt="Camera obscura" />
+  <figcaption>Camera obscura</figcaption>
+</figure>
+
+<p>–</p><h3 id="the-pinhole-camera-model">The pinhole camera model</h3>
+
+<ul>
+  <li>Pinhole camera: box with tiny hole in front</li>
+  <li>Origin at the pinhole (“focal point”)</li>
+  <li>Axes and dimensions as shown</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/pinhole.png" alt="cutaway side view of pinhole camera" />
+  <figcaption>cutaway side view of pinhole camera</figcaption>
+</figure>
+
+<p>–</p><h3 id="similar-triangles">Similar triangles</h3>
+
+<ul>
+  <li>Rays of light from outside go through the hole and land on the back
+    <ul>
+      <li>Creating a sharp (but not very bright) image</li>
+    </ul>
+  </li>
+  <li>E.g., the ray from the top of the tree lands as shown</li>
+  <li>Only a single ray can land at each spot on the back</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/pinhole-and-tree2.png" alt="cutaway side view of pinhole camera and a tree" />
+  <figcaption>cutaway side view of pinhole camera and a tree</figcaption>
+</figure>
+
+<p>–</p><h3 id="points-to-notice">Points to notice:</h3>
+
+<ul>
+  <li>The <strong>projection</strong> of an image (such as the tree) can be computed using similar triangles</li>
+  <li>Images are upside-down</li>
+  <li>How does moving an object farther affect its image?</li>
+  <li>What happens to parallel lines?</li>
+</ul>
+
+<hr /><h2 id="computing-projection-by-similar-triangles">Computing Projection by Similar Triangles</h2>
+
+<ul>
+  <li>Suppose we want to compute the projection of the top of the tree.</li>
+  <li>Let the coordinates of the top of the tree be \((X,Y,Z)\).</li>
+  <li>We want to know the coordinates of the projection, \((x,y,z)\).</li>
+  <li>We can do this by similar triangles, using the two yellow triangles:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/pinhole-and-tree3.png" alt="the similar triangles used to compute the projection of the tree" />
+  <figcaption>the similar triangles used to compute the projection of the tree</figcaption>
+</figure>
+
+<p>–</p><h3 id="computing-projection-by-similar-triangles-1">Computing projection by similar triangles</h3>
+
+<ul>
+  <li>The height and base of the big triangle are \(Y\) and \(Z\).</li>
+  <li>The height and base of the little triangle are \(y\) and \(z\).</li>
+  <li>The base of the little triangle is <strong>known</strong>, it is \(d\)
+    <ul>
+      <li>it’s determined by the shape and size of our pinhole camera.</li>
+    </ul>
+  </li>
+  <li>By similar triangles, we know: \[ y/d = Y/Z \\ y = d \cdot Y/Z \\ y = Y/(Z/d) \]</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/pinhole-and-tree3.png" alt="the similar triangles used to compute the projection of the tree" />
+  <figcaption>the similar triangles used to compute the projection of the tree</figcaption>
+</figure>
+
+<p>–</p><h3 id="computing-projection">Computing projection</h3>
+
+<p>\[ y = Y/(Z/d) \]</p>
+
+<ul>
+  <li>Everything on the right hand side is known</li>
+  <li>So we can compute the projection of any point
+    <ul>
+      <li>from the depth of our pinhole camera</li>
+      <li>and the location of the point</li>
+    </ul>
+  </li>
+  <li>The weird-looking notation of dividing by \(Z/d\)
+    <ul>
+      <li>is because of the way we will use this in our projection matrix.</li>
+    </ul>
+  </li>
+  <li>Projecting the \(X\) coordinate works the same way.</li>
+</ul>
+
+<hr /><h2 id="the-synthetic-camera">The Synthetic Camera</h2>
+
+<ul>
+  <li>There are some hassles with signs in the pinhole camera
+    <ul>
+      <li>Should the \(z\) value for the tree be negative?</li>
+    </ul>
+  </li>
+  <li>Also, the image ends up being upside down.</li>
+  <li>In CG, since we’re really only interested in the mathematics of projection, we use a <strong>synthetic</strong> camera,
+    <ul>
+      <li>in which the image plane is placed on the same side of the origin as the scene.</li>
+    </ul>
+  </li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/synthetic-and-tree.png" alt="The synthetic camera has the image plane between the focal point and the scene" />
+  <figcaption>The synthetic camera has the image plane between the focal point and the scene</figcaption>
+</figure>
+
+<p>–</p><h3 id="the-synthetic-camera-1">The synthetic camera</h3>
+
+<ul>
+  <li>In CG, we can put the image plane <em>in front</em> of the focal point. This means the image is right side up.</li>
+  <li>Mathematically, we’ll make the origin be the focal point, with the camera pointing down the negative z axis.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/synthetic-and-tree.png" alt="The synthetic camera has the image plane between the focal point and the scene" />
+  <figcaption>The synthetic camera has the image plane between the focal point and the scene</figcaption>
+</figure>
+
+<p>–</p><h3 id="the-view-frustum">The view frustum</h3>
+
+<ul>
+  <li>The image plane is the top of a <strong>frustum</strong> (a truncated pyramid).</li>
+  <li>The frustum is also our <strong>view volume</strong>. Anything outside the view volume is “clipped” away and not visible in the rendered image.</li>
+  <li>Note that this also means that the CG system can’t see infinitely far. That’s because it needs to calculate relative depth, and it can’t make infinitely fine distinctions.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/ViewFrustum.svg" alt="The view frustum (By MithrandirMage)" />
+  <figcaption>The view frustum (By MithrandirMage)</figcaption>
+</figure>
+
+<p>–</p><h3 id="demo-synthetic-camera-view-volume-frustum">Demo: Synthetic camera view volume: Frustum</h3>
+
+<iframe height="600" style="width: 100%;" scrolling="no" title="Frustum demo" src="https://codepen.io/asterix77/embed/xxGpBzw?height=600&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/xxGpBzw">Frustum demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="demo-camera-with-helper">Demo: Camera with helper</h3>
+
+<iframe height="599" style="width: 100%;" scrolling="no" title="Camera helper demo" src="https://codepen.io/asterix77/embed/dyoJrxR?height=599&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/dyoJrxR">Camera helper demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="perspective-matrices-and-perspective-division">Perspective Matrices and Perspective Division</h2>
+
+<ul>
+  <li>We want to perform projection using matrix multiplication
+    <ul>
+      <li>For the same reason that we want to perform all of our affine transformations using matrix multiplication</li>
+    </ul>
+  </li>
+  <li>There are two kinds of projection available in OpenGL and Three.js: orthographic and perspective</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/orthographicVsPerspectiveFrustum.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<p>–</p><h3 id="orthographic-vs-perspective-projection">Orthographic vs perspective projection</h3>
+
+<figure class="image stretch">
+  <img src="img/orthographicVsPerspectiveFrustum.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<figure class="image stretch">
+  <img src="img/orthographicVsPerspective.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<p>–</p><h3 id="orthographic-parallel-projection">Orthographic (parallel) projection</h3>
+
+<ul>
+  <li>For orthographic projection, the view volume is a rectangular box</li>
+  <li>We project by squeezing out one dimension.</li>
+  <li>Useful for architectural drawings and situations where there really isn’t any perspective.</li>
+  <li>If we align the direction of projection (DOP) with the Z axis, this kind of projection amounts to setting the Z coordinate of all points to zero.</li>
+</ul>
+
+<p>–</p><h3 id="orthographic-projection-math">Orthographic projection math</h3>
+
+<ul>
+  <li>If we again let the scene coordinates be \((X,Y,Z)\) and projected coordinates be \((x,y,z)\)</li>
+  <li>
+    <p>Orthographic projection can be expressed as multiplication by a projection matrix: \[ \vecIV{x}{y}{z}{1} = \left[ \begin{array}{rrrr} 1  &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{array} \right] \vecIV{X}{Y}{Z}{1} \]</p>
+  </li>
+  <li>In this case, \(x=X\), \(y=Y\), and the \(z\) coordinate is \(0\) for all points.</li>
+</ul>
+
+<p>–</p><h3 id="perspective-projection">Perspective projection</h3>
+
+<ul>
+  <li>Vision and (normal) photography obey perspective projection</li>
+  <li>If the origin is the center of projection (COP) and the image plane is parallel to the \(Z=0\) plane (the XY plane)</li>
+  <li>We can compute the projection of each point using the similar triangles calculation, dividing each \(Y\) and \(X\) coordinate by \(Z/d\).</li>
+  <li>The matrix for perspective projection isn’t obvious.
+    <ul>
+      <li>It involves using homogeneous coordinates and leaving part of the calculation undone.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="perspective-projection-1">Perspective projection</h3>
+
+<ul>
+  <li>The calculation left undone is called <strong>perspective division</strong>.</li>
+  <li>The idea is to define the homogeneous coordinate \((x, y, z, w)\) as equivalent to \((x/w, y/w, z/w, 1)\)
+    <ul>
+      <li>Then we can divide by \(w\) to get the “canonical” version</li>
+    </ul>
+  </li>
+  <li>If \(w=1\), this doesn’t change our ordinary vertices.</li>
+  <li>If, however, \(w\) has the value \(Z/d\), this perspective division accomplishes what we did earlier in our similar triangles: \[ y = Y/(Z/d) \]</li>
+</ul>
+
+<p>–</p><h3 id="perspective-matrix">Perspective matrix</h3>
+
+<ul>
+  <li>Therefore the perspective matrix is a matrix that accomplishes setting \(w=Z/d\) and leaves the other coordinates unchanged.</li>
+</ul>
+
+<p>–</p><h3 id="perspective-matrix-1">Perspective matrix</h3>
+
+<ul>
+  <li>Therefore the perspective matrix is a matrix that accomplishes setting \(w=Z/d\) and leaves the other coordinates unchanged.</li>
+  <li>Since the last row of the matrix computes \(w\)
+    <ul>
+      <li>all we need to do is put \(1/d\) in the Z column of the last row.</li>
+    </ul>
+  </li>
+  <li>The perspective projection matrix, then, is just the following matrix: \[
+\left[ \begin{array}{rrrr} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0
+\\ 0 &amp; 0 &amp; 1/d &amp; 0 \end{array} \right] \]</li>
+</ul>
+
+<p>–</p><h3 id="perspective-matrix-application">Perspective matrix application</h3>
+
+<ul>
+  <li>
+    <p>Let’s consider how this matrix transforms an arbitrary point, \((X,Y,Z)\): \[
+\vecIV{x}{y}{z}{w} = \left[ \begin{array}{rrrr} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp;
+0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1/d &amp; 0 \end{array} \right] \vecIV{X}{Y}{Z}{1}
+\]</p>
+  </li>
+  <li>
+    <p>In this case, \(x=X\), \(y=Y\), \(z=Z\), and \(w=Z/d\).</p>
+  </li>
+</ul>
+
+<p>–</p><h3 id="perspective-matrix-application-1">Perspective matrix application</h3>
+
+<ul>
+  <li>To transform the result into a vector with \( w=1 \)
+    <ul>
+      <li>we do the perspective division step</li>
+      <li>i.e., we divide all the components by \( Z/d \), yielding: \[
+\vecIV{x/(Z/d)}{y/(Z/d)}{z/(Z/d)}{1} = \frac{1}{Z/d} \vecIV{x}{y}{z}{Z/d} \]</li>
+    </ul>
+  </li>
+  <li>This is exactly the point we want, namely the projection of the original point onto an image plane at a distance of \( d \).</li>
+</ul>
+
+<hr /><h2 id="perspective-cameras-in-threejs">Perspective Cameras in Three.js</h2>
+
+<ul>
+  <li>In Three.js, we set up a perspective camera like this:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      <span class="kd">var</span> <span class="nx">camera</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PerspectiveCamera</span><span class="p">(</span><span class="nx">fov</span><span class="p">,</span> <span class="nx">aspect_ratio</span><span class="p">,</span> <span class="nx">near</span><span class="p">,</span> <span class="nx">far</span><span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li>We’ll think of this API as setting up the camera <em>shape</em> (the geometry of the frustum).</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/ViewFrustum.svg" alt="The view frustum (By MithrandirMage)" />
+  <figcaption>The view frustum (By MithrandirMage)</figcaption>
+</figure>
+
+<p>–</p><h3 id="perspective-cameras-in-threejs-1">Perspective cameras in three.js</h3>
+
+<ul>
+  <li>The perspective and orthographic projections work when the axis is aligned with the Z axis.
+    <ul>
+      <li>This is the same as the initial coordinate system in WebGL.</li>
+      <li>But what if we don’t want our scene/camera set up this way?</li>
+    </ul>
+  </li>
+  <li>The earlier demos showed how we can <em>locate</em> and <em>point</em> the camera.</li>
+  <li>The frustum demo, for example, included the following <code class="language-plaintext highlighter-rouge">setupCamera()</code> function:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">setupCamera</span><span class="p">()</span> <span class="p">{</span>
+        <span class="kd">var</span> <span class="nx">cp</span> <span class="o">=</span> <span class="nx">cameraParams</span><span class="p">;</span>      <span class="c1">// just a shorthand for this function</span>
+        <span class="nx">frustumCamera</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PerspectiveCamera</span><span class="p">(</span><span class="nx">cp</span><span class="p">.</span><span class="nx">fov</span><span class="p">,</span>
+                                                    <span class="nx">cp</span><span class="p">.</span><span class="nx">aspectRatio</span><span class="p">,</span>
+                                                    <span class="nx">cp</span><span class="p">.</span><span class="nx">near</span><span class="p">,</span>
+                                                    <span class="nx">cp</span><span class="p">.</span><span class="nx">far</span><span class="p">);</span>
+        <span class="c1">// set location</span>
+        <span class="nx">frustumCamera</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">cp</span><span class="p">.</span><span class="nx">eyeX</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">eyeY</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">eyeZ</span><span class="p">);</span>
+        <span class="c1">// Cameras inherit an "up" vector from Object3D.</span>
+        <span class="nx">frustumCamera</span><span class="p">.</span><span class="nx">up</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="nx">cp</span><span class="p">.</span><span class="nx">upX</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">upY</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">upZ</span><span class="p">);</span>
+        <span class="c1">// The lookAt method computes the camera direction and orientation</span>
+        <span class="c1">// from its position and up parameters, and the input arguments</span>
+        <span class="c1">// specifying the location of the 'at' point</span>
+        <span class="nx">frustumCamera</span><span class="p">.</span><span class="nf">lookAt</span><span class="p">(</span><span class="nx">cp</span><span class="p">.</span><span class="nx">atX</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">atY</span><span class="p">,</span> <span class="nx">cp</span><span class="p">.</span><span class="nx">atZ</span><span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="perspective-cameras-in-threejs-2">Perspective cameras in three.js</h3>
+
+<p>This function sets up three additional components of the camera projection geometry:</p>
+
+<ul>
+  <li>The “eye” point is the location of the focal point (also known as the “center of projection” or COP)</li>
+  <li>The “at” point is the location of some point in the direction we want the camera to face.
+    <ul>
+      <li>This point projects to the center of the picture.</li>
+    </ul>
+  </li>
+  <li>The “up” vector indicates which direction, projected onto the image plane, is the same as the vertical direction on the monitor.
+    <ul>
+      <li>Note that it is a <strong>vector,</strong> not a point.</li>
+      <li>It captures, for example, landscape versus portrait.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="threejs-camera-summary">Three.js camera summary:</h3>
+
+<ul>
+  <li>the camera is positioned at a point called <em>eye</em>, <code class="language-plaintext highlighter-rouge">(eyeX,eyeY,eyeZ)</code>,</li>
+  <li>facing a point called <em>at</em>, <code class="language-plaintext highlighter-rouge">(atX,atY,atZ)</code>,</li>
+  <li>and oriented in a direction defined by the <em>up</em> vector, <code class="language-plaintext highlighter-rouge">(upX,upY,upZ)</code></li>
+</ul>
+
+<p>–</p><h3 id="lets-look-at-the-camera-helper-demo-again">Let’s look at the camera helper demo again</h3>
+
+<iframe height="599" style="width: 100%;" scrolling="no" title="Camera helper demo" src="https://codepen.io/asterix77/embed/dyoJrxR?height=599&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/dyoJrxR">Camera helper demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="a-camera-is-also-an-object3d">A camera is also an Object3D</h3>
+
+<ul>
+  <li>So you can set its position using <code class="language-plaintext highlighter-rouge">position.set()</code>
+    <ul>
+      <li>or with other means of positioning objects</li>
+    </ul>
+  </li>
+  <li>And it can be rotated as well.</li>
+  <li>All instances of <code class="language-plaintext highlighter-rouge">Object3D()</code> also have an <code class="language-plaintext highlighter-rouge">up</code> attribute like cameras</li>
+  <li>They also have a method <code class="language-plaintext highlighter-rouge">lookAt()</code>
+    <ul>
+      <li>Which points an object to face a particular point</li>
+      <li>You should use this method <em>last</em> , after setting the location and up vector for the camera.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="camera-motion-terminology">Camera motion terminology</h3>
+
+<ul>
+  <li>pan: rotating a fixed camera around a vertical axis</li>
+  <li>tilt: rotating a fixed camera around a horizontal axis</li>
+  <li>zoom: adjusting the lens to zoom in or out (this adjusts the frustum)</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/cameraMotion.jpg" alt="Camera motion terminology" />
+  <figcaption>Camera motion terminology</figcaption>
+</figure>
+
+<hr /><h2 id="rendering">Rendering</h2>
+
+<ul>
+  <li>We will always need a <code class="language-plaintext highlighter-rouge">THREE.Renderer</code> object.</li>
+  <li>This object has a method, called <code class="language-plaintext highlighter-rouge">render()</code>, that takes a scene and a camera and renders the scene using
+the camera.</li>
+  <li>Any time you adjust your scene or your camera, you’ll want to reinvoke this function.</li>
+  <li>If you have globals holding your camera and your scene, you might just define a simpler wrapper function to do the rendering:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">render</span><span class="p">()</span> <span class="p">{</span>
+            <span class="nx">renderer</span><span class="p">.</span><span class="nf">render</span><span class="p">(</span> <span class="nx">scene</span><span class="p">,</span> <span class="nx">camera</span> <span class="p">);</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="tw-makes-this-a-little-easier">TW makes this a little easier</h3>
+
+<p>Here’s how this happens without TW</p>
+
+<p>You can see the whole code in action in this demo of a Simple Camera Without TW:</p>
+
+<iframe height="599" style="width: 100%;" scrolling="no" title="Simple camera not using TW" src="https://codepen.io/asterix77/embed/WNvdWGB?height=599&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/WNvdWGB">Simple camera not using TW</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="tw-makes-this-a-little-easier-1">TW makes this a little easier</h3>
+
+<p>Here’s how this happens with TW</p>
+
+<iframe height="598" style="width: 100%;" scrolling="no" title="Simple camera using TW" src="https://codepen.io/asterix77/embed/xxGpeVg?height=598&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/xxGpeVg">Simple camera using TW</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="exercise-perspective-projection">Exercise: Perspective Projection</h2>
+
+<ul>
+  <li>Assume a synthetic camera with the image plane (near plane) at a distance d from the center of projection (COP).</li>
+  <li>Suppose the scene contains a tree of height H at a distance D from the COP.</li>
+  <li>What is the height of the projected tree?</li>
+</ul>
+
+<p>–</p><h3 id="solution">Solution</h3>
+
+<blockquote>
+  <p>H*(d/D)</p>
+</blockquote>
+
+<p>–</p><h3 id="vanishing-points">Vanishing points</h3>
+
+<ul>
+  <li>Perspective: projections shrink with distance.</li>
+  <li>This also gives us vanishing points</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Vanishing_Point_of_Railway.jpg/1024px-Vanishing_Point_of_Railway.jpg" alt="Vanishing point" />
+  <figcaption>Vanishing point</figcaption>
+</figure>
+
+<p>–</p><h3 id="exercise-vanishing-point">Exercise: Vanishing point</h3>
+
+<ul>
+  <li>With the standard camera (COP at the origin, looking down the -Z axis)</li>
+  <li>and the image plane at Z=-3</li>
+  <li>find the projection of (7,8,-9).</li>
+</ul>
+
+<p><img src="../lectures/img/point-projection.png" alt="point projection" /></p>
+
+<p>–</p><h3 id="solution-1">Solution</h3>
+
+<p>For X: \[
+X/x = Z/z  \
+
+7/x = -9/-3  \
+
+x = 7/(-9/-3)   \
+
+x = 7/3
+\]</p>
+
+<p>For Y: \[
+Y/y = Z/z  \
+
+8/y = -9/-3  \
+
+y = 8/(-9/-3)  \
+
+y = 8/3
+\]</p>
+
+<p>–</p><h3 id="solution-continued">Solution (continued)</h3>
+
+<p>For the entire point, P: projection of P \[
+= (7/3, 8/3, -3)  \
+
+= (1/3) \cdot P
+\]</p>
+
+<ul>
+  <li>and 1/3 is just 1/near</li>
+  <li>where “near” is the distance from the COP to the image plane</li>
+</ul>
+
+<hr /><h2 id="exercise-play-with-camera-helper-demo">Exercise: Play with camera helper demo</h2>
+
+<iframe height="599" style="width: 100%;" scrolling="no" title="Camera helper demo" src="https://codepen.io/asterix77/embed/dyoJrxR?height=599&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/dyoJrxR">Camera helper demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="exercises-setting-up-a-camera">Exercises: Setting up a Camera</h2>
+
+<ul>
+  <li>Using this <a href="https://codepen.io/asterix77/pen/RwPxzjp">town-view-before</a></li>
+  <li>Set up a camera to view the snowman from above and to the right.</li>
+  <li>You might find it helpful to use the following <a href="https://codepen.io/asterix77/pen/ExjoBox?editors=1010">town-view-gui</a>.</li>
+  <li>Define a function to set up the camera the way you want.</li>
+  <li>Replace <code class="language-plaintext highlighter-rouge">TW.cameraSetup()</code> with your new camera.</li>
+  <li>Your result might look like <a href="https://codepen.io/asterix77/pen/gOpoNvG?editors=1010">town-view</a></li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-scene.png" alt="Target view" />
+  <figcaption>Target view</figcaption>
+</figure>
+
+<hr /><h2 id="exercise-zooming-vs-dollying">Exercise: Zooming vs. Dollying</h2>
+
+<ul>
+  <li>Is there any difference between
+    <ul>
+      <li><em>zooming in,</em> keeping the eye point the same and reducing the FOV</li>
+      <li><em>dollying in,</em> keeping the FOV the same and moving the camera closer</li>
+    </ul>
+  </li>
+  <li>Let’s try to experience the effects of these changes to the camera setup.</li>
+</ul>
+
+<p>–</p><h3 id="zooming-vs-dollying">Zooming vs Dollying</h3>
+
+<ul>
+  <li>Add a wireframe box to the scene that fits snuggly around the head of the snowman.</li>
+  <li>Then try to set the camera parameters so that the scene appears like this:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-init.png" alt="Initial snowman view" />
+  <figcaption>Initial snowman view</figcaption>
+</figure>
+
+<p>–</p><h3 id="zooming-vs-dollying-hints">Zooming vs Dollying hints</h3>
+
+<ul>
+  <li><strong>Hints:</strong> the camera is positioned 5 units in front of the center of the snowman’s head (at the same x and y coordinates as this center point)</li>
+  <li>and is <em>looking at</em> this center point.</li>
+  <li>Set the <code class="language-plaintext highlighter-rouge">fov</code> to achieve the above appearance.</li>
+</ul>
+
+<p>–</p><h3 id="zooming-vs-dollying-setting-1">Zooming vs Dollying: Setting 1</h3>
+
+<ul>
+  <li>Try to set the camera parameters to reproduce each of the following views</li>
+  <li>One requires dollying, the other zooming</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-up-close.png" alt="Target view 1" />
+  <figcaption>Target view 1</figcaption>
+</figure>
+
+<p>–</p><h3 id="zooming-vs-dollying-setting-2">Zooming vs Dollying: Setting 2</h3>
+
+<ul>
+  <li>Try to set the camera parameters to reproduce each of the following views</li>
+  <li>One requires dollying, the other zooming</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-zoomed-in.png" alt="Target view 2" />
+  <figcaption>Target view 2</figcaption>
+</figure>
+
+<p>–</p><h3 id="zooming-vs-dollying-solution">Zooming vs Dollying solution</h3>
+
+<ul>
+  <li><em>Which figure was created by zooming, and which by dollying?</em></li>
+  <li>Your solutions might be like <a href="https://codepen.io/asterix77/pen/YzXYojZ?editors=1010">snowman-dolly</a> and <a href="https://codepen.io/asterix77/pen/MWwrMBR?editors=1010">snowman-zoom</a>.</li>
+</ul>
+
+<hr /><h2 id="vup">Vup</h2>
+
+<ul>
+  <li>
+    <p>Most of the time, Vup is very simple: we have \[ V_\mathrm{up} = (0, 1, 0)
+\]</p>
+  </li>
+  <li>If we want something different, though, Vup can be confusing.</li>
+  <li>Try to imagine it this way:
+    <ul>
+      <li>Visualize the Vup vector in 3D space, along with the image plane.</li>
+      <li><em>Project</em> the Vup vector onto the image plane</li>
+      <li>The frustum spins around the VPN (view plane normal) so that the Vup vector is <em>parallel to the left/right edges</em>.</li>
+      <li>When the top of the frustum is mapped onto the canvas, the Vup vector is parallel to the left/right edge of the canvas.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="vup-1">Vup</h3>
+
+<ul>
+  <li>There are two important consequences of the way Vup works:
+    <ul>
+      <li>The Vup vector can’t project to a point, which means it can’t be parallel or anti-parallel to the VPN.</li>
+      <li>Any change to the Vup vector that doesn’t change the direction of its projection on the image plane <em>doesn’t</em> affect anything. The image is still oriented the same way.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="exercise-changing-vup">Exercise: Changing Vup</h3>
+
+<ul>
+  <li>Let’s try to experiment with changing Vup</li>
+  <li>Try to reproduce the below view
+    <ul>
+      <li>Think about what Vup might be.</li>
+      <li>Set up the camera for each scene.</li>
+    </ul>
+  </li>
+  <li>Your solutions might be like <a href="https://codepen.io/asterix77/pen/qBdpzQN?editors=1010">snowman-close-angled</a></li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-up-close-angled.png" alt="Target view 1" />
+  <figcaption>Target view 1</figcaption>
+</figure>
+
+<p>–</p><h3 id="exercise-changing-vup-2">Exercise: Changing Vup 2</h3>
+
+<ul>
+  <li>Let’s try to experiment with changing Vup</li>
+  <li>Try to reproduce the below view
+    <ul>
+      <li>Think about what Vup might be.</li>
+      <li>Set up the camera for each scene.</li>
+    </ul>
+  </li>
+  <li>Your solutions might be like <a href="https://codepen.io/asterix77/pen/KKpZjbE?editors=1010">snowman-close-overhead</a></li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/snowman-up-close-overhead.png" alt="Target view 2" />
+  <figcaption>Target view 2</figcaption>
+</figure>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Lecture 01: Computer Graphics</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                <link rel="stylesheet" href="../css/3620.css">
+                
+                
+                
+                <script type="text/javascript" src="//code.jquery.com/jquery-3.0.0.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/dat.gui.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/three.min.js"></script>
+                
+                <script type="text/javascript" src="../libs/tw.js"></script>
+                
+                <script type="text/javascript" src="../libs/OrbitControls.js"></script>
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+                <script type="text/javascript" src="../js/google-code-prettify/prettify.js"></script>
+                
+                <script type="text/javascript" src="../js/custom.js"></script>
+                
+                <script type="text/javascript" src="../js/307.js"></script>
+                
+                <script type="text/javascript" src="../js/activities.js"></script>
+                
+                <script type="text/javascript" src="01-intro.js"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="lecture-01-computer-graphics">Lecture 01: Computer Graphics</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/lectures/01-intro.html">CS 307 lecture 1</a> which is copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+<hr /><h2 id="what-is-cg">What is CG?</h2>
+
+<ul>
+  <li>it’s <em>not</em> drawing/painting with the computer</li>
+  <li>it’s <em>modeling</em> and <em>rendering</em></li>
+</ul>
+
+<p>What are some common applications of CG?</p>
+
+<p>Let’s look at some <a href="http://m.mr-pc.org/t/cisc3620/2020sp/Lecture01.pdf">examples…</a></p>
+
+<ul>
+  <li><em>What do we need to model</em> in order to render these graphical images?</li>
+</ul>
+
+<hr /><h2 id="demos">Demos</h2>
+
+<p>Before we dig into the material of the course, let’s look at a few demos:</p>
+
+<ul>
+  <li><a href="http://threejs.org/examples/">Many three.js examples</a>, including:
+    <ul>
+      <li><a href="https://threejs.org/examples/webgl_points_sprites.html">Particle sprites</a></li>
+      <li><a href="https://threejs.org/examples/misc_controls_orbit.html">Orbit controls</a></li>
+      <li><a href="https://threejs.org/examples/webgl_shadowmap.html">Shadowmaps</a></li>
+    </ul>
+  </li>
+  <li><a href="http://www.vill.ee/eye/">Fancy eye demo</a></li>
+  <li><a href="http://davidscottlyons.com/threejs-intro/videos/webgl-demos.mp4">Highlight reel</a></li>
+</ul>
+
+<hr /><h2 id="about-cisc-3620">About CISC 3620</h2>
+
+<p>What is this course like?</p>
+
+<ul>
+  <li>First, this is a programming course.</li>
+  <li>All the assignments involve writing JavaScript code.
+    <ul>
+      <li>The advantage of JavaScript is that it runs in pretty much every web browser.</li>
+      <li>The disadvantage is that its debugging environments are still improving.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="about-cisc-3620-1">About CISC 3620</h3>
+
+<ul>
+  <li>The course is fairly mathematical</li>
+  <li>We will learn about the math that underlies all those pretty pictures:
+    <ul>
+      <li>algebra</li>
+      <li>geometry</li>
+      <li>trigonometry</li>
+      <li>calculus</li>
+      <li>some linear algebra</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="course-website"><a href="http://mr-pc.org/t/cisc3620/">Course website</a></h3>
+
+<p><img src="../images/website.png" alt="" /></p>
+
+<p>–</p><h3 id="syllabus"><a href="http://m.mr-pc.org/t/cisc3620/2020sp/syllabus.pdf">Syllabus</a></h3>
+
+<p><img src="../images/syllabus.png" alt="" /></p>
+
+<p>–</p><h3 id="about-me"><a href="http://mr-pc.org">About me</a></h3>
+
+<p><img src="../images/mrpc.png" alt="" /></p>
+
+<p>–</p><h3 id="about-you">About you</h3>
+
+<ul>
+  <li>Name</li>
+  <li>Year</li>
+  <li>Major</li>
+  <li>Graphics area/application you are most interested in</li>
+</ul>
+
+<hr /><h2 id="basics">Basics</h2>
+
+<p><img src="img/barnNH.png" alt="" /></p>
+
+<p>Make a simple sketch of this barn, and discuss:</p>
+
+<div class="container" style="display: flex;">
+<div class="flex-col" data-markdown="">
+
+  * vertices 
+  * camera position 
+  * camera direction 
+  * image plane 
+
+</div>
+
+<div class="flex-col" data-markdown="">
+
+  * _projection_
+  * reflection 
+  * color 
+
+</div>
+</div>
+
+<p>–</p><h3 id="basics-1">Basics</h3>
+
+<p><img src="img/barnNH.png" alt="" /></p>
+
+<p>The purpose of sketching the barn is to raise the following concepts. These
+are the <strong>fundamental concepts of computer graphics</strong> :</p>
+
+<div class="container" style="display: flex;">
+<div class="flex-col" data-markdown="">
+
+  * Object modeling 
+  * Camera placement and shape of viewed region 
+  * Material 
+
+</div>
+
+<div class="flex-col" data-markdown="">
+
+  * Lighting 
+  * Texture mapping 
+  * Modeling curves and surfaces 
+  * Animation 
+
+</div>
+</div>
+
+<p>–</p><h3 id="the-barn">The Barn</h3>
+
+<p>Here’s the CG equivalent of the sketch we just made: the <a href="https://codepen.io/asterix77/pen/bGNyGYJ">barn</a>.</p>
+
+<div id="barnDiv"></div>
+
+<hr /><h2 id="some-concepts-and-terminology">Some Concepts and Terminology</h2>
+
+<ul>
+  <li>Our software “constructs” a 3D model of our object or scene
+    <ul>
+      <li>Out of vertices, faces, surfaces, control points</li>
+    </ul>
+  </li>
+  <li>These are sent to the graphics card
+    <ul>
+      <li>Which <em>renders</em> the scene as a raster image of pixels</li>
+    </ul>
+  </li>
+  <li>These are written into the frame buffer
+    <ul>
+      <li>where they stay in order to drive the display.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="graphics-computer">Graphics Computer</h3>
+
+<p><a href="https://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Hardware.png"><img src="img/Graphics3D_Hardware.png" alt="" /></a></p>
+
+<div class="container" style="display: flex;">
+<div class="flex-col" data-markdown="">
+
+  * Processor 
+  * Memory 
+  * Output Devices: typically a monitor
+
+</div>
+
+<div class="flex-col" data-markdown="">
+
+  * [Frame Buffer (framebuffer)](http://en.wikipedia.org/wiki/Frame_buffer)
+  * Input Devices: keyboards, mice, trackballs, video game controllers, etc. 
+
+</div>
+</div>
+
+<p>–</p><h3 id="pixels">Pixels</h3>
+
+<p><img src="img/luxoCombo.png" alt="luxo JR and some RGB pixels" /></p>
+
+<p>The above image of <em>Luxo Jr.</em> illustrates some useful terminology:</p>
+
+<ul>
+  <li>A <a href="http://en.wikipedia.org/wiki/Pixel">Pixel</a> is a single spot of color in a rectangular grid of pixels</li>
+  <li><a href="http://en.wikipedia.org/wiki/Raster_graphics">Raster</a> is the rectangular grid of pixels</li>
+  <li><a href="http://en.wikipedia.org/wiki/Color_depth">Color Depth</a> determines the number of representable colors</li>
+  <li><a href="http://en.wikipedia.org/wiki/Rgb">RGB</a>: Red/Green/Blue color primaries form the basis of colors</li>
+  <li><a href="http://en.wikipedia.org/wiki/Display_resolution">Display resolution</a>: Number of pixels in an image</li>
+  <li><a href="http://en.wikipedia.org/wiki/Vector_display">Vector graphics</a> draw images as lines instead of pixels</li>
+</ul>
+
+<hr /><h2 id="course-software">Course Software</h2>
+
+<ul>
+  <li>We will be using <code class="language-plaintext highlighter-rouge">WebGL</code> and a package called <code class="language-plaintext highlighter-rouge">Three.js</code>
+    <ul>
+      <li>which means we will write code in JavaScript!</li>
+    </ul>
+  </li>
+  <li>This means:
+    <ul>
+      <li>No installing software!</li>
+      <li>You will be able to work in any modern web browser. Use this link to <a href="http://get.webgl.org/">test whether your browser supports WebGL</a>.</li>
+      <li>Anyone using a modern web browser will be able to see your work without installing software. Show off your work to friends, family, and employers!</li>
+      <li>You can share your code with others in this class by providing a link that they can load into their web browser.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="learning-javascript">Learning JavaScript</h2>
+
+<ul>
+  <li>If you do not know JavaScript, now is an <em>excellent</em> time to learn!</li>
+  <li>Here is a <a href="../readings/01-javaScriptCrashCourse.html">crash course on JavaScript</a>
+    <ul>
+      <li>covers most of the essentials needed for this course</li>
+    </ul>
+  </li>
+  <li>We will spend some class time on it, but it will help to learn the basics on your own</li>
+</ul>
+
+<p>–</p><h3 id="learning-javascript-1">Learning JavaScript</h3>
+
+<p>If you’d like to supplement this documentation, here are some good ones:</p>
+
+<ul>
+  <li>Mozilla’s <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/A_re-introduction_to_JavaScript">A Re-Introduction to JavaScript</a>
+    <ul>
+      <li>written for people who already know how to program and just need to learn a new language</li>
+      <li>material through “Functions” is most relevant for this course</li>
+    </ul>
+  </li>
+  <li>The Douglas Crockford book, <a href="http://shop.oreilly.com/product/9780596517748.do"> JavaScript: The Good Parts</a> is delightful, but is extremely concise</li>
+  <li>You might prefer the <a href="http://www.eloquentjavascript.net">Eloquent JavaScript</a> online book</li>
+  <li>W3Schools’ <a href="http://www.w3schools.com/js/default.asp">JavaScript Tutorial</a></li>
+  <li>Here’s a <a href="http://www.tutorialspoint.com/javascript/javascript_quick_guide.htm">JavaScript Quick Guide</a>, just 13 intense pages</li>
+</ul>
+
+<p>–</p><h3 id="learning-javascript-2">Learning JavaScript</h3>
+
+<ul>
+  <li>A lot of the hard part is event-handling and browser API
+    <ul>
+      <li>which we will not need to worry about.</li>
+    </ul>
+  </li>
+  <li>We will mainly use:
+    <ul>
+      <li>basics: function definitions, variables, conditionals, loops</li>
+      <li>OOP: how to make objects and invoke methods on them.</li>
+      <li>OOP: how to define objects and their instance variables and methods.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="how-we-work">How We Work</h2>
+
+<ul>
+  <li>We’ll be programming in JavaScript</li>
+  <li>You can use a text editor on your local machine (for example <a href="http://atom.io">Atom</a>)</li>
+  <li>You can use an online editor like <a href="http://codepen.io">CodePen</a>
+    <ul>
+      <li>which allows you to easily create web pages with a single HTML, JS, and CSS file.</li>
+    </ul>
+  </li>
+  <li>Assignments, labs, and demos will typically be distributed on <a href="http://codepen.io">CodePen</a></li>
+  <li>You can work on a Mac, Linux, or Windows machine, including your own laptop.</li>
+  <li>Homework code submission will involve uploading the URL of your codepen project to a dropbox on Blackboard for each assignment.</li>
+</ul>
+
+<p>–</p><h3 id="building-on-the-work-of-others">Building on the Work of Others</h3>
+
+<p>A library of graphics objects has been created by past students in the parent of this
+course at <a href="https://cs.wellesley.edu/~cs307/threejs/contrib/">https://cs.wellesley.edu/~cs307/threejs/contrib/</a></p>
+
+<hr /><h2 id="to-do">To Do</h2>
+
+<ul>
+  <li>Buy the <a href="https://www.packtpub.com/web-development/learn-threejs-third-edition">Dirksen textbook</a>, today (2020/01/28) it is <strong>on sale for $5</strong></li>
+  <li>Readings for next class
+    <ul>
+      <li><a href="../readings/01-javaScriptCrashCourse.html">JavaScript crash course</a></li>
+      <li><a href="../readings/02a-canvas.html">HTML5 Canvas drawing</a></li>
+    </ul>
+  </li>
+  <li>If you are going to use your own laptop install a good text editor like <a href="http://atom.io/">Atom</a></li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>
