@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "17 11 * * *"  # daily ~06:17 ET
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [".github/workflows/activity.yml", "scripts/fetch_activity.py"]
   pull_request:
     paths: [".github/workflows/**", "scripts/**", "_includes/**", "_layouts/**", "index.html", "_config.yml", "css/**", "_data/**"]
 permissions:
