@@ -113,7 +113,10 @@ def instapaper():
     tok = os.environ.get("INSTAPAPER_TOKEN")
     if not tok:
         return None
-    data = http_json("https://www.instapaper.com/api/2/bookmarks?section=home&limit=100",
+    # Archived only (Michael, 2026-12-31): articles he has read, not
+    # the unread home list. Date/datetime are when he saved it --
+    # Instapaper gives no archived-at timestamp.
+    data = http_json("https://www.instapaper.com/api/2/bookmarks?section=archive&limit=500",
                      {"Authorization": f"Bearer {tok}"})
     rows = data if isinstance(data, list) else data.get("bookmarks", data.get("data", []))
     out, todo = [], []
@@ -134,7 +137,7 @@ def instapaper():
         checked = old.get("cover_checked")
         it = item("instapaper", bid, b.get("title") or b.get("url"),
                   b.get("url"), d, type="article",
-                  detail=urllib.parse.urlsplit(b.get("url") or "").netloc or None,
+                  detail="Read" + (f" · {dom}" if (dom := urllib.parse.urlsplit(b.get("url") or "").netloc) else ""),
                   cover=cover, cover_checked=checked, datetime=dt)
         out.append(it)
         if not cover and not checked and b.get("url"):
@@ -426,6 +429,17 @@ def main():
         if got is None:
             print(f"{name}: skipped (no secret)")
             continue
+        if name == "instapaper":
+            # Archived-only feed: drop previously-fetched home-list
+            # articles that are not in the archive, so unread saves
+            # never linger as if read. Only on a successful fetch;
+            # a failed fetch keeps existing items (above).
+            keep = {key_of(i) for i in got}
+            stale = [k for k in merged if k[0] == "instapaper" and k not in keep]
+            for k in stale:
+                del merged[k]
+            if stale:
+                print(f"instapaper: purged {len(stale)} non-archived items")
         for i in got:
             old = merged.get(key_of(i), {})
             i.setdefault("first_seen", old.get("first_seen", TODAY))
