@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Michael I Mandel</title>
+    <description>I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+</description>
+    <link>http://mr-pc.org/pr-preview/pr-10/</link>
+    <atom:link href="http://mr-pc.org/pr-preview/pr-10/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Fri, 01 Jan 2027 01:37:45 +0000</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 01:37:45 +0000</lastBuildDate>
+    <generator>Jekyll v4.4.1</generator>
+    
+  </channel>
+</rss>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>The Phong shading model</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="the-phong-shading-model">The Phong shading model</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/09-lighting.html">this CS 307 reading</a> and <a href="https://cs.wellesley.edu/~cs307/lectures/09a.html">this CS 307 lecture</a> which are copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Lambert model (ambient + diffuse light)</li>
+  <li>Phong model (ambient + diffuse + specular)</li>
+  <li>Flat vs smooth shading</li>
+  <li>Exercise: pink ball</li>
+  <li>Exercise: luxo family with light sources</li>
+</ul>
+
+<hr /><h2 id="lambert-model">Lambert Model</h2>
+
+<ul>
+  <li>The Phong model combines ambient, diffuse, and specular terms</li>
+  <li>The Lambert model combines th ambient and diffuse terms only
+    <ul>
+      <li>So we’ll start with that</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="first-some-notation-vectors">First, some notation: vectors</h3>
+
+<ul>
+  <li>\(\vec{n}\): the normal vector for the surface.
+    <ul>
+      <li>the vector that is <em>perpendicular</em> (or <em>orthogonal</em>) to the surface.</li>
+      <li>defines “orientation” of a surface</li>
+      <li>usually <em>normalized</em> to be a unit vector (length 1)</li>
+    </ul>
+  </li>
+  <li>\(\vec{\ell}\): the vector towards the light source
+    <ul>
+      <li>a vector from the point on the surface to the light source</li>
+      <li>For distant lights, constant over triangles</li>
+    </ul>
+  </li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/light.svg" alt="Light reflection and absorption" />
+  <figcaption>Light reflection and absorption</figcaption>
+</figure>
+
+<p>–</p><h3 id="more-notation-colors">More notation: colors</h3>
+
+<ul>
+  <li>\(L\): the color (and intensity) of light impinging on an object
+    <ul>
+      <li>has one component for each primary color: red, green, blue</li>
+      <li>has one set of colors for each type of light: ambient, diffuse, specular</li>
+    </ul>
+  </li>
+  <li>\(R\): the fraction of light that gets reflected by a material
+    <ul>
+      <li>so if \(R =0.8\), 80% of the incoming light is reflected.</li>
+      <li>has one component for each primary color: red, green, blue</li>
+      <li>has one set of colors for each type of light: ambient, diffuse, specular</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="material-properties-in-r">Material properties in \(R\)</h3>
+
+<p>In general, \(R\) can depend on:</p>
+
+<ul>
+  <li>material properties: cotton is different from leather</li>
+  <li>orientation of the surface</li>
+  <li>direction of the light source</li>
+  <li>distance to the light source</li>
+</ul>
+
+<p>–</p><h3 id="why-does-r-depend-on-the-light-source">Why does \(R\) depend on the light source?</h3>
+
+<!-- .slide: data-background="http://m.mr-pc.org/t/cisc3620/2020sp/brickWall.jpg" --> 
+<!-- .slide: data-background-opacity="1.0" -->
+
+<p>–</p><h3 id="why-does-r-depend-on-the-light-source-1">Why does \(R\) depend on the light source?</h3>
+
+<!-- .slide: data-background="http://m.mr-pc.org/t/cisc3620/2020sp/brickWall.jpg" --> 
+<!-- .slide: data-background-opacity="0.25" -->
+
+<ul>
+  <li>That is, why does the reflection fraction depend on which light we’re talking about?</li>
+  <li>Because the direction and distance change.</li>
+  <li>Those are the only properties that matter for this calculation (and color)</li>
+</ul>
+
+<p>–</p><h3 id="general-light-intensity-equation">General light intensity equation</h3>
+
+<ul>
+  <li>The light that gets reflected from a surface (and ends up on the image plane and the framebuffer) is the product of
+    <ul>
+      <li>the incoming light intensity, \(L\),</li>
+      <li>and the fraction \(R\):</li>
+    </ul>
+  </li>
+</ul>
+
+<p>\[I = L R\]</p>
+
+<hr /><h2 id="abstract-lambert-model">Abstract Lambert model</h2>
+
+<ul>
+  <li>Breaking the equation for \(I\) down in the Lambert model</li>
+</ul>
+
+<p>\[ I = L_a R_a + L_d R_d \]</p>
+
+<ul>
+  <li>That is, the intensity of the color of an object is
+    <ul>
+      <li>the ambient light falling on it, multiplied by the reflection amount for ambient light, plus</li>
+      <li>the diffuse light falling on it, multiplied by the reflection amount for diffuse light.</li>
+    </ul>
+  </li>
+  <li>How do we compute the two \(R\) values?</li>
+</ul>
+
+<p>–</p><h3 id="ambient-r_a">Ambient: \(R_a\)</h3>
+
+<ul>
+  <li>Reflection of ambient light doesn’t depend on direction or distance or orientation</li>
+  <li>It’s solely based on the material property
+    <ul>
+      <li>is the material dark or light?</li>
+      <li>Note that it can be dark for blue and light for red and green.</li>
+    </ul>
+  </li>
+  <li>So, \(R_a\) is a simple constant, which we will call \(k_a\)</li>
+</ul>
+
+<p>\[R_a = k_a\]</p>
+
+<ul>
+  <li>Note that \(0 \le k_a \le 1\). Why?</li>
+  <li>This constant is chosen by you the programmer as part of the material properties for an object</li>
+</ul>
+
+<p>–</p><h3 id="diffuselambertian-r_d">Diffuse/Lambertian: \(R_d\)</h3>
+
+<!-- .slide: data-background="img/lambertDummy.jpg" --> 
+<!-- .slide: data-background-opacity="0.25" -->
+
+<ul>
+  <li>For Lambertian/diffuse surfaces, we assume that light scatters equally in all (view) directions</li>
+  <li>In lay person’s vocabulary, such surfaces are often called “matte”</li>
+  <li>However, the angle of the light does matter
+    <ul>
+      <li>because the energy (photons) is spread over a larger area.</li>
+    </ul>
+  </li>
+  <li>Consequently, we have (using normalized \(\vec{\ell}\) and \(\vec{n}\))</li>
+</ul>
+
+<p>\[R_d = k_d \vec{\ell} \cdot \vec{n}\]</p>
+
+<p>–</p><h3 id="diffuselambertian-r_d-1">Diffuse/Lambertian: \(R_d\)</h3>
+
+<!-- .slide: data-background="img/lambertDummy.jpg" --> 
+<!-- .slide: data-background-opacity="0.25" -->
+
+<p>\[R_d = k_d \vec{\ell} \cdot \vec{n}\]</p>
+
+<ul>
+  <li>Thus the amount of light reflected from a diffuse surface is the product of a constant, chosen by you the programmer
+    <ul>
+      <li>multiplied by the cosine of the angle between the light and the normal</li>
+      <li>As before, there are actually 3 such constants, one each for red, green, and blue.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="final-lambert-model">Final Lambert model</h3>
+
+<p>Now, we finally have our finished Lambert Model:</p>
+
+<p>\[ I = L_a k_a + L_d k_d \vec{\ell} \cdot \vec{n}\]</p>
+
+<figure class="image stretch">
+  <img src="img/lambert.svg" alt="Lambert model" />
+  <figcaption>Lambert model</figcaption>
+</figure>
+
+<p>–</p><h3 id="lambertian-materials-in-threejs">Lambertian Materials in Three.js</h3>
+
+<ul>
+  <li>In Three.js, you can make a <a href="https://threejs.org/docs/index.html#api/materials/MeshLambertMaterial">Lambertian
+material</a>
+like this:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">mat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshLambertMaterial</span><span class="p">(</span> <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">cyan</span><span class="p">}</span> <span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li>You can specify the color in many ways, as we’ve seen before.</li>
+  <li>The developers of Three.js decided that materials will reflect ambient light the same way they reflect diffuse light: captured with the <code class="language-plaintext highlighter-rouge">color</code> property.
+    <ul>
+      <li>Using color specifications like this is a shorthand for specifying reflection coefficients for the red, green, and blue primaries.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="phong-model">Phong Model</h2>
+
+<ul>
+  <li>Now, let’s build the full Phong Model by adding specular reflections.</li>
+  <li>With specular reflections, the material is (locally) smooth and is acting like a mirror.</li>
+  <li>The incoming light rays bounce off the material and head off at an angle equal to their incoming angle.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Phong_components_version_4.png" alt="Components of Phong model (Brad Smith)" />
+  <figcaption>Components of Phong model (Brad Smith)</figcaption>
+</figure>
+
+<p>–</p><h3 id="additional-vectors">Additional vectors</h3>
+
+<ul>
+  <li>To understand what this means, we first need some more notational building blocks:
+    <ul>
+      <li>\(\vec{v}\): unit vector towards the eye; i.e., the Center of Projection.</li>
+      <li>\(\vec{r}\): unit vector pointing in the direction reflected light would go if the surface at that point were a mirror</li>
+    </ul>
+  </li>
+  <li>The following figure illustrates these vectors:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="img/phong.svg" alt="Phong model" />
+  <figcaption>Phong model</figcaption>
+</figure>
+
+<p>–</p><h3 id="additional-vectors-1">Additional vectors</h3>
+
+<figure class="image stretch">
+  <img src="img/phong.svg" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<ul>
+  <li>If the direction of our view, \(\vec{v}\) , is “near” the reflection direction,
+\(\vec{r}\), as in the above diagram, we should see a lot of that reflected light.
+    <ul>
+      <li>This is called a “specular highlight”.</li>
+    </ul>
+  </li>
+  <li>This can be modeled as</li>
+</ul>
+
+<p>\[R_s = k_s ( \vec{v} \cdot \vec{r} )^\alpha \]</p>
+
+<ul>
+  <li>The dot product is large when the two vectors are “lined up.”</li>
+</ul>
+
+<p>–</p><h3 id="shininess">Shininess</h3>
+
+<p>\[R_s = k_s ( \vec{v} \cdot \vec{r} )^\alpha \]</p>
+
+<ul>
+  <li>The \(\alpha\) exponent is a number that gives the “shininess.”</li>
+  <li>The higher the shininess, the smaller the reflected “spotlight”</li>
+  <li>because the dot product (which is less than one), is raised to a higher power.</li>
+</ul>
+
+<p>–</p><h3 id="the-complete-phong-model">The Complete Phong Model</h3>
+
+<p>Adding this last part to the Lambert Model gives us the Abstract Phong Model:</p>
+
+<p>\[I = L_a R_a + L_d R_d + L_s R_s\]</p>
+
+<p>Filling in the details of the above mathematical models, we get the Concrete Phong Model:</p>
+
+<p>\[I = L_a k_a + L_d k_d \vec{\ell} \cdot \vec{n} + L_s k_s (\vec{v} \cdot \vec{r} )^\alpha \]</p>
+
+<p>–</p><h3 id="phong-materials-in-threejs">Phong Materials in Three.js</h3>
+
+<ul>
+  <li>All that work is to understand the following deceptively simple lines of code
+to set up a <a href="http://threejs.org/docs/#api/materials/MeshPhongMaterial">Phong
+Material</a> in
+Three.js:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">mat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshPhongMaterial</span><span class="p">(</span>
+        <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">cyan</span><span class="p">,</span>
+         <span class="na">specular</span><span class="p">:</span> <span class="mh">0xCCCCCC</span><span class="p">,</span>
+         <span class="na">shininess</span><span class="p">:</span> <span class="mi">30</span><span class="p">});</span>
+</code></pre></div></div>
+
+<ul>
+  <li>This uses <code class="language-plaintext highlighter-rouge">0xCCCCCC</code> (silver) as the specular color.</li>
+  <li>Since <code class="language-plaintext highlighter-rouge">0xCC</code> is 204, and 204/255 is 0.8, this amounts to a specularity coefficient
+of 80 percent, equally for red, green, blue.</li>
+  <li>This material will reflect 80% of all specular light falling on it.</li>
+  <li>The dot product of the reflection vector and the eye vector is raised to the 30th power,
+    <ul>
+      <li>which makes this a fairly shiny object.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="flat-vs-smooth-shading">Flat vs smooth shading</h2>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">THREE.MeshPhongMaterial</code> has a parameter <code class="language-plaintext highlighter-rouge">shading</code>
+    <ul>
+      <li>Can be <code class="language-plaintext highlighter-rouge">THREE.SmoothShading</code> or <code class="language-plaintext highlighter-rouge">THREE.FlatShading</code></li>
+    </ul>
+  </li>
+  <li>The graphics card can either
+    <ul>
+      <li>interpolate the lighting calculations across a face (smooth shading), or</li>
+      <li>it can use a single value for the entire face (flat shading)</li>
+    </ul>
+  </li>
+</ul>
+
+<figure class="image stretch">
+  <img src="http://upload.wikimedia.org/wikipedia/commons/8/84/Phong-shading-sample.jpg" alt="Flat vs Smooth shading (By en:User:T-tus)" />
+  <figcaption>Flat vs Smooth shading (By en:User:T-tus)</figcaption>
+</figure>
+
+<p>–</p><h3 id="flat-vs-smooth-shading-1">Flat vs smooth shading</h3>
+
+<ul>
+  <li>You might think that smooth is always better than flat</li>
+  <li>But what if the geometry is <em>not</em> a polygonal approximation of a smooth object like a ball?</li>
+  <li>What if, in fact, the geometry is accurate, and the object is <em>faceted</em> with flat faces, like a jewel?</li>
+</ul>
+
+<iframe height="400" style="width: 100%;" scrolling="no" title="Ball and Jewel" src="https://codepen.io/asterix77/embed/eYNXVJB?height=400&amp;theme-id=default&amp;default-tab=js,result" frameborder="no" allowtransparency="true" allowfullscreen="true" loading="lazy">
+  See the Pen <a href="https://codepen.io/asterix77/pen/eYNXVJB">Ball and Jewel</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>There are three kinds of light: ambient, diffuse and specular
+    <ul>
+      <li>Ambient is constant from all directions</li>
+      <li>Diffuse depends on the angle between the light and the surface</li>
+      <li>Specular depends on the angle between the reflected incoming light and the eye, and also depends on a scalar quantity called shininess</li>
+    </ul>
+  </li>
+  <li>In Three.js, the <code class="language-plaintext highlighter-rouge">color</code> attribute of a material captures how it interacts with diffuse and ambient light
+    <ul>
+      <li>and the <code class="language-plaintext highlighter-rouge">specular</code> and <code class="language-plaintext highlighter-rouge">shininess</code> properties capture the specular reflection of the surface material</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="exercise-pink-ball">Exercise: Pink ball</h2>
+
+<p>Consider these photos of a pink plastic ball:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="img/pinkball1.jpg" alt="a pink plastic ball" /></td>
+      <td><img src="img/pinkball2.jpg" alt="a pink plastic ball" /></td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>Do you see the effects of specularity? If so, where?</li>
+  <li>Do you see the effects of diffuse reflection? If so, where?</li>
+  <li>Do you see the effects of ambient light? If so, where?</li>
+</ul>
+
+<p>–</p><h3 id="exercise-imitate-the-pink-ball">Exercise: Imitate the pink ball</h3>
+
+<ul>
+  <li>Using this <a href="https://codepen.io/asterix77/pen/dyordym">starter pen</a>, try to imitate the pink plastic ball.</li>
+  <li>Here’s a GUI to help: <a href="https://codepen.io/asterix77/pen/mdJoXdz">pink ball GUI</a></li>
+  <li>Your final code might look something like this <a href="https://codepen.io/asterix77/details/wvaOyvb">pink ball solution</a></li>
+  <li>Perfection is not required!</li>
+</ul>
+
+<hr /><h2 id="exercise-add-a-light-source-to-the-luxo-lamp">Exercise: Add a light source to the Luxo lamp</h2>
+
+<p>Real Luxo lamps have bulbs that emit light, as in this scene with Luxo Mom and
+Junior:</p>
+
+<figure class="image stretch">
+  <img src="img/luxoBulb.png" alt="Illuminated Luxo family" />
+  <figcaption>Illuminated Luxo family</figcaption>
+</figure>
+
+<p>–</p><h3 id="exercise-add-a-light-source-to-the-luxo-lamp-1">Exercise: Add a light source to the Luxo lamp</h3>
+
+<p>Starting with this <a href="https://codepen.io/asterix77/pen/yLNwvye">starter pen</a>, complete these steps to add a spotlight for each Luxo lamp in the scene:</p>
+
+<ol>
+  <li>Modify the materials stored in the <code class="language-plaintext highlighter-rouge">colorMaterials</code> array to be Phong materials instead of basic materials</li>
+  <li>Fill in the inputs to the <code class="language-plaintext highlighter-rouge">THREE.SpotLight()</code> constructor in the function <code class="language-plaintext highlighter-rouge">addLuxoBulb()</code> that adds a spotlight to the scene for a Luxo lamp (you can mostly use default values here, but think about what <code class="language-plaintext highlighter-rouge">angle</code> to use in this case, and experiment with the <code class="language-plaintext highlighter-rouge">penumbra</code> value)</li>
+</ol>
+
+<p>–</p><h3 id="exercise-add-a-light-source-to-the-luxo-lamp-2">Exercise: Add a light source to the Luxo lamp</h3>
+
+<ol start="3">
+  <li>Modify the position of <code class="language-plaintext highlighter-rouge">bulbTarget</code> in the <code class="language-plaintext highlighter-rouge">addLuxoBulb()</code> function - the target should be on the ground, at a distance <code class="language-plaintext highlighter-rouge">dist</code> from the origin of the lamp <code class="language-plaintext highlighter-rouge">(posX,0,posZ)</code> and at an angle <code class="language-plaintext highlighter-rouge">angleY</code> (these variables are all defined in the code):</li>
+</ol>
+
+<figure class="image stretch">
+  <img src="img/bulbGeom.png" alt="" />
+  <figcaption></figcaption>
+</figure>
+
+<ol start="4">
+  <li>Add two calls to the <code class="language-plaintext highlighter-rouge">addLuxoBulb()</code> function, to add bulbs for Mom and Junior</li>
+</ol>
+
+<p>Your final code might look something like this: <a href="https://codepen.io/asterix77/pen/Jjdzpor">Luxo bulb solution</a></p>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>
