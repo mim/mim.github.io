@@ -47,6 +47,14 @@ jobs:
           git add _data/activity.json assets/instagram
           git diff --cached --quiet || git commit -m "Update activity feed $(date +%F)"
           git push
+  deploy:
+    # GITHUB_TOKEN pushes don't trigger deploy.yml's push trigger, so
+    # deploy explicitly here, after the fetch commit is on master.
+    needs: fetch
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy.yml
   build-check:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
