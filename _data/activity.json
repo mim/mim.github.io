@@ -3,6 +3,18 @@
  "items": [
   {
    "source": "duolingo",
+   "id": "milestone-spanish-100-2027-01-01",
+   "title": "Spanish: 100% accuracy",
+   "date": "2027-01-01",
+   "detail": "Switched to Spanish · agua, hola, bienvenido, helado, tengo, compañero",
+   "url": "/assets/duolingo/spanish-100-2027-01-01.jpg",
+   "images": [
+    "/assets/duolingo/spanish-100-2027-01-01.jpg"
+   ],
+   "first_seen": "2027-01-01"
+  },
+  {
+   "source": "duolingo",
    "id": "week-2026-12-28",
    "title": "Chess",
    "url": "https://www.duolingo.com/profile/MichaelMan91434",
