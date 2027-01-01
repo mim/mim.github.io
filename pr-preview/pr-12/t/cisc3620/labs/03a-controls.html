@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Lecture On User Controls and Color</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-12/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-12/t/cisc3620/labs/03a-controls.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="lecture-on-user-controls-and-color">Lecture On User Controls and Color</h1>
+
+<h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Review <a href="02b-introToThreejs.html#two-barns">two-barns</a> example from last time, introduce <code class="language-plaintext highlighter-rouge">position.set()</code></li>
+  <li>Exercise: <a href="02b-introToThreejs.html#adding_a_steeple">Adding a steeple</a> to make a church</li>
+  <li>Recap: Keyboard and GUI controls (<a href="Lecture4.pdf">slides</a>)</li>
+  <li>Exercises: Adjusting steeple height with keyboard and GUI controls</li>
+  <li>Recap and quiz questions: Setting face colors in Three.js</li>
+  <li>Exercise: Coloring the church</li>
+  <li>(if time) Recap and quiz questions: parametric equations and interpolation</li>
+  <li>(next time) RGB model and the Color Cube Demo</li>
+</ul>
+
+<h2 id="placing-objects">Placing Objects</h2>
+
+<ul>
+  <li>An object’s geometry has a set of vertices, possibly, but not necessarily, including the origin.</li>
+  <li>We can <em>place</em> an object in the scene at a location different from its vertices by using the <code class="language-plaintext highlighter-rouge">.position.set()</code> method of <code class="language-plaintext highlighter-rouge">Object3D</code> (a superclass of a <code class="language-plaintext highlighter-rouge">Mesh</code>).</li>
+  <li>See: <a href="02b-exercises/two-barns-after-pos.html">two-barns-after-pos.html</a>.</li>
+  <li>The <code class="language-plaintext highlighter-rouge">.position.set()</code> method is <em>very</em> like the <code class="language-plaintext highlighter-rouge">translate()</code> function we used in the canvas drawing: it moves the origin, but Three.js takes care of saving/restoring for us.</li>
+</ul>
+
+<h2 id="keyboard-controls">Keyboard Controls</h2>
+
+<p>To implement a new keyboard control, you need to have</p>
+
+<ul>
+  <li>one or more global variables, used by the scene modeling code</li>
+  <li>a callback function that modifies the global variable(s) and then rebuilds and redraws the scene</li>
+  <li>a binding of the callback function to a key, using <code class="language-plaintext highlighter-rouge">TW.setKeyboardCallback(key,function,docstring)</code> (call this function after <code class="language-plaintext highlighter-rouge">TW.mainInit()</code>)</li>
+</ul>
+
+<h3 id="exercise-adjusting-the-height-of-the-steeple">Exercise: Adjusting the Height of the Steeple</h3>
+
+<ol>
+  <li>Download this slightly modified version of the <a href="03a-exercises/church.html">church</a></li>
+  <li>
+    <p>The important part is:</p>
+
+    <p>var steepleHeight = 36;   /* global variable to be controlled */
+    var steepleWidth = 6;
+    var steepleMesh;</p>
+  </li>
+</ol>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>function placeSteeple(steepleHeight,steepleWidth) {
+    var half = steepleWidth * 0.5;
+    var steepleGeom = createSteeple(steepleWidth,steepleHeight);
+    steepleMesh = TW.createMesh(steepleGeom);
+    steepleMesh.position.set(barnWidth*0.5,
+                             barnHeight+barnWidth*0.5-half,
+                             -half);
+    scene.add(steepleMesh);
+}
+</code></pre></div></div>
+
+<ol>
+  <li>Implement a function to 
+    1. remove the current steeple 
+    2. increment the height 
+    3. create a new steeple and place it on the barn 
+    4. redraw the scene</li>
+  <li>Add a keyboard callback to your code that allows you to grow the steeple by entering the ‘+’ key. Your result might look like <a href="03a-exercises/church-growSteeple.html">church-growSteeple.html</a></li>
+  <li>(Optional) add a second keyboard callback to your code that makes the steeple shorter when you enter ‘-‘.</li>
+</ol>
+
+<h2 id="gui-controls">GUI Controls</h2>
+
+<p>To implement a new GUI control, you need to have</p>
+
+<ul>
+  <li>one or more global object variables that contain parameters to be controlled, with initial values</li>
+  <li>one or more callback functions that are called when the user modifies one of the parameters, and rebuild and redraw the scene</li>
+  <li>a new <code class="language-plaintext highlighter-rouge">dat.GUI</code> object</li>
+  <li>calls to the <code class="language-plaintext highlighter-rouge">add()</code> method and <code class="language-plaintext highlighter-rouge">onChange()</code> event handler that specify a global object variable, parameter, range of values for the slider, and callback function</li>
+</ul>
+
+<h3 id="exercise-adjusting-the-steeple-height-with-a-gui">Exercise: Adjusting the Steeple Height with a GUI</h3>
+
+<p>Modify your code from the previous exercise to <em>use a GUI control instead of a
+keyboard control</em> , to adjust the height of the steeple</p>
+
+<ul>
+  <li>Your result might look like <a href="03a-exercises/church-growSteeple-GUI.html">church-growSteeple-GUI.html</a></li>
+</ul>
+
+<h2 id="recap-on-color-in-threejs-and-tw">Recap on Color in Three.js and TW</h2>
+
+<ul>
+  <li>Computer Graphics uses RGB color; Three.js has many ways to specify a color, but uses RGB internally</li>
+  <li><code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial()</code> can be used to give something a uniform RGB color</li>
+  <li><code class="language-plaintext highlighter-rouge">THREE.MeshFaceMaterial()</code> can be used to give each <em>face</em> a different RGB color</li>
+  <li>When a face is defined (i.e., a <code class="language-plaintext highlighter-rouge">THREE.Face3</code> object is created), you can give it an index into an array of materials, indicating which color to use for this face, so there is a connection between the <em>geometry</em> and the <em>material</em></li>
+  <li>The TW module provides functions that make it easy to assign the same color to many faces of an object (<code class="language-plaintext highlighter-rouge">TW.setMaterialForFaces()</code>), or create a one-to-one mapping between an array of faces and an array of materials (<code class="language-plaintext highlighter-rouge">TW.setMaterialForFaces11()</code>)</li>
+  <li>Colors can be <em>flat</em> or <em>smooth</em> , meaning there is <em>interpolation</em></li>
+</ul>
+
+<p>This <a href="03a-exercises/tetra.html">simple color demo</a> illustrates how to color
+each face of a geometry with a uniform color, using basic Three.js concepts.</p>
+
+<h3 id="exercise-coloring-the-church">Exercise: Coloring the Church<a name="colorChurch"></a></h3>
+
+<p>Starting with this <a href="03a-exercises/church-start.html">church-start.html</a> file,
+modify the code to create a white church with a brown roof and yellow steeple,
+as shown in this <a href="03a-exercises/church-color.html">church-color.html</a> example
+(rotate the camera with your mouse to see the brown roof).</p>
+
+<p>Some tips:</p>
+
+<ul>
+  <li>the starting code provides comments about the steps to complete</li>
+  <li>this <a href="03a-exercises/tetra.html">simple color demo</a> illustrates how to create a mesh with one color (e.g. for the church steeple), and how to set up multiple materials with different colors (e.g. for the barn that is the base of the church)</li>
+  <li>
+    <p>you can specify one color for multiple faces all at once using the <code class="language-plaintext highlighter-rouge">TW.setMaterialForFaces()</code> function. The following example assigns a <code class="language-plaintext highlighter-rouge">materialIndex</code> of 2 (i.e. the material color at index 2 of the array of materials) to the faces 6, 8, and 9:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>TW.setMaterialForFaces(geom, 2, 6, 8, 9);
+</code></pre></div>    </div>
+  </li>
+  <li>the barn has 16 faces (indices 0 to 15 in the array of faces), and the roof faces are stored at indices 6, 7, 8, and 9</li>
+</ul>
+
+<p>The <a href="../demos/Color/colorcube.html">RGB Color Cube</a> uses <em>vertex
+colors</em> and interpolates colors over each face, creating the appearance of
+smoothly varying color over the surfaces of the cube. To understand the
+computation of interpolated color over a triangular face (next time!), we
+first explore interpolation in a simpler context of interpolating values over
+a line.</p>
+
+<h2 id="parametric-equations-and-interpolation">Parametric Equations and Interpolation<a name="parametric"></a></h2>
+
+<p>A few key points from the reading:</p>
+
+<ul>
+  <li>OpenGL uses <em>parametric equations</em> to represent lines</li>
+  <li>Given the coordinates of two points, A and B, the line containing these points can be expressed in terms of a single parameter t:</li>
+</ul>
+
+<blockquote>
+  <p>P(t) = A + vt<br />
+ P(t) = A + (B-A)t<br />
+ P(t) = A(1-t) + Bt</p>
+
+</blockquote>
+
+<p>The <em>vector v</em> in the first expression runs from A to B, and is written
+explicitly as B-A in the second expression</p>
+
+<ul>
+  <li>Points along the line segment from A to B are generated with values of t from 0 to 1</li>
+  <li>The third expression above captures the idea that any point along the line segment from A to B has coordinates that can be thought of as a <em>mixture</em> of the coordinates of A and B</li>
+</ul>
+
+<h3 id="exercise-placing-the-steeple-on-the-church">Exercise: Placing the Steeple on the Church</h3>
+
+<p>We did some guesswork arithmetic to find the correct place on the barn for the
+lower vertices of the steeple. We were fortunate that the angle at the ridge
+was 90 degrees, so the arithmetic was easy. We may not always be so lucky.</p>
+
+<p>Suppose we know that the vertex at the front of the ridge is R = (15, 55, 0)
+and the vertex at the “shoulder” of the barn is S = (0, 30, 0). Suppose we
+want to compute the vertex that is part of the base of the steeple, B, as a
+point one-fifth of the way down the roof from R to S.</p>
+
+<p><img src="03a-exercises/church-vertices.png" alt="church vertices with R, B, and S" /></p>
+
+<p>How can we do this? Working with a partner, compute the coordinates of B.
+(Don’t assume that the ridge angle is 90 degrees.)</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>B = (4/5)R + (1/5)S  
+B = (4/5)*(15,55,0) + (1/5)*(0,30,0)  
+B = (12,44,0) + (0,6,0)  
+B = (12,50,0)
+</code></pre></div></div>
+
+<h2 id="threejs-support-for-interpolation">Three.js Support for Interpolation</h2>
+
+<p>Three.js has some useful functions for doing interpolation on
+<a href="http://threejs.org/docs/#api/math/Vector3"><code class="language-plaintext highlighter-rouge">Vector3</code></a> objects. Suppose <code class="language-plaintext highlighter-rouge">v1</code>,
+<code class="language-plaintext highlighter-rouge">v2</code>, and <code class="language-plaintext highlighter-rouge">v3</code> are all <code class="language-plaintext highlighter-rouge">Vector3</code> objects.</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">v1.add(v2)</code> adds vector <code class="language-plaintext highlighter-rouge">v2</code> to <code class="language-plaintext highlighter-rouge">v1</code></li>
+  <li><code class="language-plaintext highlighter-rouge">v1.addVectors(v2,v3)</code> sets <code class="language-plaintext highlighter-rouge">v1</code> to the sum <code class="language-plaintext highlighter-rouge">v2+v3</code></li>
+  <li><code class="language-plaintext highlighter-rouge">v1.multiplyScalar(s)</code> multiplies <code class="language-plaintext highlighter-rouge">v1</code> by a scalar <code class="language-plaintext highlighter-rouge">s</code></li>
+  <li><code class="language-plaintext highlighter-rouge">v1.sub(v2)</code> subtracts vector <code class="language-plaintext highlighter-rouge">v2</code> from <code class="language-plaintext highlighter-rouge">v1</code></li>
+  <li><code class="language-plaintext highlighter-rouge">v1.subVectors(v2,v3)</code> sets <code class="language-plaintext highlighter-rouge">v1</code> to the difference <code class="language-plaintext highlighter-rouge">v2-v3</code></li>
+  <li><code class="language-plaintext highlighter-rouge">v1.lerp(v2,theta)</code> moves <code class="language-plaintext highlighter-rouge">v1</code> towards <code class="language-plaintext highlighter-rouge">v2</code>, by a fraction θ, using linear interpolation</li>
+</ul>
+
+<p>And many others.</p>
+
+<p>Warning, these methods all modify the object, so if you want to compute a new
+vertex, it’s best to <code class="language-plaintext highlighter-rouge">.clone()</code> the vertex first.</p>
+
+<p>Here’s an example of computing a new point B, given a point A and a vector V,
+and then computing the midpoint of the line segment from A to B (in two ways).</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>var A = new THREE.Vector3(1,3,5);
+var V = new THREE.Vector3(10,20,30);
+var B = A.clone();
+B.add(V);
+alert("B is " + JSON.stringify(B));
+var Mid1 = A.clone();
+Mid1.lerp(B,0.5);
+alert("midpoint is " + JSON.stringify(Mid1));
+var Mid2 = A.clone();
+var Vhalf = V.clone();
+Vhalf.multiplyScalar(0.5);
+Mid2.add(Vhalf);
+alert("midpoint is also " + JSON.stringify(Mid2));
+</code></pre></div></div>
+
+<p>The code below carries out our earlier computation of the coordinates of the
+point B for the steeple, given the vertices R and S, in two different ways.</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>var R = new THREE.Vector3(15,55,0);
+var S = new THREE.Vector3(0,30,0);
+var Ans1 = S.clone();
+Ans1.lerp(R,0.8);
+alert("Ans1 is " + JSON.stringify(Ans1));
+// ============================================
+var V = new THREE.Vector3();
+V.subVectors(S,R);   // vector down the roof
+V.multiplyScalar(0.2);
+var Ans2 = R.clone();
+Ans2.add(V);
+alert("Ans2 is " + JSON.stringify(Ans2));
+</code></pre></div></div>
+
+<h2 id="colors-interpolation-and-rgb">Colors, Interpolation and RGB</h2>
+
+<p>RGB color is a three-dimensional system just like our 3D spatial coordinates.</p>
+
+<p>Color interpolation works pretty much the same way as spatial interpolation.</p>
+
+<p>Assuming the vertex S is cyan and R is red, what color is B?</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>var cyan = new THREE.Vector3(0,1,1);
+var red = new THREE.Vector3(1,0,0);
+var mix = cyan.clone();
+mix.lerp(red,0.8);
+alert("mix is " + JSON.stringify(mix));
+</code></pre></div></div>
+
+<h2 id="next-time">Next Time</h2>
+
+<p>We’ll look at the color cube, different models for representing color, and
+color interpolation over a triangle.</p>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/lectures/03.html">https://cs.wellesley.edu/~cs307/lectures/03.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

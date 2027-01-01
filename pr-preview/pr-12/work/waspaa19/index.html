@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Neural parametric resynthesis WASPAA 2019 results</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-12/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-12/work/waspaa19/">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1>WASPAA 2019 results</h1>
+<h2>Parametric resynthesis with neural vocoders [<a href="http://m.mr-pc.org/work/waspaa19.pdf"> pdf</a>]</h2>
+<h3>Soumi Maiti and Michael Mandel</h3>
+
+<quote>
+Noise suppression systems generally produce output speech with compromised quality. We propose to utilize the high quality speech generation capability of neural vocoders for noise suppression. We use a neural network to predict clean mel-spectrogram features from noisy speech and then compare two neural vocoders, WaveNet and WaveGlow, for synthesizing clean speech from the predicted mel spectrogram. Both WaveNet and WaveGlow achieve better subjective and objective quality scores than the source separation model Chimera++. Further, WaveNet and WaveGlow also achieve significantly better subjective quality ratings than the oracle Wiener mask. Moreover, we observe that between WaveNet and WaveGlow, WaveNet achieves the best subjective quality scores, although at the cost of much slower waveform generation.
+</quote>
+
+<h2>Audio files</h2>
+<p>Wav files from the LJ corpus mixed with noise from the CHiME-3 noise recordings</p>
+
+<h3>Neural parametric resynthesis systems</h3>
+<table>
+<tr><th>File</th><th>Noisy</th><th>PR-WaveNet</th><th>PR-WaveGlow</th><th>PR-WaveNet-Joint</th><th>PR-WaveGlow-Joint</th><th>Clean</th></tr>
+<tr><td>LJ050-0276</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0276.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0273</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0273.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0253</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0253.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0251</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0251.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0246</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0246.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0242</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0242.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0239</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0239.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0235</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0235.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0223</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0223.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0206</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0206.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0196</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0196.wav">Error</audio></td>
+</tr>
+<tr><td>LJ001-0008</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveNet-Joint/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-WaveGlow-Joint/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ001-0008.wav">Error</audio></td>
+</tr>
+</table>
+
+
+<h3>Baseline systems</h3>
+<table>
+<tr><th>File</th><th>Noisy</th><th>PR-World</th><th>Chimera++</th><th>Oracle Wiener</th><th>Clean</th></tr>
+<tr><td>LJ050-0276</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0276.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0276.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0273</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0273.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0273.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0253</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0253.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0253.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0251</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0251.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0251.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0246</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0246.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0246.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0242</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0242.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0242.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0239</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0239.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0239.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0235</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0235.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0235.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0223</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0223.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0223.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0206</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0206.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0206.wav">Error</audio></td>
+</tr>
+<tr><td>LJ050-0196</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ050-0196.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ050-0196.wav">Error</audio></td>
+</tr>
+<tr><td>LJ001-0008</td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Noisy/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/PR-World/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Chimera/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Oracle Wiener/LJ001-0008.wav">Error</audio></td>
+<td><audio controls preload="none" style="width:160px" src="http://m.mr-pc.org/work/waspaa19audio/Clean/LJ001-0008.wav">Error</audio></td>
+</tr>
+</table>
+
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

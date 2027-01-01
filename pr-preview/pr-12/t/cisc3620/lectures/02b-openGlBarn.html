@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Introduction to OpenGL/WebGL, Three.js, and the Barn</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="introduction-to-openglwebgl-threejs-and-the-barn">Introduction to OpenGL/WebGL, Three.js, and the Barn</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/readings/02-OpenGL-Barn.html">CS 307 reading 2</a> which is copyright © Scott D. Anderson and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>What an API is, and the three APIs we’ll use in this class: OpenGL/WebGL, Three.js, and TW</li>
+  <li>How information is stored and processed in OpenGL</li>
+  <li>Some geometrical objects that we’ll want to be able to draw, and how they’re defined in OpenGL and Three.js</li>
+  <li>How to create a simple scene using Three.js and TW</li>
+</ul>
+
+<hr /><h2 id="what-is-an-api">What is an API?</h2>
+
+<p>An Application Programming Interface (API) is</p>
+
+<ul>
+  <li>a set of programming elements (types, variables, functions, and methods)</li>
+  <li>that enable some new capability</li>
+  <li>or allow the programmer to interact with a piece of hardware
+    <ul>
+      <li>as a robot or a graphics card</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="we-have-three-apis">We have three APIs</h3>
+
+<ul>
+  <li>WebGL: standard graphics API</li>
+  <li>Three.js: JavaScript library using WebGL</li>
+  <li>TW: Custom library for using Three.js</li>
+</ul>
+
+<p>–</p><h3 id="webgl">WebGL</h3>
+
+<ul>
+  <li>WebGL is a standard graphics API</li>
+  <li>It is a subset of the full OpenGL API that is supported by most graphics cards.
+    <ul>
+      <li>I’ll use the terms “ OpenGL” and “WebGL” interchangeably.</li>
+    </ul>
+  </li>
+  <li>WebGL/OpenGL is about modeling and rendering.</li>
+  <li>The specification is documented in <a href="http://www.khronos.org/registry/webgl/specs/latest/2.0/">the online man pages</a>
+    <ul>
+      <li>but these are difficult to read at best.</li>
+    </ul>
+  </li>
+  <li>We will use very little of this directly, because we are using Three.js.</li>
+</ul>
+
+<p>–</p><h3 id="threejs">Three.js</h3>
+
+<ul>
+  <li><a href="http://threejs.org">Three.js</a> is an API built on top of WebGL</li>
+  <li>It does a lot of the modeling and rendering for you.</li>
+  <li>WebGL is still there, underneath, but we will rarely see it.</li>
+  <li>Three.js allows you to ignore (for now) a lot of detailed technical concepts in Computer Graphics that plain WebGL would force you to know just to draw something on the screen.</li>
+  <li>Your JavaScript code might look like this:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">box_geom</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">BoxGeometry</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">);</span> <span class="c1">// width, height, depth</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="tw-link">TW (<a href="../libs/tw.js">link</a>)</h3>
+
+<ul>
+  <li>TW is Scott Anderson’s home-grown API
+    <ul>
+      <li>packages up certain common operations in our Three.js programs</li>
+    </ul>
+  </li>
+  <li>It is a thin layer on top of Three.js
+    <ul>
+      <li>It does things like setting up a camera for you</li>
+      <li>and allowing you to toggle whether to show the coordinate axes.</li>
+    </ul>
+  </li>
+  <li>All of these functions are available in the <code class="language-plaintext highlighter-rouge">TW</code> object</li>
+  <li>your JavaScript code might look like this:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">box_mesh</span> <span class="o">=</span> <span class="nx">TW</span><span class="p">.</span><span class="nf">createMesh</span><span class="p">(</span> <span class="nx">box_geom</span> <span class="p">);</span>
+<span class="nx">TW</span><span class="p">.</span><span class="nf">cameraSetup</span><span class="p">(</span> <span class="nx">args</span> <span class="p">);</span>
+</code></pre></div></div>
+
+<hr /><h2 id="the-opengl-pipeline">The OpenGL Pipeline</h2>
+
+<ul>
+  <li>The OpenGL API and the graphics card are implemented as a <em>pipeline</em>.
+    <ul>
+      <li>Possibly familiar from computer architecture</li>
+    </ul>
+  </li>
+  <li>Calls to OpenGL functions will often
+    <ul>
+      <li>put data (e.g., vertices) into one end of a pipeline</li>
+      <li>where they undergo transformations of various sorts</li>
+      <li>and finally emerge at the other end (e.g., as pixels)</li>
+    </ul>
+  </li>
+  <li>You can read a lot more at <a href="https://www.khronos.org/opengl/wiki/Rendering_Pipeline_Overview">Rendering Pipeline
+Overview</a>.</li>
+</ul>
+
+<p>–</p><h3 id="the-opengl-pipeline-1">The OpenGL Pipeline</h3>
+
+<p><a href="https://www.ntu.edu.sg/home/ehchua/programming/opengl/CG_BasicsTheory.html"><img src="https://www.ntu.edu.sg/home/ehchua/programming/opengl/images/Graphics3D_Pipe.png" alt="The OpenGL Pipeline" /></a></p>
+
+<p>–</p><h3 id="the-opengl-pipeline-2">The OpenGL Pipeline</h3>
+
+<ul>
+  <li>Essentially, we put <em>vertices</em> of objects (and other information about
+materials, lights, and the camera) into one end of the pipeline
+    <ul>
+      <li>and get image <em>pixels</em> out the other end</li>
+    </ul>
+  </li>
+  <li>But also some API functions modify the pipeline (e.g., lighting)</li>
+  <li>While the pipeline has some state, it mostly passes vertices through</li>
+  <li>To draw the barn from a different angle
+    <ul>
+      <li>we have to send all of the vertices through the pipeline again</li>
+      <li>although the graphics card does have local buffers that store pipeline inputs</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="geometrical-objects-and-data-structures">Geometrical objects and data structures</h2>
+
+<ul>
+  <li>Let’s talk about how we can represent objects in computer graphics</li>
+  <li>Mostly what you are used to from drawing, with some wrinkles</li>
+</ul>
+
+<p>–</p><h3 id="geometrical-objects-and-data-structures-1">Geometrical objects and data structures</h3>
+
+<ul>
+  <li><strong>Points/Vertices</strong>: just <em>dots</em>. Have location and nothing else</li>
+  <li><strong>Vectors</strong>: <em>arrows</em>. Have direction and magnitude and nothing else.
+    <ul>
+      <li>Can’t draw them in OpenGL, but they are used a lot</li>
+    </ul>
+  </li>
+  <li><strong>Line Segments</strong>: parts of lines (lines are infinitely long). Defined by their endpoints. A pair of points/vertices.</li>
+  <li><strong>Triangles</strong>: useful building block for surfaces (more soon)</li>
+  <li><strong>Polygons</strong>: general 2D shapes with an arbitrary number of vertices</li>
+  <li><strong>Polyhedra</strong>: A polyhedron is a 3D figure made up of vertices, edges and faces.</li>
+</ul>
+
+<p>–</p><h3 id="triangles">Triangles</h3>
+
+<ul>
+  <li>Triangles are necessarily <strong>planar</strong> (flat) and <strong>convex</strong> (no dents)</li>
+  <li>Bad things happen if you try to draw non-planar or non-convex polygons</li>
+  <li>Three.js uses triangles as its universal representation of geometry
+    <ul>
+      <li>API calls to build, e.g., spheres and cylinders return a <em>polygonal approximation</em> of the smooth object.</li>
+    </ul>
+  </li>
+  <li>You can usually specify the amount of smoothness in the approximation:
+    <ul>
+      <li>a sphere built out of 100 tiny triangles will be smoother than one built out of 10 largish triangles</li>
+      <li>but will take longer to render</li>
+    </ul>
+  </li>
+</ul>
+
+<p><a href="http://www.programering.com/"><img src="../readings/images/sphereApprox.jpg" alt="Sphere approximations with triangles" /></a></p>
+
+<p>–</p><h3 id="front-and-back-of-triangles">Front and Back of Triangles</h3>
+
+<ul>
+  <li>Each face has two sides: front and back</li>
+  <li>By convention, the front is the face where the verticies are specified in <em>counter-clockwise</em> order (right hand rule)</li>
+  <li>The front corresponds to the outside of a polyhedron</li>
+  <li>The end faces of the barn are pentagons, made of three triangles</li>
+</ul>
+
+<p><img src="../readings/images/barn-front.png" alt="the five vertices and three triangles of the front of the barn" /></p>
+
+<ul>
+  <li>How many ways can we break this pentagon up into triangles?</li>
+</ul>
+
+<p>–</p><h3 id="front-and-back-of-triangles-1">Front and Back of Triangles</h3>
+
+<p><img src="../readings/images/barn-front.png" alt="the five vertices and three triangles of the front of the barn" /></p>
+
+<ul>
+  <li>We then define a triangle by listing its vertices <em>in counter-clockwise order from the outside</em>.</li>
+  <li>So, 4,3,2 is one way to describe the top of the barn
+    <ul>
+      <li>What are other equivalent ways?</li>
+      <li>What are other non-equivalent ways?</li>
+    </ul>
+  </li>
+  <li>Note that to save computation, by default Three.js only draws the front of every triangle
+    <ul>
+      <li>How much time does this save?</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="normal-vectors">Normal Vectors</h3>
+
+<ul>
+  <li>Each face also has an associated vector that is <em>perpendicular</em> to the face</li>
+  <li>Called the <em>normal</em> vector, important for lighting</li>
+  <li>The front of the barn lies in the z=0 plane
+    <ul>
+      <li>because all the z coordinates of its vertices are zero.</li>
+      <li>Therefore, it has a normal vector that is parallel to the z axis.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="points-and-vectors-in-threejs">Points and Vectors in Three.js</h2>
+
+<ul>
+  <li>Given an origin and coordinate system, we can define a point in 3D space with 3 numbers</li>
+  <li>Here are two points</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    P = (1, 5, 3)
+    Q = (4, 2, 8)
+</code></pre></div></div>
+
+<ul>
+  <li>A vector can be thought of as an arrow between two points
+    <ul>
+      <li>or even as a movement from one to the other</li>
+    </ul>
+  </li>
+  <li>Thus the vector v from Q to P is P-Q (subtract the components, respectively)</li>
+  <li>The vector w, from P to Q, is the negative of vector v</li>
+  <li>We can also define vectors in the same space with 3 numbers</li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    v = P - Q
+    w = Q - P
+</code></pre></div></div>
+
+<ul>
+  <li>What are their numerical values?</li>
+</ul>
+
+<p>–</p><h3 id="points-and-vectors-in-threejs-1">Points and Vectors in Three.js</h3>
+
+<ul>
+  <li>How do we specify points and vectors to Three.js? Here’s an example:</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">var</span> <span class="nx">P</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li>There is just one representation for both ponts and vectors</li>
+  <li>But they are conceptually very different
+    <ul>
+      <li>so we will still use the terms “point” and “vector” to refer to them</li>
+      <li>point: location</li>
+      <li>vector: direction</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="drawing-in-threejs">Drawing in Three.js</h2>
+
+<ul>
+  <li>To draw stuff in Three.js:
+    <ol>
+      <li><em>represent</em> something</li>
+      <li>then <em>render</em> it</li>
+    </ol>
+  </li>
+  <li>So how do we <em>represent</em> stuff in Three.js?</li>
+  <li>How would we represent the barn that we saw on the first day of class?</li>
+</ul>
+
+<p>–</p><h3 id="threejs-terminology">Three.js terminology</h3>
+
+<dl>
+<dt>Geometry</dt>
+<dd>is a structure of vertices and faces and associated geometrical information, such as the vectors that specify the orientations of faces.</dd>
+<dt>Material</dt>
+<dd>is a set of properties that directly or indirectly specify the color of the object. The colors of the faces can be set directly by the material (such as, "this face is red"), or indirectly ("this face interacts with light in the following ways ..."). </dd>
+<dt>Mesh</dt>
+<dd>A geometry is combined with a material to yield a <em>mesh</em>, which then has enough information to be rendered. </dd>
+</dl>
+
+<p>–</p><h3 id="threejs-geometry-example">Three.js geometry example</h3>
+
+<ul>
+  <li>Build a Geometry object</li>
+  <li>Combine it with some Material</li>
+  <li>Add it to the Scene</li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="kd">var</span> <span class="nx">barnGeometry</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Geometry</span><span class="p">();</span>
+ <span class="c1">// add the front</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">vertices</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">vertices</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">vertices</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector3</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">));</span>
+ <span class="p">...</span>
+ <span class="c1">// front faces</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">faces</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Face3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">faces</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Face3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">));</span>
+ <span class="nx">barnGeometry</span><span class="p">.</span><span class="nx">faces</span><span class="p">.</span><span class="nf">push</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Face3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">));</span>
+ <span class="p">...</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Note that this is just for 3 vertices, and 3 faces
+    <ul>
+      <li>How many are there total?</li>
+    </ul>
+  </li>
+  <li>See full code <a href="../libs/tw.js">here</a></li>
+</ul>
+
+<hr /><h2 id="coordinates">Coordinates</h2>
+
+<ul>
+  <li>In 3D models, all vertices have 3 coordinates: X, Y, Z</li>
+  <li>You can move the camera around, but initially
+    <ul>
+      <li>X increases to the right</li>
+      <li>Y increases going up</li>
+      <li>Z increases towards you</li>
+    </ul>
+  </li>
+  <li>So things farther from you in the scene have lower Z components or even negative ones.
+    <ul>
+      <li>e.g., the front of the barn is at Z=0 and the back is at Z=-len</li>
+    </ul>
+  </li>
+</ul>
+
+<p><a href="http://www.songho.ca/opengl/gl_camera.html"><img src="http://www.songho.ca/opengl/files/gl_camera01.png" alt="Default OpenGL axes" /></a></p>
+
+<p>–</p><h3 id="scale">Scale</h3>
+
+<ul>
+  <li>Our coordinates can have (pretty much) any scale we want
+    <ul>
+      <li>E.g., all X, Y, and Z coordinates could be between 0 and 1</li>
+      <li>Or between 1 and 100.</li>
+      <li>Or between -1000 and +1000.</li>
+    </ul>
+  </li>
+  <li>These numbers can mean anything you want
+    <ul>
+      <li>could be millimeters, kilometers or light years</li>
+    </ul>
+  </li>
+  <li>If you’re imagining a real barn, perhaps the numbers are in feet or meters</li>
+  <li>C.f.: it is useful for debugging and development purposes to decide on a real scale and stick to it</li>
+</ul>
+
+<hr /><h2 id="creating-a-simple-scene-with-threejs-and-tw">Creating a Simple Scene with Three.js and TW</h2>
+
+<iframe height="558" style="width: 100%;" scrolling="no" title="Box Demo" src="https://codepen.io/asterix77/embed/jOPNaVZ?height=558&amp;theme-id=default&amp;default-tab=result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/jOPNaVZ">Box Demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<p>–</p><h3 id="box-demo">Box demo</h3>
+
+<p>The key elements include:</p>
+
+<ul>
+  <li>a <code class="language-plaintext highlighter-rouge">THREE.Scene</code> object that is a container used to store all the objects and lights for the scene we want to render</li>
+  <li>a 3D object in the scene with a <em>geometry</em> that is a built-in <code class="language-plaintext highlighter-rouge">THREE.BoxGeometry</code> and surface <em>material</em> created by the <code class="language-plaintext highlighter-rouge">TW.createMesh()</code> function. This object is added to the scene using the <code class="language-plaintext highlighter-rouge">add()</code> method</li>
+  <li>a <code class="language-plaintext highlighter-rouge">THREE.WebGLRenderer</code> object that will use your graphics card to render the scene</li>
+  <li>a call to <code class="language-plaintext highlighter-rouge">TW.mainInit()</code> that performs the operations described in the comments</li>
+  <li>a call to <code class="language-plaintext highlighter-rouge">TW.cameraSetup()</code> that creates a camera to view the scene. The third argument specifies the <em>scene bounding box</em> , the range of x,y,z coordinates for a virtual box that encompasses the scene to be viewed.</li>
+</ul>
+
+<p>–</p><h3 id="the-barn-code">The Barn Code</h3>
+
+<iframe height="680" style="width: 100%;" scrolling="no" title="Barn Demo" src="https://codepen.io/asterix77/embed/bGNyGYJ?height=680&amp;theme-id=default&amp;default-tab=result" frameborder="no" allowtransparency="true" allowfullscreen="true">
+  See the Pen <a href="https://codepen.io/asterix77/pen/bGNyGYJ">Barn Demo</a> by Michael Mandel
+  (<a href="https://codepen.io/asterix77">@asterix77</a>) on <a href="https://codepen.io">CodePen</a>.
+</iframe>
+
+<hr /><h2 id="learning-more-threejs">Learning More Three.js</h2>
+
+<ul>
+  <li>The course notes will cover most of what we need for Three.js. But there is also:</li>
+  <li>Book by Jos Dirksen, <a href="https://www.packtpub.com/web-development/learn-threejs-third-edition"> <em>Learning Three.js: The JavaScript 3D Library for WebGL, Third Edition</em></a>.
+    <ul>
+      <li><a href="https://github.com/josdirksen/learning-threejs-third">This github repo</a> contains Dirksen’s code for all the examples in his book (third edition). Here are a few examples to give you a taste (do not worry about understanding the code at this point):
+        <ul>
+          <li><a href="https://mr-pc.org/learning-threejs-third/src/chapter-01/02-first-scene.html">02-first-scene.html</a></li>
+          <li><a href="https://mr-pc.org/learning-threejs-third/src/chapter-01/03-materials-light.html">03-materials-light.html</a></li>
+          <li><a href="https://mr-pc.org/learning-threejs-third/src/chapter-01/04-materials-light-animation.html">04-materials-light-animation.html</a></li>
+        </ul>
+      </li>
+      <li>and <a href="https://github.com/josdirksen/learning-threejs">this github repo</a> contains all of the examples from the second edition of the book.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="learning-more-threejs-1">Learning More Three.js</h3>
+
+<ul>
+  <li>The course notes will cover most of what we need for Three.js. But there is also:</li>
+  <li><a href="https://threejs.org/docs/index.html#manual/introduction/Creating-a-scene">Online Three.js documentation</a> – this is more of a reference source than a tutorial, but includes many code examples and links to the Three.js source code on GitHub. The online course notes contain many links to specific documentation pages.</li>
+  <li>At times, we may need to resort to posting questions on <a href="http://stackoverflow.com/tags/three.js/info">StackOverflow</a>.</li>
+</ul>
+
+<hr /><h2 id="summary">Summary</h2>
+
+<ul>
+  <li>What an API is, and the three APIs we’ll use in this class: OpenGL/WebGL, Three.js, and TW</li>
+  <li>How information is stored and processed in OpenGL</li>
+  <li>Some geometrical objects that we’ll want to be able to draw, and how they’re defined in OpenGL and Three.js</li>
+  <li>How to create a simple scene using Three.js and TW</li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>

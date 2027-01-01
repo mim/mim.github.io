@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Building a town</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-12/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-12/t/cisc3620/labs/04a-town.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="building-a-town">Building a Town</h1>
+
+<h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Parametric triangles and <a href="03b-color.html#interp">color interpolation in Three.js</a> (<a href="Lecture5.pdf">slides</a>)</li>
+  <li>Exercise: <a href="03b-color.html#stars">Colorful stars</a></li>
+  <li>Example: Intersecting 3D line segments with parametric equations</li>
+  <li>Recap &amp; quiz questions on the Instance Transform (<a href="../demos/BasicModeling/barn-instance-transform-dat.html">barn transform demo</a>)
+    <ul>
+      <li>Built-in Three.js geometries (<a href="Lecture6.pdf">slide</a>)</li>
+    </ul>
+  </li>
+  <li>Exercises: Building a town with houses, trees, and maybe a snowman</li>
+  <li>(optional, build on next time) Exercise: Luxo lamp</li>
+</ul>
+
+<h2 id="recap-of-the-instance-transform">Recap of the Instance Transform</h2>
+
+<ul>
+  <li>Built-in objects (e.g. boxes, spheres, cylinders) are very useful</li>
+  <li>They use polygonal approximations to smooth shapes (e.g. spheres)</li>
+  <li>There’s only one material (without going to great lengths), hence one color, until we learn about material and lighting</li>
+  <li>Place objects with
+    <ul>
+      <li>position (translation) along major axes:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.position.set(a,b,c)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.position.x = d</code></li>
+        </ul>
+      </li>
+      <li>rotation around major axes:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.rotation.set(alpha,beta,gamma)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.rotation.y = theta</code></li>
+        </ul>
+      </li>
+      <li>scale along major axes:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.scale.set(i,j,k)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">_obj_.scale.z = m</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>These settings are applied to the object <em>and all its descendants</em> (more on this next time), which is a very powerful idea</li>
+</ul>
+
+<p>Let’s explore these ideas with the <a href="../demos/BasicModeling/barn-instance-transform-dat.html">barn instance transform
+demo</a></p>
+
+<h2 id="building-a-town-1">Building a Town</h2>
+
+<p>Build a “town” consisting of just three houses. Here’s the layout of the town:</p>
+
+<blockquote>
+  <p><img src="img/town1.png" alt="town with three houses around central area" /></p>
+</blockquote>
+
+<p>Here’s an initial <a href="04a-exercises/town0.html">town0.html</a> to get you started</p>
+
+<ol>
+  <li>Figure out your scene’s bounding box</li>
+  <li>Place the first house. Remember the following functions used in the <a href="../demos/Early/barn-ex.html">barn example</a>: 
+    * <code class="language-plaintext highlighter-rouge">TW.createBarn(w,h,d)</code>
+    * <code class="language-plaintext highlighter-rouge">TW.createMesh(geom)</code></li>
+  <li>Place two more houses</li>
+</ol>
+
+<p>Your finished town might look like <a href="04a-exercises/town1.html">town1.html</a></p>
+
+<h3 id="town-with-tree">Town with tree</h3>
+
+<p>Add a tree to the scene. A tree can just be a green cone coming up from the
+ground.</p>
+
+<blockquote>
+  <p><img src="img/town-w-tree.png" alt="town with tree" /></p>
+</blockquote>
+
+<p>You can use the
+<a href="https://threejs.org/docs/#api/geometries/ConeGeometry"><code class="language-plaintext highlighter-rouge">THREE.ConeGeometry</code></a>
+to create a cone. The trick with this is to get the dimensions and positioning
+right.</p>
+
+<p>Also recall that <a href="https://threejs.org/docs/#api/objects/Mesh"><code class="language-plaintext highlighter-rouge">THREE.Mesh</code></a>
+and
+<a href="https://threejs.org/docs/#api/materials/MeshBasicMaterial"><code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code></a>
+can be used to set up the color of the tree.</p>
+
+<p>Your finished town might look like <a href="04a-exercises/town2.html">town2.html</a></p>
+
+<h3 id="town-with-tree-and-snowman">Town with tree and snowman</h3>
+
+<p>Add a snowman to the scene. A snowman is just a stack of three spheres.</p>
+
+<blockquote>
+  <p><img src="img/town-w-tree-n-snowman.png" alt="town with tree and snowman" /></p>
+</blockquote>
+
+<p>The trick with this is to get the distances right.</p>
+
+<ul>
+  <li>What radii do you want to use for the snowman?</li>
+  <li>What, then, are the locations of the spheres?</li>
+</ul>
+
+<p>Your finished town might look like <a href="04a-exercises/town3.html">town3.html</a></p>
+
+<h3 id="building-our-own-luxo-lamp">Building Our Own Luxo Lamp</h3>
+
+<p>Starting with <a href="04a-exercises/luxo-start.html">luxo-start.html</a>, add code to
+create a basic Luxo lamp using the built-in Three.js geometries and the
+instance transform. The starting code creates an array of
+<code class="language-plaintext highlighter-rouge">THREE.MeshBasicMaterial</code> objects to use for the colors of the lamp.</p>
+
+<p>Your result might look something like this
+<a href="04a-exercises/luxo.html">luxo.html</a>. Rotate the camera to see the light bulb
+inside the lamp.</p>
+
+<p>A couple tips:</p>
+
+<ul>
+  <li>Check the Three.js documentation for the <a href="http://threejs.org/docs/#api/geometries/ConeGeometry">THREE.ConeGeometry</a> class to see how you can render the cone for the lamp so that its base is “open”</li>
+  <li>Choose a convenient “origin” for the object in the scene coordinate frame. It’s ok to estimate the size and position of subparts of the lamp, and use numbers in your code (it may take some trial-and-error to get things right!)</li>
+</ul>
+
+<h2 id="next-time">Next Time</h2>
+
+<p>Note how difficult the position-setting was for the components of the snowman
+and Luxo lamp. Next time, we’ll learn how to build <em>composite</em> objects  –
+objects with constituent parts such as this – which will facilitate the
+positioning of the object parts and placement of a composite object anywhere
+in the scene.</p>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/lectures/04.html">https://cs.wellesley.edu/~cs307/lectures/04.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>

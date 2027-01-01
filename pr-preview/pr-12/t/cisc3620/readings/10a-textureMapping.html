@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Texture mapping</title>
+  <meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="/pr-preview/pr-12/css/feeds.css">
+  <link href="http://fonts.googleapis.com/css?family=Droid+Serif|Droid+Sans" rel="stylesheet" type="text/css">
+
+  
+  <link rel="stylesheet" href="/css/rouge.css" type="text/css">
+  
+  <link rel="stylesheet" href="../css/3620.css" type="text/css">
+  
+
+  
+  <link rel="canonical" href="http://mr-pc.org/pr-preview/pr-12/t/cisc3620/readings/10a-textureMapping.html">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+  
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  
+</head>
+
+
+  <body>
+    
+    <div class="container">
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="box">
+
+            <nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+      
+        
+        <li><a href="/">Home</a></li>
+        
+      
+        
+        <li><a href="/bio.html">Bio</a></li>
+        
+      
+        
+        <li><a href="/research.html">Research</a></li>
+        
+      
+        
+        <li><a href="/pubs.html">Publications</a></li>
+        
+      
+        
+        <li><a href="/t/">Teaching</a></li>
+        
+      
+      </ul>
+      <ul class="nav navbar-nav navbar-right hidden-sm">
+        <li><a href="mailto:mim@mr-pc.org">mim@mr-pc.org</a></li>
+      </ul>
+    </div><!-- /.navbar-collapse -->
+  </div><!-- /.container-fluid -->
+</nav>
+
+
+            <div class="textbox">
+              <h1 id="texture-mapping">Texture mapping</h1>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<p>Texture mapping was one of the major innovations in CG in the 1990s. It allows
+us to add a lot of surface detail without adding a lot of geometric primitives
+(lines, vertices, faces). Think of how interesting Caroline’s “loadedDemo” is
+with all the texture-mapping.</p>
+
+<figure class="image ">
+  <img src="images/loadedDemo.png" alt="Scene with textures" />
+  <figcaption>Scene with textures</figcaption>
+</figure>
+
+<figure class="image ">
+  <img src="images/loadedDemo-wo-textures.png" alt="Same scene without textures" />
+  <figcaption>Same scene without textures</figcaption>
+</figure>
+
+<p>In this reading, we’ll start with a conceptual overview, quickly look at some
+practical examples, and then tour through the many settings, parameters, and
+situations there are to consider.</p>
+
+<h2 id="conceptual-view">Conceptual View</h2>
+
+<p>Texture mapping paints a picture onto a polygon. Although the name is
+<em>texture</em>-mapping, the general approach simply takes an array of pixels and
+paints them onto the surface. An array of pixels is just a picture, which
+might be a texture like cloth or brick or grass, or it could be a picture of
+Homer Simpson. It might be something your program computes and uses. More
+likely, it will be something that you load from an ordinary image file, such
+as a JPEG.</p>
+
+<p><a href="../demos/TextureMapping/plane-flags.html">plane flags</a><br />
+These are textures that are simple arrays computed in JavaScript, which are
+mapped onto a plane:</p>
+
+<ul>
+  <li>grayscale (black and white) checkerboards</li>
+  <li>RGB checkerboards (black and red)</li>
+  <li>grayscale US Flag</li>
+  <li>red, white and blue US Flag</li>
+</ul>
+
+<p><a href="../demos/TextureMapping/PlaneBuffy.html">Buffy on a Plane</a><br />
+These are textures that are loaded from separate image files.</p>
+
+<p>Conceptually, to use textures, you must do the following:</p>
+
+<ol>
+  <li>define a texture: a rectangular array of pixels – <em>texels</em> , short for <em>texture elements</em>. (We’ll use the terms almost interchangeably, where a texel is a pixel in an array being using for texture mapping.)</li>
+  <li>specify a pair of texture coordinates <code class="language-plaintext highlighter-rouge">(s,t)</code> for each vertex of your geometry.</li>
+</ol>
+
+<p>The graphics system “paints” the texture onto the polygon.</p>
+
+<h2 id="how-it-works">How it Works</h2>
+
+<p>Texture mapping is a <em>raster</em> operation, unlike any of the other things we’ve
+looked at. Nevertheless, we apply textures to 2D surfaces in our 3D model, and
+the graphics system has to figure out how to modify the <em>pixels</em> during
+<em>rasterizing</em> (AKA <em>scan conversion</em>).</p>
+
+<p>Texture-mapping happens as part of the rasterizing process, so we’ll start
+there.</p>
+
+<h2 id="rasterizing">Rasterizing</h2>
+
+<p>When the graphics card renders a polygon, it (conceptually)</p>
+
+<ul>
+  <li>determines the pixel coordinates of each corner</li>
+  <li>determines the edge pixels of the polygon, using a line-drawing program (an important one is Bresenham’s algorithm, which we won’t have time to study)</li>
+  <li>determines the color of the edge pixels on a single row, by linear interpolation from the vertex colors</li>
+  <li>walks down the row coloring each pixel, by linear interpolation from the two edge pixels</li>
+</ul>
+
+<p>Note: standard terminology is that the polygon is called a <em>fragment</em>, since
+it might be a fragment of a Bezier surface or some such polygonal
+approximation to something. Thus, the graphics card applies a texture to a
+fragment.</p>
+
+<p>This all happens either in the <em>framebuffer</em> (the video memory that holds the
+pixels that are displayed on your screen) or an array just like it.</p>
+
+<h2 id="implementing-texture-mapping">Implementing Texture Mapping</h2>
+
+<p>To do texture mapping, the graphics card must</p>
+
+<ul>
+  <li>compute a texture coordinate for each pixel during the rasterizing process, using bi-linear interpolation</li>
+  <li>look up the texture coordinates in the array of texels, either using the nearest texel or a linear interpolation of the four nearest texels</li>
+  <li>and either
+    <ul>
+      <li>use the color of the texture as the color of the pixel, or</li>
+      <li>combine the color of the texture with the color of the pixel</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="texture-space">Texture Space</h2>
+
+<p>We can have 1D or 2D textures, though almost always 2D. The texture parameters
+will be in the range [0,1] in each dimension. Note that if your texture array
+is not square and your polygon is not square, you may have to deal with
+changes in <em>aspect ratio</em>.</p>
+
+<p>Your texture is <em>always</em> an array and therefore is always a rectangle. Mapping
+a texture to rectangles  is fairly easy; mapping it to other shapes is likely
+to cause distortion. We’ll need to be careful in those cases.</p>
+
+<p>Associate each vertex of our polygon with a texture parameter, just like we
+associate it with a normal, a color, and so forth. Three.js has properties of
+a Geometry object devoted to representing the texture coordinates for each
+vertex of a triangular face.</p>
+
+<figure class="image ">
+  <img src="images/texcoords.png" alt="Texture coordinates" />
+  <figcaption>Texture coordinates</figcaption>
+</figure>
+
+<p>How do the texture coordinates relate to the 2D array of texels? This is
+easiest to explain with a picture such as this one:</p>
+
+<figure class="image ">
+  <img src="images/flag-pixels.png" alt="An array representing an image of a flag, with discrete pixels" />
+  <figcaption>An array representing an image of a flag, with discrete pixels</figcaption>
+</figure>
+
+<p>This is an array of 260 pixels, numbered from 0 to 259, arranged in a
+rectangular array that is 13 by 20 pixels. (Note, this is illegal in OpenGL
+and Three.js, because neither dimension is a power of two, but let’s use it
+anyway.)</p>
+
+<ul>
+  <li>As you’d expect, the first element of the texel array, that is, element <code class="language-plaintext highlighter-rouge">[0][0]</code> is the same as texture coordinates <code class="language-plaintext highlighter-rouge">(0,0)</code>.</li>
+  <li>As we go down the first row of the array, until we get to element <code class="language-plaintext highlighter-rouge">[0][RowLength]</code> (<code class="language-plaintext highlighter-rouge">[0][19]</code>, which is element 19), we get to texture coordinates <code class="language-plaintext highlighter-rouge">(1,0)</code>. This may seem odd, but it’s true.</li>
+  <li>As we go down the first column of the array, until we get to element <code class="language-plaintext highlighter-rouge">[ColLength][0]</code> (<code class="language-plaintext highlighter-rouge">[12][0]</code>, which is element 240), we get to texture coordinates <code class="language-plaintext highlighter-rouge">(0,1)</code>. Again, this may seem odd, but it’s true.</li>
+  <li>Unsurprisingly, the last element of the texel array is the corner opposite the first element, so array element <code class="language-plaintext highlighter-rouge">[ColLength][RowLength]</code> (<code class="language-plaintext highlighter-rouge">[12][19]</code>, which is element 259) corresponds to texture coordinates <code class="language-plaintext highlighter-rouge">(1,1)</code>.</li>
+</ul>
+
+<p>Conventionally, the texture coordinates are called <code class="language-plaintext highlighter-rouge">(s,t)</code>, just as spatial
+coordinates are called <code class="language-plaintext highlighter-rouge">(x,y,z)</code>. Thus, we can say that <code class="language-plaintext highlighter-rouge">s</code> goes along the
+<em>rows</em> of the texture (along the “fly” of the flag). The <code class="language-plaintext highlighter-rouge">t</code> coordinate goes
+along the <em>columns</em> of the texture (along the “hoist” of the flag).</p>
+
+<p>Although you will <em>often</em> use the entire texture, so that all your texture
+coordinates are from 0 to 1, that is not <em>necessary</em>. In fact, because the
+dimensions of texture arrays are required to be powers of two, the actual
+image that you want is often only a portion of the whole array.</p>
+
+<p>The computed US flag array has that property. The array is 256 pixels wide by
+128 pixels high, but the flag itself is 198 pixels wide by 104 pixels high.
+Thus, the maximum texture coordinates (if you just want the flag and none of
+the gray area) are:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>fly</th>
+      <th>= 198/256 = 0.7734</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>hoist</td>
+      <td>= 104/128 = 0.8125</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="images/texturecoords3.png" alt="texture coordinates" /> Texture coordinates inside an image</p>
+
+<p>The result might look like the image above. The flag image only spans texture
+coordinates <code class="language-plaintext highlighter-rouge">(s,t)</code> from <code class="language-plaintext highlighter-rouge">(0,0)</code> to <code class="language-plaintext highlighter-rouge">(0.7734,0.8125)</code>.</p>
+
+<p>Of course, we also need to ensure that the rectangle we are putting the flag
+on has the same aspect ratio as the US flag, namely: 1.9. See <a href="flagspec.htm">the official US
+flag specification</a>.</p>
+
+<p>The texture parameters can also be <em>greater</em> than 1, in which case, we can use
+parameter settings to get <em>repetitions</em> of the texture. If <code class="language-plaintext highlighter-rouge">s</code> is some
+parameter where <code class="language-plaintext highlighter-rouge">0 &lt; s &lt; 1</code>, specifying some part of the texture partway
+along, then <code class="language-plaintext highlighter-rouge">1+s</code>, <code class="language-plaintext highlighter-rouge">2+s</code>, and so on, are the same location in the texture. We
+can experiment with different values of <code class="language-plaintext highlighter-rouge">s</code> and <code class="language-plaintext highlighter-rouge">t</code> using the tutor in the
+next section.</p>
+
+<h2 id="texture-tutor">Texture Tutor</h2>
+
+<p>Here is a basic tutor for texture mapping as we know it so far, based on a
+tutor by Nate Robins – experiment with the GUI controls to understand the
+basic concepts:</p>
+
+<p><a href="../demos/TextureMapping/tutor-r80.html">texture tutor</a></p>
+
+<h2 id="code-using-computed-textures">Code using Computed Textures</h2>
+
+<p>Let’s start with texture-mapping with computed textures. Because they’re
+computed, they’ll be very simple, but we use them for two reasons:</p>
+
+<ul>
+  <li>It reinforces the concept that a texture is just an array, and</li>
+  <li>it avoids issues of loading an additional file and having to use an event handler</li>
+</ul>
+
+<p>It’s now time to look at the code for our first basic demo.</p>
+
+<p>Here’s the <a href="../demos/TextureMapping/plane-flags.html">plane flags</a>
+demo again. It’s not important what’s inside the code for creating
+checkerboards and such, but just realize that each returns an array of pixels.
+The most important lines of code are at the end.</p>
+
+<p>The essential part of the code is shown below. Look particularly at the
+implementation of <code class="language-plaintext highlighter-rouge">makeFlag()</code>.  The code below is just for</p>
+
+<ul>
+  <li>setting up the texture</li>
+  <li>creating the mesh</li>
+</ul>
+
+<p>Notice that the texture is a property of the material, not the geometry. The
+geometry, however, defines (default) texture parameters for each vertex.
+(Texture parameters of individual pixels of a face are done by interpolation
+from the texture parameters of the face’s three vertices.)</p>
+
+<p>Everything else is similar to what we’ve seen before. View the source of the
+demo to get the complete program. The Three.js documentation provides more
+information about the <a href="https://threejs.org/docs/index.html#api/textures/DataTexture">
+<code class="language-plaintext highlighter-rouge">THREE.DataTexture()</code></a>
+constructor that creates the texture from the image array.</p>
+
+<h2 id="setting-texture-coordinates">Setting Texture Coordinates</h2>
+
+<p>Geometry objects define texture coordinates for each vertex. Earlier, we saw
+that we don’t always want to use the default <code class="language-plaintext highlighter-rouge">(0,1)</code> texture coordinates. We
+might want to use <code class="language-plaintext highlighter-rouge">(0.77,0.81)</code> as the maximum texture coordinates with the US
+Flag. So, how can you change the default texture coordinates (or set them on
+your own geometry objects)?</p>
+
+<p>In Three.js, they put the texture coordinates in a property of the
+<code class="language-plaintext highlighter-rouge">THREE.Geometry</code> called <code class="language-plaintext highlighter-rouge">faceVertexUvs</code> (instead of using S and T, some people
+use U and V; both appear in the Three.js code). This property is an array of
+one element,  and that element is an array of “face uvs”, where a face UV is a
+three-element array, corresponding to the three vertices of the face, and each
+element of <em>that</em> is a <code class="language-plaintext highlighter-rouge">THREE.Vector2</code> that captures the U and V values.</p>
+
+<p>Let’s try to understand this using a specific example. We’ll consider the
+geometry object that we used to map Buffy’s face onto, earlier. It’s a simple
+2D plane (a rectangle):</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">planeGeom</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PlaneGeometry</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Let’s look inside that data structure. First, the vertices:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">planeGeom</span><span class="p">.</span><span class="nx">vertices</span><span class="p">)</span>
+    <span class="p">[{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">z</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span>   <span class="c1">// 0</span>
+     <span class="p">{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">z</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span>    <span class="c1">// 1</span>
+     <span class="p">{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">z</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span>  <span class="c1">// 2</span>
+     <span class="p">{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="dl">"</span><span class="s2">z</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">}</span>    <span class="c1">// 3</span>
+    <span class="p">]</span>
+</code></pre></div></div>
+
+<p>Nothing too surprising there. There are four vertices, all with <code class="language-plaintext highlighter-rouge">z=0</code>, and the
+x and y values are +2 or -2. Now let’s look at the two faces, with their
+vertices defined as indices into the array above.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="o">&gt;</span> <span class="nx">planeGeom</span><span class="p">.</span><span class="nx">faces</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nx">THREE</span><span class="p">.</span><span class="nx">Face3</span> <span class="p">{</span><span class="nl">a</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="nx">b</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="nx">c</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">normal</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">Vector3</span><span class="p">,</span> <span class="nx">vertexNormals</span><span class="p">:</span> <span class="nb">Array</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="err">…</span><span class="p">}</span>
+    <span class="o">&gt;</span> <span class="nx">planeGeom</span><span class="p">.</span><span class="nx">faces</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="nx">THREE</span><span class="p">.</span><span class="nx">Face3</span> <span class="p">{</span><span class="nl">a</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="nx">b</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="nx">c</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="nx">normal</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">Vector3</span><span class="p">,</span> <span class="nx">vertexNormals</span><span class="p">:</span> <span class="nb">Array</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="err">…</span><span class="p">}</span>
+</code></pre></div></div>
+
+<p>So, the two triangular faces are the upper left triangle and the lower right
+triangle. Finally, let’s look at the UV values for each of the 6 vertices
+(three for each of the two faces):</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="o">&gt;</span> <span class="nx">JSON</span><span class="p">.</span><span class="nf">stringify</span><span class="p">(</span><span class="nx">planeGeom</span><span class="p">.</span><span class="nx">faceVertexUvs</span><span class="p">)</span>
+    <span class="p">[</span>
+      <span class="c1">// array of two elements</span>
+      <span class="p">[</span>
+       <span class="p">[{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">},{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">}],</span>  <span class="c1">// for face 0</span>
+       <span class="p">[{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">0</span><span class="p">},{</span><span class="dl">"</span><span class="s2">x</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="dl">"</span><span class="s2">y</span><span class="dl">"</span><span class="p">:</span><span class="mi">1</span><span class="p">}]</span>   <span class="c1">// for face 1</span>
+      <span class="p">]</span>
+    <span class="p">]</span>
+</code></pre></div></div>
+
+<p>Weirdly, the two coordinates are named “x” and “y” in these objects, rather
+than “u” and “v” as you might expect (or even “s” and “t”).</p>
+
+<p>Here’s a picture that might help:</p>
+
+<figure class="image ">
+  <img src="images/buffy-texture-coords.png" alt="Six sets of texture coordinates, three for each of two triangular faces, the green face and the magenta face." />
+  <figcaption>Six sets of texture coordinates, three for each of two triangular faces, the green face and the magenta face.</figcaption>
+</figure>
+
+<h2 id="modifying-the-facevertexuvs">Modifying the faceVertexUvs</h2>
+
+<p>Consider the following function, which updates the S and T values for a
+<code class="language-plaintext highlighter-rouge">THREE.PlaneGeometry</code> like we have:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">function</span> <span class="nf">updateTextureParams</span><span class="p">(</span><span class="nx">quad</span><span class="p">,</span> <span class="nx">sMin</span><span class="p">,</span> <span class="nx">sMax</span><span class="p">,</span> <span class="nx">tMin</span><span class="p">,</span> <span class="nx">tMax</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// I dunno why they have this 1-elt array</span>
+        <span class="kd">var</span> <span class="nx">elt</span> <span class="o">=</span> <span class="nx">quad</span><span class="p">.</span><span class="nx">faceVertexUvs</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span> 
+        <span class="kd">var</span> <span class="nx">face0</span> <span class="o">=</span> <span class="nx">elt</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+        <span class="nx">face0</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMin</span><span class="p">,</span><span class="nx">tMax</span><span class="p">);</span>
+        <span class="nx">face0</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMin</span><span class="p">,</span><span class="nx">tMin</span><span class="p">);</span>
+        <span class="nx">face0</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMax</span><span class="p">,</span><span class="nx">tMax</span><span class="p">);</span>
+        <span class="kd">var</span> <span class="nx">face1</span> <span class="o">=</span> <span class="nx">elt</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span>
+        <span class="nx">face1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMin</span><span class="p">,</span><span class="nx">tMin</span><span class="p">);</span>
+        <span class="nx">face1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMax</span><span class="p">,</span><span class="nx">tMin</span><span class="p">);</span>
+        <span class="nx">face1</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Vector2</span><span class="p">(</span><span class="nx">sMax</span><span class="p">,</span><span class="nx">tMax</span><span class="p">);</span>
+        <span class="nx">quad</span><span class="p">.</span><span class="nx">uvsNeedUpdate</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Using this function, we can map our US flag onto the plane with no gray areas:</p>
+
+<p>However, the code for doing this is unintuitive, because the default Three.js
+behavior is to <em>flip</em> the vertical texture parameter. This is called <code class="language-plaintext highlighter-rouge">.flipY</code>.
+So, instead of wanting the T parameter to go</p>
+
+<ul>
+  <li>from 0 in the upper left,</li>
+  <li>to 0.8 in the lower left</li>
+</ul>
+
+<p>We actually set it to go</p>
+
+<ul>
+  <li>from 0.2 = 1-0.8 in the lower left,</li>
+  <li>to 1 in the upper left</li>
+</ul>
+
+<p>That is, with a flipped Y, the upper left corner has coordinates of (0,1) and
+the lower left has coordinates of (0,0.2). To pull out just that piece, here’s
+how we have to set the texture parameters:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>      <span class="nf">updateTextureParams</span><span class="p">(</span><span class="nx">flagGeom</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.75</span><span class="p">,</span><span class="mi">1</span><span class="o">-</span><span class="mf">0.81</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p>Here’s the <a href="../demos/TextureMapping/plane-flags-v2.html">complete demo</a>.</p>
+
+<h2 id="loading-images">Loading Images</h2>
+
+<p>Here’s a demo showing an image file being loaded and texture-mapped onto the
+same plane we’ve used before:</p>
+
+<p><a href="../demos/TextureMapping/PlaneBuffy.html">Plane Buffy</a></p>
+
+<p>The code has one very tricky part, though. When we computed an array and used
+it as a texture, the array was already available for rendering. With an
+external image, there’s going to be some delay before the data arrives from
+some network source. This delay might run to a few hundred milliseconds, but
+even a few milliseconds is an enormous amount of time compared to the speed
+that code is running in JavaScript.</p>
+
+<p>Consequently, if the only rendering we did was right after the image was
+referenced, the code would not work at all. Here’s pseudo-code for the
+situation I’m describing:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">buffyTexture</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ImageUtils</span><span class="p">.</span><span class="nf">loadTexture</span><span class="p">(</span> <span class="dl">"</span><span class="s2">../../images/buffy.gif</span><span class="dl">"</span> <span class="p">);</span>
+    <span class="kd">var</span> <span class="nx">buffyMat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshBasicMaterial</span><span class="p">(</span>
+        <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">white</span><span class="p">,</span>
+         <span class="na">map</span><span class="p">:</span> <span class="nx">buffyTexture</span><span class="p">});</span>
+        
+    <span class="kd">var</span> <span class="nx">buffyMesh</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span> <span class="nx">planeGeom</span><span class="p">,</span> <span class="nx">buffyMat</span> <span class="p">);</span>
+    <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">buffyMesh</span><span class="p">);</span>
+    <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+</code></pre></div></div>
+
+<p>There simply isn’t time for the image to load between that first line, when a
+request for the image is sent to the server, and the last line, when the scene
+is rendered. If you try this, the plane will be blank white.</p>
+
+<p>The solution is to use an <em>event handler</em>. Event handlers are general-purpose
+solutions to code that you want to run after some event has happened. In this
+case, the event is that the image data has finally arrived from the server.
+The event handler can then invoke the renderer.</p>
+
+<p>The way that Three.js does this is also very standard: a callback function is
+passed in, and the callback will be invoked when the event occurs. Here’s the
+improved code:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="c1">// these should be local, but we use globals so that</span>
+    <span class="c1">// you can poke around</span>
+    <span class="kd">var</span> <span class="nx">planeGeom</span><span class="p">,</span> <span class="nx">planeTex</span><span class="p">,</span> <span class="nx">planeMat</span><span class="p">,</span> <span class="nx">planeMesh</span><span class="p">;</span>
+    <span class="kd">var</span> <span class="nx">imageLoaded</span> <span class="o">=</span> <span class="kc">false</span><span class="p">;</span>
+    
+    <span class="kd">var</span> <span class="nx">loader</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">TextureLoader</span><span class="p">();</span>
+    
+    <span class="kd">function</span> <span class="nf">loadPlaneBuffy</span><span class="p">()</span> <span class="p">{</span>
+        <span class="nx">loader</span><span class="p">.</span><span class="nf">load</span><span class="p">(</span><span class="dl">"</span><span class="s2">../../images/buffy.gif</span><span class="dl">"</span><span class="p">,</span>
+                    <span class="nf">function </span><span class="p">(</span><span class="nx">texture</span><span class="p">)</span> <span class="p">{</span>
+                        <span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">buffy image is loaded</span><span class="dl">"</span><span class="p">);</span>
+                        <span class="nx">imageLoaded</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+                        <span class="nx">planeGeom</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PlaneGeometry</span><span class="p">(</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">);</span>
+                        <span class="nx">planeMat</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshBasicMaterial</span><span class="p">(</span>
+                               <span class="p">{</span><span class="na">color</span><span class="p">:</span> <span class="nx">THREE</span><span class="p">.</span><span class="nx">ColorKeywords</span><span class="p">.</span><span class="nx">white</span><span class="p">,</span>
+                                <span class="na">map</span><span class="p">:</span> <span class="nx">texture</span><span class="p">});</span>
+                        <span class="nx">planeMesh</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span> <span class="nx">planeGeom</span><span class="p">,</span> <span class="nx">planeMat</span> <span class="p">);</span>
+                        <span class="nx">scene</span><span class="p">.</span><span class="nf">add</span><span class="p">(</span><span class="nx">planeMesh</span><span class="p">);</span>
+                        <span class="nx">TW</span><span class="p">.</span><span class="nf">render</span><span class="p">();</span>
+                    <span class="p">});</span>
+    <span class="p">}</span>
+</code></pre></div></div>
+
+<p>In the code above, we pass in an <em>anonymous</em> function to be the event handler.
+It gets invoked when the image finishes loading, and does all the work of
+building the object, including its material with the texture, and finally it
+renders the scene. (Rendering is optional; maybe you have other objects to
+load first.) Nothing it does is new to you; just the packaging and timing.</p>
+
+<p>That’s it! Later, we will get into more complex situations where you want to
+use umpteen images as textures: how do you figure out that they’ve all,
+finally, loaded, and the scene can be rendered?</p>
+
+<h2 id="coming-up">Coming Up</h2>
+
+<p>In the rest of the texture-mapping reading, we’ll discuss:</p>
+
+<ul>
+  <li>Mapping image textures onto a <code class="language-plaintext highlighter-rouge">BoxGeometry</code> and other shapes</li>
+  <li>Combining texture-mapping with material and lighting. This will be very cool, allowing us to get very nice shading effects on our texture-mapped surfaces.</li>
+  <li>Looking at using <em>nearest</em> versus <em>interpolated</em> texture values.</li>
+  <li>The representation of textures as arrays, and the representation of images in RGB, including the concept of accessing an array in row major order.</li>
+  <li>Bump mappings and environment mappings.</li>
+</ul>
+
+<h2 id="summary">Summary</h2>
+
+<p>Here’s what we learned</p>
+
+<ul>
+  <li>At its most basic, a texture is an array of pixels. So is an image.</li>
+  <li>Each vertex of a triangular face can have texture parameters</li>
+  <li>Texture parameters are 2D and each lives in the [0,1] interval, with {0,1} being the edges of the 2D texture.</li>
+  <li>Texture parameters outside the [0,1] interval can be
+    <ul>
+      <li>clamped to the edge</li>
+      <li>repeated</li>
+      <li>mirrored</li>
+    </ul>
+  </li>
+  <li>When loading textures from an image, we need to consider that it takes a non-negligible amount of time for the image to load, and so we will need to write <em>event handlers</em> for the <em>after load</em> event.</li>
+</ul>
+
+<h3 id="source">Source</h3>
+
+<p>This page is based on <a href="https://cs.wellesley.edu/~cs307/readings/10-texture-mapping-a.html">https://cs.wellesley.edu/~cs307/readings/10-texture-mapping-a.html</a>. Copyright © Scott D. Anderson. This work is licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons License</a>.</p>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <footer class="site-footer">
+  
+    <script src="http://www.google-analytics.com/urchin.js" type="text/javascript">
+    </script>
+    <script type="text/javascript">
+      _uacct = "UA-2220648-1";
+      urchinTracker();
+    </script>
+
+</footer>
+
+
+  </body>
+
+</html>
