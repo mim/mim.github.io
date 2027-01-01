@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+	<head>
+		<meta charset="utf-8">
+
+		<title>Shadows and anti-aliasing</title>
+                
+
+		<meta name="description" content="I analyze sound with machine learning and signal processing.  I am currently building machines that emulate the remarkable ability of humans to recognize speech in noise.
+">
+		<meta name="author" content="Michael Mandel">
+                
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<link rel="stylesheet" href="/reveal.js/css/reveal.css">
+		<link rel="stylesheet" href="/reveal.js/css/theme/moon.css" id="theme">
+
+	
+		<link rel="stylesheet" href="/css/reveal.css">
+	
+		<link rel="stylesheet" href="/css/rouge.css">
+	
+
+                
+		<!-- For syntax highlighting -->
+		
+		<link rel="stylesheet" href="/reveal.js/lib/css/zenburn.css ">
+
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		<script>
+			document.write( '<link rel="stylesheet" href="/reveal.js/css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+
+		<!--[if lt IE 9]>
+		<script src="/reveal.js/lib/js/html5shiv.js"></script>
+		<![endif]-->
+
+                
+                
+                
+                <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+                
+	</head>
+
+	<body>
+
+		<div class="reveal">
+
+			<div class="slides">
+
+				<section data-markdown data-separator="<hr />" data-separator-vertical="<p>–</p>" data-notes="^Note:">
+					<script type="text/template">
+                                          <h1 id="shadows-and-anti-aliasing">Shadows and anti-aliasing</h1>
+<h4 id="michael-mandel">Michael Mandel</h4>
+
+<p>Based on <a href="https://cs.wellesley.edu/~cs307/lectures/20new.html">this CS 307 lecture</a> which are copyright © Ellen C. Hildreth and licensed under a <a href="http://creativecommons.org/licenses/by-nc-sa/1.0/">Creative Commons BY-NC-SA License</a>.</p>
+
+<p style="display:none">
+\(
+\newcommand{\Choose}[2]{ { { #1 }\choose{ #2 } } }
+\newcommand{\vecII}[2]{\left[\begin{array}{c} #1\\#2 \end{array}\right]}
+\newcommand{\vecIII}[3]{\left[\begin{array}{c} #1\\#2\\#3 \end{array}\right]}
+\newcommand{\vecIV}[4]{\left[\begin{array}{c} #1\\#2\\#3\\#4 \end{array}\right]}
+\newcommand{\matIIxII}[4]{\left[
+    \begin{array}{cc}
+      #1 &amp; #2 \\ #3 &amp; #4 
+    \end{array}\right]}
+\newcommand{\matIIIxIII}[9]{\left[
+    \begin{array}{ccc}
+      #1 &amp; #2 &amp; #3 \\ #4 &amp; #5 &amp; #6 \\ #7 &amp; #8 &amp; #9
+    \end{array}\right]}
+\)        
+</p>
+
+<hr /><h2 id="plan">Plan</h2>
+
+<ul>
+  <li>Shadow examples</li>
+  <li>Shadow maps</li>
+  <li>Shadows in Three.js</li>
+  <li>Exercise: Town with shadows</li>
+  <li>Anti-aliasing examples</li>
+  <li>Anti-aliased line</li>
+  <li>Anti-aliasing with jitter</li>
+  <li>Anti-aliasing in Three.js</li>
+</ul>
+
+<hr /><h2 id="why-are-shadows-important">Why are Shadows Important?</h2>
+
+<ul>
+  <li>Shadows provide important cues to the depth of objects, scene lighting, and contact points between surfaces.</li>
+  <li>Shadows add realism to paintings and to scenes rendered with computer graphics.</li>
+</ul>
+
+<p>–</p><h3 id="depth-lighting-contact">Depth, lighting, contact</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/ballShadow.png" alt="Shadow illusion" />
+  <figcaption>Shadow illusion</figcaption>
+</figure>
+
+<p>–</p><h3 id="depth-lighting-contact-1">Depth, lighting, contact</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/figaro.png" alt="Shadow print" />
+  <figcaption>Shadow print</figcaption>
+</figure>
+
+<p>–</p><h3 id="realism-in-painting">Realism in painting</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/caravaggio.png" alt="Carvaggio painting" />
+  <figcaption>Carvaggio painting</figcaption>
+</figure>
+
+<p>–</p><h3 id="realism-in-painting-1">Realism in painting</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/paintShadow.png" alt="Painting from shadow" />
+  <figcaption>Painting from shadow</figcaption>
+</figure>
+
+<p>–</p><h3 id="realism-in-cg">Realism in CG</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/shadowsCG.png" alt="Shadows CG" />
+  <figcaption>Shadows CG</figcaption>
+</figure>
+
+<p>–</p><h3 id="realism-in-cg-1">Realism in CG</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/architecture.png" alt="Architecture" />
+  <figcaption>Architecture</figcaption>
+</figure>
+
+<hr /><h2 id="shadow-maps">Shadow Maps</h2>
+
+<ul>
+  <li>One common approach to rendering shadows uses a <em>shadow map</em> that captures the points on surfaces in the scene that would be “visible” from the light source.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/shadowMap2.png" alt="Shadow map" />
+  <figcaption>Shadow map</figcaption>
+</figure>
+
+<p>–</p><h3 id="shadow-maps-1">Shadow maps</h3>
+
+<ul>
+  <li>You can think of the shadow map as a z-buffer (depth buffer) as seen from the light.</li>
+  <li>Points that are not visible from the light source should appear in shadow from the perspective of the camera.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/shadowMap1.png" alt="Shadow map" />
+  <figcaption>Shadow map</figcaption>
+</figure>
+
+<p>–</p><h3 id="shadow-map-example">Shadow map example</h3>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../readings/images/luxoShadow1.png" alt="" /></td>
+      <td><img src="../readings/images/luxoShadow2.png" alt="" /></td>
+    </tr>
+    <tr>
+      <td>Scene</td>
+      <td>Shadow map from luxo mom</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="shadow-map-example-1">Shadow map example</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/shadowMap3.png" alt="Shadow map" />
+  <figcaption>Shadow map</figcaption>
+</figure>
+
+<p>–</p><h3 id="shadow-map-cost">Shadow map cost</h3>
+
+<ul>
+  <li>Using a shadow map requires a lot of computation</li>
+  <li>The renderer must make several passes through all of the objects to be rendered
+    <ul>
+      <li>one pass for each light to compute the shadow map</li>
+      <li>and a second pass to render the final image, checking the shadow map to see if points are in shadow.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr /><h2 id="adding-shadows-with-threejs">Adding Shadows with Three.js</h2>
+
+<p>Adding shadows to a scene rendered in Three.js involves multiple steps:</p>
+
+<ol>
+  <li>The renderer must have the shadow map enabled</li>
+  <li>Each <code class="language-plaintext highlighter-rouge">THREE.Mesh</code> object that can cast a shadow onto a background surface must have its <code class="language-plaintext highlighter-rouge">castShadow</code> property set to <code class="language-plaintext highlighter-rouge">true</code></li>
+  <li>Each <code class="language-plaintext highlighter-rouge">THREE.Mesh</code> object that can have a shadow cast onto it must have its <code class="language-plaintext highlighter-rouge">receiveShadow</code> property set to <code class="language-plaintext highlighter-rouge">true</code></li>
+  <li>Finally, the light source also has a <code class="language-plaintext highlighter-rouge">castShadow</code> property that must be set to <code class="language-plaintext highlighter-rouge">true</code>.</li>
+</ol>
+
+<p>–</p><h3 id="enable-rendered-shadow-map">Enable rendered shadow map</h3>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">renderer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">WebGLRenderer</span><span class="p">();</span>
+    <span class="nx">renderer</span><span class="p">.</span><span class="nx">shadowMap</span><span class="p">.</span><span class="nx">enabled</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="enable-mesh-shadow-casting">Enable <code class="language-plaintext highlighter-rouge">Mesh</code> shadow casting</h3>
+
+<p>Each <code class="language-plaintext highlighter-rouge">THREE.Mesh</code> object that can cast a shadow onto a background surface must have its <code class="language-plaintext highlighter-rouge">castShadow</code> property set to <code class="language-plaintext highlighter-rouge">true</code> (it appears that this property doesn’t work for the parent <code class="language-plaintext highlighter-rouge">THREE.Object3D</code> class), for example:</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">ball</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">SphereGeometry</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span>
+                              <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshBasicMaterial</span><span class="p">({</span><span class="na">color</span><span class="p">:</span> <span class="mh">0xffffff</span><span class="p">}));</span>
+    <span class="nx">ball</span><span class="p">.</span><span class="nx">castShadow</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="enable-mesh-shadow-receiving">Enable <code class="language-plaintext highlighter-rouge">Mesh</code> shadow receiving</h3>
+
+<p>Each <code class="language-plaintext highlighter-rouge">THREE.Mesh</code> object that can have a shadow cast onto it must have its <code class="language-plaintext highlighter-rouge">receiveShadow</code> property set to <code class="language-plaintext highlighter-rouge">true</code> (surfaces with Lambert and Phong material can receive shadows):</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">plane</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">Mesh</span><span class="p">(</span><span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">PlaneGeometry</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span><span class="mi">100</span><span class="p">),</span>
+                               <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">MeshPhongMaterial</span><span class="p">({</span><span class="na">color</span><span class="p">:</span> <span class="mh">0xffffff</span><span class="p">}));</span>
+    <span class="nx">plane</span><span class="p">.</span><span class="nx">receiveShadow</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>–</p><h3 id="enable-light-castshadow">Enable light <code class="language-plaintext highlighter-rouge">castShadow</code></h3>
+
+<p>Finally, the light source also has a <code class="language-plaintext highlighter-rouge">castShadow</code> property that must be set to <code class="language-plaintext highlighter-rouge">true</code>. It appears that in our version of Three.js, only <code class="language-plaintext highlighter-rouge">THREE.PointLight</code> and <code class="language-plaintext highlighter-rouge">THREE.SpotLight</code> sources can cast shadows, and rendering is not done properly if there are multiple shadow-casting light sources.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">light</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">SpotLight</span><span class="p">();</span>
+    <span class="nx">light</span><span class="p">.</span><span class="nx">position</span><span class="p">.</span><span class="nf">set</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">50</span><span class="p">);</span>
+    <span class="nx">light</span><span class="p">.</span><span class="nx">castShadow</span> <span class="o">=</span> <span class="kc">true</span><span class="p">;</span>
+</code></pre></div></div>
+
+<hr /><h2 id="exercise-town-with-shadows">Exercise: Town with shadows</h2>
+
+<ul>
+  <li>Start from <a href="https://codepen.io/asterix77/pen/eYpVKJQ?editors=1010">this codepen</a> of a town with a sun, but no shadows</li>
+  <li>Follow steps 1-4 above to add shadows to it (see TODOs in comments)</li>
+  <li>Your final codepen might look like <a href="https://codepen.io/asterix77/pen/MWaQXKB">this</a></li>
+</ul>
+
+<hr /><h2 id="anti-aliasing">Anti-Aliasing</h2>
+
+<ul>
+  <li><em>Aliasing</em> is the technical term for “ jaggies”</li>
+  <li>caused by the imposition of an arbitrary pixelation (rasterization) over a continuous real world.</li>
+  <li>The process of reducing the negative effects of aliasing is referred to as <em>anti-aliasing</em>.</li>
+  <li>The following are some examples of the effects of aliasing in graphics and photos, borrowed from Fredo Durand at MIT</li>
+</ul>
+
+<p>–</p><h3 id="aliasing-example">Aliasing example</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/alias4.png" alt="Aliasing" />
+  <figcaption>Aliasing</figcaption>
+</figure>
+
+<p>–</p><h3 id="aliasing-example-1">Aliasing example</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/alias3.png" alt="Aliasing" />
+  <figcaption>Aliasing</figcaption>
+</figure>
+
+<p>–</p><h3 id="aliasing-example-2">Aliasing example</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/alias2.png" alt="Aliasing" />
+  <figcaption>Aliasing</figcaption>
+</figure>
+
+<p>–</p><h3 id="aliasing-example-3">Aliasing example</h3>
+
+<figure class="image stretch">
+  <img src="../readings/images/alias1.png" alt="Aliasing" />
+  <figcaption>Aliasing</figcaption>
+</figure>
+
+<hr /><h2 id="anti-aliased-line">Anti-aliased line</h2>
+
+<ul>
+  <li>Suppose we draw a roughly 2-pixel thick blue line at about a 30 degree angle to the horizontal:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/jaggy-line1.png" alt="A line at an angle partially covers pixels" />
+  <figcaption>A line at an angle partially covers pixels</figcaption>
+</figure>
+
+<ul>
+  <li>How do we assign colors to the pixels touched by the line?</li>
+</ul>
+
+<p>–</p><h3 id="only-color-entirely-covered-pixels">Only color entirely-covered pixels</h3>
+
+<ul>
+  <li>If we only color the pixels that are entirely covered by the line, we get something like this:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/jaggy-line2.png" alt="Coloring only those pixels that are completely covered by the line makes for a jaggy, thin line." />
+  <figcaption>Coloring only those pixels that are completely covered by the line makes for a jaggy, thin line.</figcaption>
+</figure>
+
+<p>–</p><h3 id="color-at-all-covered-pixels">Color at-all covered pixels</h3>
+
+<ul>
+  <li>Similar problem if we color the pixels that are covered by <em>any</em> part of the line:</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/jaggy-line3.png" alt="Coloring pixels that are completely covered by any of the line makes for a jaggy, thick line." />
+  <figcaption>Coloring pixels that are completely covered by any of the line makes for a jaggy, thick line.</figcaption>
+</figure>
+
+<p>–</p><h3 id="good-solution">Good solution</h3>
+
+<ul>
+  <li>What we want is to color the pixels that are <em>partially</em> covered by the line with a <em>mixture</em> of the line color and the background color</li>
+  <li>proportional to the amount that the line covers the pixel.</li>
+  <li>One way to do this is called “jittering”:
+    <ul>
+      <li>The scene gets drawn multiple times with slight perturbations (“jittering”), so that</li>
+      <li>Each pixel is a local average of the images that intersect it.</li>
+    </ul>
+  </li>
+  <li>Generally speaking, you need to jitter by <em>less than one pixel</em>.</li>
+</ul>
+
+<hr /><h2 id="anti-aliasing-example">Anti-aliasing example</h2>
+
+<p>Here are two pictures – the one on the left lacks anti-aliasing and the one
+on the right uses anti-aliasing:</p>
+
+<table>
+  <tbody>
+    <tr>
+      <td><img src="../readings/images/Aliasing-no-300.png" alt="" /></td>
+      <td><img src="../readings/images/Aliasing-yes-300.png" alt="" /></td>
+    </tr>
+    <tr>
+      <td>Not anti-aliased</td>
+      <td>Anti-aliased</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>–</p><h3 id="what-to-jitter">What to jitter?</h3>
+
+<ul>
+  <li>One problem with anti-aliasing by jittering the objects is that, because of the mathematics of projection,
+    <ul>
+      <li>objects that are too far (from the camera) jitter too little</li>
+      <li>objects that are too close jitter too much</li>
+    </ul>
+  </li>
+  <li>A better technique than jittering the objects is to <em>jitter the camera</em>,
+    <ul>
+      <li>i.e., to modify the frustum just a little so that the pixels that images fall on are just slightly different.</li>
+    </ul>
+  </li>
+</ul>
+
+<p>–</p><h3 id="frustum-jitter">Frustum jitter</h3>
+
+<ul>
+  <li>The red and blue cameras differ only by an adjustment to the location of the frustum.</li>
+  <li>The center of projection (the big black dot) hasn’t changed</li>
+  <li>So all the rays still project to that point.</li>
+  <li>The projection rays intersect the two frustums at different pixel values, though,</li>
+  <li>So by averaging these images, we can anti-alias these projections.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/anti-alias.png" alt="Moving the frustum can do anti-aliasing." />
+  <figcaption>Moving the frustum can do anti-aliasing.</figcaption>
+</figure>
+
+<p>–</p><h3 id="frustum-jitter-1">Frustum jitter</h3>
+
+<ul>
+  <li>Here’s a red teapot, with and without this kind of anti-aliasing</li>
+  <li>This better approach to anti-aliasing works regardless of how far the object is from the center of projection, unlike the object-jitter mentioned earlier.</li>
+</ul>
+
+<figure class="image stretch">
+  <img src="../readings/images/Antialiasing.png" alt="Red teapot, with (on the left) and without (on the right) the recommended frustum jitter anti-aliasing" />
+  <figcaption>Red teapot, with (on the left) and without (on the right) the recommended frustum jitter anti-aliasing</figcaption>
+</figure>
+
+<hr /><h2 id="anti-aliasing-in-threejs">Anti-Aliasing in Three.js</h2>
+
+<ul>
+  <li>Modern graphics cards will do a kind of anti-aliasing for you.</li>
+  <li>They typically do <a href="http://alt.3dcenter.org/artikel/multisampling_anti-aliasing/index_e.php">Multi-Sampling Anti-Aliasing</a>.</li>
+  <li>In Three.js, anti-aliasing is a feature of the <em>renderer:</em></li>
+</ul>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    <span class="kd">var</span> <span class="nx">renderer</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">THREE</span><span class="p">.</span><span class="nc">WebGLRenderer</span><span class="p">(</span> <span class="p">{</span><span class="na">antialias</span><span class="p">:</span> <span class="kc">true</span><span class="p">}</span> <span class="p">);</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Here is our <a href="https://codepen.io/asterix77/pen/BaoYVYJ?editors=1010">town with shadows scene with anti-aliasing</a></li>
+</ul>
+
+					</script>
+				</section>
+
+			</div>
+
+		</div>
+
+		<script src="/reveal.js/js/reveal.js"></script>
+
+		<script>
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: 'default', // default/cube/page/concave/zoom/linear/fade/none
+
+				
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: '/reveal.js/lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: '/reveal.js/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: '/reveal.js/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+                                        
+			                { src: '/reveal.js/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					
+					{ src: '/reveal.js/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+					
+					
+				]
+			});
+
+                        
+                        function drawCurrentSlide() {
+                          Array.prototype.forEach.call(
+                            Reveal.getCurrentSlide().querySelectorAll('canvas'),
+                            function(canvas, ii) {
+                              draw(canvas);
+                          });
+                        }
+                        
+                        Reveal.addEventListener('ready', drawCurrentSlide);
+                        Reveal.addEventListener('slidechanged', drawCurrentSlide);
+		</script>
+
+	</body>
+</html>
