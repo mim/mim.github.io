@@ -1,6 +1,39 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "items": [
+  {
+   "source": "duolingo",
+   "id": "week-2026-12-28",
+   "title": "Spanish",
+   "url": "https://www.duolingo.com/profile/MichaelMan91434",
+   "date": "2027-01-02",
+   "detail": "+690 XP this week · 1,184-day streak · Spanish +226",
+   "cover": "https://d3gq3s1iyyx31w.cloudfront.net/static/render/bg/BackgroundColor-10/Body-1/ClothingColor-1/CostumeArtboard-77/Expression-1/EyeColor-3/FacialHair-0/FacialHairColor-1/Glasses-0/GlassesColor-1/HasCostume-1/Headwear-0/HeadwearColor-1/MainHair-47/MainHairColor-2/Nose%20Piercing-0/Piercings-0/SkinTone-5/Wrinkles-0/large",
+   "snapshot": {
+    "total_xp": 267879,
+    "courses": {
+     "Spanish": 824,
+     "English": 495,
+     "French": 162895,
+     "Korean": 1543
+    },
+    "streak": 1184,
+    "current_course": "DUOLINGO_ES_EN"
+   },
+   "first_seen": "2026-12-30",
+   "week_start": "2026-12-28",
+   "baseline_snapshot": {
+    "total_xp": 267189,
+    "courses": {
+     "English": 495,
+     "French": 162895,
+     "Spanish": 598,
+     "Korean": 1543
+    },
+    "streak": 1181,
+    "current_course": "CHESS_CH"
+   }
+  },
   {
    "source": "strava",
    "id": "21546255049",
@@ -67,39 +100,6 @@
     "/assets/duolingo/spanish-100-2027-01-01.jpg"
    ],
    "first_seen": "2027-01-01"
-  },
-  {
-   "source": "duolingo",
-   "id": "week-2026-12-28",
-   "title": "Spanish",
-   "url": "https://www.duolingo.com/profile/MichaelMan91434",
-   "date": "2027-01-01",
-   "detail": "+690 XP this week · 1,184-day streak · Spanish +226",
-   "cover": "https://d3gq3s1iyyx31w.cloudfront.net/static/render/bg/BackgroundColor-10/Body-1/ClothingColor-1/CostumeArtboard-77/Expression-1/EyeColor-3/FacialHair-0/FacialHairColor-1/Glasses-0/GlassesColor-1/HasCostume-1/Headwear-0/HeadwearColor-1/MainHair-47/MainHairColor-2/Nose%20Piercing-0/Piercings-0/SkinTone-5/Wrinkles-0/large",
-   "snapshot": {
-    "total_xp": 267879,
-    "courses": {
-     "Spanish": 824,
-     "English": 495,
-     "French": 162895,
-     "Korean": 1543
-    },
-    "streak": 1184,
-    "current_course": "DUOLINGO_ES_EN"
-   },
-   "first_seen": "2026-12-30",
-   "week_start": "2026-12-28",
-   "baseline_snapshot": {
-    "total_xp": 267189,
-    "courses": {
-     "English": 495,
-     "French": 162895,
-     "Spanish": 598,
-     "Korean": 1543
-    },
-    "streak": 1181,
-    "current_course": "CHESS_CH"
-   }
   },
   {
    "source": "strava",
